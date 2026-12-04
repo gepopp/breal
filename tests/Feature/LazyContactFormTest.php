@@ -26,7 +26,7 @@ class LazyContactFormTest extends TestCase
             ->first(fn (array $snapshot): bool => ($snapshot['memo']['name'] ?? null) === 'contact-form');
 
         $this->assertNotNull($placeholder, 'The contact form is not on the page');
-        $this->assertMatchesRegularExpression('/x-init="\$wire\.__lazyLoad\(/', $page, 'The contact form is not loaded lazily');
+        $this->assertMatchesRegularExpression('/x-intersect="\$wire\.__lazyLoad\(/', $page, 'The contact form is not loaded when it scrolls into view');
 
         preg_match('/__lazyLoad\(\'([^\']+)\'\)/', $page, $encoded);
 
