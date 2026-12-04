@@ -19,7 +19,7 @@
                         $media = $media->first();
                     @endphp
                     <x-media-image :describe="true" :media="$media" sizes="(min-width: 768px) 50vw, 100vw" alt="{{ $settings->text_image_alt }}" data-aos="fade"
-                 data-aos-delay="600" class="h-full w-auto object-cover"/>
+                 data-aos-delay="600" class="w-full h-auto md:h-full md:w-auto object-cover"/>
 
                 @elseif($media?->count() > 1)
 

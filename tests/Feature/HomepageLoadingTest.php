@@ -33,6 +33,18 @@ class HomepageLoadingTest extends TestCase
             ->assertDontSeeHtml('style="background-image');
     }
 
+    /**
+     * With h-full w-auto the lazy photo has no height on phones until it loads, which pushes the text down (CLS).
+     */
+    public function test_the_single_photo_next_to_the_text_keeps_its_space_on_phones_while_loading(): void
+    {
+        foreach (['image-text', 'technik-text-image'] as $part) {
+            $view = file_get_contents(resource_path("views/livewire/parts/{$part}.blade.php"));
+
+            $this->assertStringContainsString('data-aos-delay="600" class="w-full h-auto md:h-full md:w-auto object-cover"', $view, $part);
+        }
+    }
+
     public function test_the_maps_loader_is_not_part_of_every_page(): void
     {
         $script = file_get_contents(resource_path('js/app.js'));
