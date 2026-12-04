@@ -111,8 +111,14 @@
     "file": "assets/poppins-latin-ext-700-normal-cby-RkWa.woff2",
     "src": "node_modules/@fontsource/poppins/files/poppins-latin-ext-700-normal.woff2"
   },
+  "node_modules/@googlemaps/js-api-loader/dist/index.mjs": {
+    "file": "assets/dist-B1X_Juiv.js",
+    "name": "dist",
+    "src": "node_modules/@googlemaps/js-api-loader/dist/index.mjs",
+    "isDynamicEntry": true
+  },
   "resources/css/app.css": {
-    "file": "assets/app-B8CWE7VC.css",
+    "file": "assets/app-BjU9A8ph.css",
     "src": "resources/css/app.css",
     "isEntry": true
   },
@@ -138,15 +144,16 @@
     "src": "resources/fonts/EmBauhaus-W00-Bold.woff2"
   },
   "resources/js/app.js": {
-    "file": "assets/app-S4NWZ8kG.js",
+    "file": "assets/app-Dedgr1Uu.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
     "dynamicImports": [
+      "node_modules/@googlemaps/js-api-loader/dist/index.mjs",
       "resources/js/spotlight.js"
     ],
     "css": [
-      "assets/app-DU89BooE.css"
+      "assets/app-BmWqsmAg.css"
     ]
   },
   "resources/js/spotlight.js": {

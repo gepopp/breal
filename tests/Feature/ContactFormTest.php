@@ -138,6 +138,40 @@ class ContactFormTest extends TestCase
         );
     }
 
+    public function test_the_plain_text_message_is_stored_as_escaped_html_with_its_line_breaks(): void
+    {
+        Mail::fake();
+
+        Livewire::test(ContactForm::class)
+            ->set('data.subject', 'Anfrage')
+            ->set('data.firstname', 'Max')
+            ->set('data.lastname', 'Mustermann')
+            ->set('data.email', 'max@gmail.com')
+            ->set('data.phone', '+43 123 456789')
+            ->set('data.message', 'Guten Tag,
+bitte um Infos.
+
+<script>alert(1)</script>')
+            ->set('data.address', 'Testgasse 1, 1010 Wien')
+            ->set('data.terms', true)
+            ->call('submitWithAddress')
+            ->assertHasNoErrors();
+
+        $this->assertSame(
+            '<p>Guten Tag,<br>
+bitte um Infos.</p><p>&lt;script&gt;alert(1)&lt;/script&gt;</p>',
+            ContactRequest::withoutGlobalScopes()->sole()->message,
+        );
+    }
+
+    public function test_the_homepage_does_not_load_the_rich_text_editor(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+
+        $this->assertStringNotContainsString('/flux/editor.min.js', $html);
+        $this->assertStringNotContainsString('/flux/editor.css', $html);
+    }
+
     public function test_confirmation_route_rejects_invalid_token(): void
     {
         Mail::fake();

@@ -1,12 +1,34 @@
-import {Loader} from "@googlemaps/js-api-loader"
-window.loader = new Loader({
-    apiKey: "AIzaSyCHGK2awBTZjdOELEp1Phs1adi5r0xhnY4",
-    version: "weekly",
-    libraries: ['marker'],
-});
+/**
+ * The Google Maps loader is only needed on property pages with a map (and only after cookie consent):
+ * it is loaded as its own chunk when a map asks for it.
+ */
+let googleMapsLoader = null;
+window.loadGoogleMaps = () => {
+    googleMapsLoader ??= import('@googlemaps/js-api-loader').then(({Loader}) => new Loader({
+        apiKey: "AIzaSyCHGK2awBTZjdOELEp1Phs1adi5r0xhnY4",
+        version: "weekly",
+        libraries: ['marker'],
+    }));
 
-import Swiper from 'swiper/bundle';
-import 'swiper/css/bundle';
+    return googleMapsLoader.then((loader) => loader.load());
+};
+
+/**
+ * Only the Swiper modules the sliders use (instead of swiper/bundle with all of them).
+ * A slider option of a module that is not registered here is silently ignored: register the module first.
+ */
+import Swiper from 'swiper';
+import {A11y, Autoplay, EffectFade, FreeMode, Keyboard, Navigation, Pagination, Thumbs, Zoom} from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/a11y';
+import 'swiper/css/autoplay';
+import 'swiper/css/effect-fade';
+import 'swiper/css/free-mode';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+import 'swiper/css/thumbs';
+import 'swiper/css/zoom';
+Swiper.use([A11y, Autoplay, EffectFade, FreeMode, Keyboard, Navigation, Pagination, Thumbs, Zoom]);
 window.Swiper = Swiper;
 
 // Swiper's built-in accessible names are English; take them from the page language.

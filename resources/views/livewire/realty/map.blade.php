@@ -16,7 +16,7 @@
 <script>
     Alpine.data('Map', () => ({
         init() {
-            window.loader.load().then(async () => {
+            window.loadGoogleMaps().then(async () => {
                 const {Map} = await google.maps.importLibrary("maps");
 
                 let map = new Map(this.$refs.map, {

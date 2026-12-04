@@ -10,13 +10,12 @@ class DeferEditorStylesTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_the_editor_stylesheet_no_longer_blocks_rendering_on_a_real_page(): void
+    public function test_the_editor_stylesheet_is_no_longer_on_a_real_page(): void
     {
+        // The contact form uses a plain textarea now, so Flux adds no editor assets to the page at all.
         $html = $this->get('/')->assertOk()->getContent();
 
-        $this->assertDoesNotMatchRegularExpression('~<link rel="stylesheet" href="[^"]*/flux/editor\.css~', preg_replace('~<noscript>.*?</noscript>~s', '', $html));
-        $this->assertMatchesRegularExpression('~<link rel="preload" as="style" href="[^"]*/flux/editor\.css\?id=[a-z0-9]+" onload=~', $html);
-        $this->assertMatchesRegularExpression('~<noscript><link rel="stylesheet" href="[^"]*/flux/editor\.css\?id=[a-z0-9]+"></noscript>~', $html);
+        $this->assertStringNotContainsString('/flux/editor.css', $html);
     }
 
     public function test_other_stylesheets_and_non_html_responses_stay_untouched(): void

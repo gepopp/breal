@@ -43,7 +43,7 @@ class SelfHostedAssetsTest extends TestCase
             $this->assertStringNotContainsString('unpkg.com', (string) file_get_contents($file->getPathname()), $file->getPathname());
         }
 
-        $this->assertStringContainsString("import 'swiper/css/bundle'", file_get_contents(resource_path('js/app.js')));
+        $this->assertStringContainsString("import 'swiper/css';", file_get_contents(resource_path('js/app.js')));
 
         $css = collect(glob(public_path('build/assets/app-*.css')))->map(fn (string $file): string => file_get_contents($file))->implode('');
         $this->assertStringContainsString('.swiper-wrapper', $css, 'run npm run build');

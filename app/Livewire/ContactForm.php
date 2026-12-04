@@ -113,6 +113,8 @@ class ContactForm extends Component
 
         unset($data['data']['terms']);
 
+        $data['data']['message'] = $this->messageAsHtml($data['data']['message']);
+
         $request = ContactRequest::create($data['data']);
 
         try {
@@ -141,6 +143,19 @@ class ContactForm extends Component
         $this->reset();
 
         $this->is_sent = true;
+    }
+
+    /**
+     * The message is typed as plain text, but the mails and the admin editor show it as HTML: the text is
+     * escaped, blank lines become paragraphs and single line breaks become <br>.
+     */
+    private function messageAsHtml(string $message): string
+    {
+        $paragraphs = preg_split('/\R{2,}/', trim(str_replace("\r\n", "\n", $message)));
+
+        return collect($paragraphs)
+            ->map(fn (string $paragraph): string => '<p>'.nl2br(e(trim($paragraph)), false).'</p>')
+            ->implode('');
     }
 
     /**

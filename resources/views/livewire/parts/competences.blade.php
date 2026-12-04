@@ -36,7 +36,8 @@
 
                 <div data-aos="fade-up" data-aos-delay="{{ $index * 200 }}" class="absolute top-2 left-2">
                     <div class="relative opacity-50 z-10">
-                        <span @class(["text-8xl font-logo text-transparent bg-clip-text bg-center"]) style="background-image: url({{ $competence->getFirstMediaUrl('titleimage', 'thumb') }})">{{ $firstLetter }}</span>
+                        {{-- The picture inside the letter is decorative and far below the first screen: it is only loaded shortly before the letter scrolls into view. --}}
+                        <span x-data x-intersect.once.margin.300px="$el.style.backgroundImage = @js('url('.$competence->getFirstMediaUrl('titleimage', 'thumb').')')" @class(["text-8xl font-logo text-transparent bg-clip-text bg-center bg-logo-200"])>{{ $firstLetter }}</span>
                     </div>
                 </div>
 
