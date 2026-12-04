@@ -8,7 +8,8 @@ use Tests\TestCase;
 
 /**
  * Findings of the Google Search Console check of 2026-11-15: old addresses that Google still lists and that answered
- * 404 (the damage report of the old website, the placeholder service under the Makler and Technik prefix).
+ * 404 (the damage report of the old website, the placeholder service under the Makler and Technik prefix), and those
+ * of the check of 2026-12-04 (/app, /eigentum).
  */
 class SearchConsoleFindingsRedirectsTest extends TestCase
 {
@@ -31,6 +32,9 @@ class SearchConsoleFindingsRedirectsTest extends TestCase
             'placeholder service' => ['/leistung/alias-qui-vel-ea-repellendus', '/leistung/bauverwaltung'],
             'placeholder service under makler' => ['/makler/leistung/alias-qui-vel-ea-repellendus', '/leistung/bauverwaltung'],
             'placeholder service under technik' => ['/technik/leistung/alias-qui-vel-ea-repellendus', '/leistung/bauverwaltung'],
+            'app' => ['/app', '/service'],
+            'app in english' => ['/en/app', '/en/service'],
+            'ownership listings of the old website' => ['/eigentum', '/makler/immobiliensuche'],
         ];
     }
 
@@ -40,8 +44,8 @@ class SearchConsoleFindingsRedirectsTest extends TestCase
         $this->get($from)->assertStatus(301)->assertRedirect($this->root().$to);
     }
 
-    public function test_app_stays_a_real_404(): void
+    public function test_files_below_app_stay_a_real_404(): void
     {
-        $this->get('/app')->assertNotFound();
+        $this->get('/app/.env')->assertNotFound();
     }
 }

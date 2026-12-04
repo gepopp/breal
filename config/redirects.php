@@ -33,6 +33,10 @@ return [
         '/verwalterservice' => '/unternehmensservice',
         '/ueber_uns' => '/',
         '/ueber_uns/team' => '/team',
+        '/eigentum' => '/makler/immobiliensuche',
+
+        // Never a page, but Google still shows it (372 impressions, Search Console 2026-12-04); decided by Markus.
+        '/app' => '/service',
 
         // Damage report of the old website; the form is a service now (Google Search Console, 2026-11-15).
         '/schadensmeldung' => '/service?tab=schadensformular',
