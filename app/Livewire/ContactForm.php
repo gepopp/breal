@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Livewire\Component;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use RuntimeException;
 use Throwable;
 
@@ -86,6 +87,9 @@ class ContactForm extends Component
             'data.terms' => ['required', 'accepted'],
             'data.address' => $this->address ? ['required', 'string', 'max:255'] : ['nullable'],
             'uploads' => ['nullable', 'array', 'max:5'],
+            'uploads.*' => ['array'],
+            'uploads.*.tmpFilename' => ['required', 'string', 'max:255'],
+            'uploads.*.name' => ['required', 'string', 'max:255'],
         ];
     }
 
@@ -118,8 +122,14 @@ class ContactForm extends Component
         $request = ContactRequest::create($data['data']);
 
         try {
-            foreach ($data['uploads'] as $upload) {
-                $media = $request->addMedia($upload['path'])
+            foreach ($data['uploads'] ?? [] as $upload) {
+                $file = $this->resolveTemporaryUpload($upload['tmpFilename']);
+
+                if ($file === null) {
+                    continue;
+                }
+
+                $media = $request->addMedia($file->getRealPath())
                     ->usingName($upload['name'])
                     ->toMediaCollection('uploads', ContactRequest::UPLOAD_DISK);
 
@@ -176,6 +186,23 @@ class ContactForm extends Component
     public function placeholder(): string
     {
         return '<div class="min-h-[52rem]" aria-busy="true"></div>';
+    }
+
+    /**
+     * Resolve a client-supplied temporary upload reference back to a real file
+     * inside Livewire's temporary upload directory. The client-supplied path is
+     * never trusted; only the bare filename is used, guarding against attackers
+     * pushing arbitrary filesystem paths into the modeled uploads array.
+     */
+    private function resolveTemporaryUpload(string $tmpFilename): ?TemporaryUploadedFile
+    {
+        if ($tmpFilename === '' || basename($tmpFilename) !== $tmpFilename) {
+            return null;
+        }
+
+        $file = TemporaryUploadedFile::createFromLivewire($tmpFilename);
+
+        return $file->exists() ? $file : null;
     }
 
     public function render(PagesSettings $pagesSettings)

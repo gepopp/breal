@@ -9,7 +9,9 @@ use App\Mail\VerificationEmail;
 use App\Models\ContactRequest;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
+use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -24,6 +26,19 @@ class ContactFormTest extends TestCase
             ->assertSet('data.email', '')
             ->assertSet('data.message', '')
             ->assertSet('data.terms', false);
+    }
+
+    private function validContactForm(): Testable
+    {
+        return Livewire::test(ContactForm::class)
+            ->set('address', false)
+            ->set('data.subject', 'Anfrage')
+            ->set('data.firstname', 'Max')
+            ->set('data.lastname', 'Mustermann')
+            ->set('data.email', 'max@gmail.com')
+            ->set('data.phone', '+43 123 456789')
+            ->set('data.message', 'Text.')
+            ->set('data.terms', true);
     }
 
     public function test_submission_with_address_creates_contact_request_and_sends_verification_email(): void
@@ -170,6 +185,67 @@ bitte um Infos.</p><p>&lt;script&gt;alert(1)&lt;/script&gt;</p>',
 
         $this->assertStringNotContainsString('/flux/editor.min.js', $html);
         $this->assertStringNotContainsString('/flux/editor.css', $html);
+    }
+
+    public function test_save_stores_temporary_file_and_ignores_client_supplied_path(): void
+    {
+        Mail::fake();
+        Storage::fake('tmp-for-tests');
+        Storage::fake(ContactRequest::UPLOAD_DISK);
+
+        Storage::disk('tmp-for-tests')->put('livewire-tmp/safe.png', 'SAFE-CONTENT');
+
+        $this->validContactForm()
+            ->set('uploads', [[
+                'tmpFilename' => 'safe.png',
+                'name' => 'foto.png',
+                'path' => base_path('composer.json'),
+                'extension' => 'png',
+                'size' => 999999,
+            ]])
+            ->call('submitWithoutAddress')
+            ->assertHasNoErrors()
+            ->assertSet('is_sent', true);
+
+        $media = ContactRequest::withoutGlobalScopes()->firstOrFail()->getMedia('uploads');
+
+        $this->assertCount(1, $media);
+        $this->assertSame(strlen('SAFE-CONTENT'), (int) $media->first()->size);
+    }
+
+    public function test_save_rejects_path_traversal_in_temporary_filename(): void
+    {
+        Mail::fake();
+        Storage::fake('tmp-for-tests');
+        Storage::fake(ContactRequest::UPLOAD_DISK);
+
+        $this->validContactForm()
+            ->set('uploads', [[
+                'tmpFilename' => '../../../../etc/passwd',
+                'name' => 'evil',
+            ]])
+            ->call('submitWithoutAddress')
+            ->assertHasNoErrors()
+            ->assertSet('is_sent', true);
+
+        $this->assertCount(
+            0,
+            ContactRequest::withoutGlobalScopes()->firstOrFail()->getMedia('uploads')
+        );
+    }
+
+    public function test_save_rejects_non_array_upload_entry(): void
+    {
+        Mail::fake();
+
+        $this->validContactForm()
+            ->set('uploads', [123])
+            ->call('submitWithoutAddress')
+            ->assertHasErrors(['uploads.0'])
+            ->assertSet('is_sent', false);
+
+        $this->assertDatabaseCount('contact_requests', 0);
+        Mail::assertNothingQueued();
     }
 
     public function test_confirmation_route_rejects_invalid_token(): void

@@ -16,8 +16,10 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\Route as RouteFacade;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
+use Livewire\Livewire;
 use Opcodes\LogViewer\Facades\LogViewer;
 
 class AppServiceProvider extends ServiceProvider
@@ -36,6 +38,11 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Model::unguard();
+
+        Livewire::setUpdateRoute(function ($handle, $updatePath = '/livewire/update') {
+            return RouteFacade::post($updatePath, $handle)
+                ->middleware(['web', 'throttle:300,1']);
+        });
 
         if ($this->app->runningInConsole()) {
             self::raiseMemoryLimit((string) config('queue.worker_memory_limit'));

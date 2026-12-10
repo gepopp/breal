@@ -87,6 +87,7 @@
         @if(isset($files) && count($files) > 0)
             <div class="flex flex-wrap gap-x-10 gap-y-2 justify-start w-full mt-5">
                 @foreach($files as $file)
+                        @continue(! is_array($file) || ! isset($file['extension'], $file['name'], $file['size'], $file['tmpFilename']))
                     <div class="flex items-center justify-between gap-2 border rounded border-gray-200 w-full h-auto overflow-hidden dark:border-gray-700">
                         <div class="flex items-center gap-3">
                             @if($this->isImageMime($file['extension']))
