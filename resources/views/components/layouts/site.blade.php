@@ -60,6 +60,8 @@
     <livewire:footer/>
 </div>
 
+<x-phone-outage-notice/>
+
 @fluxScripts
 @include('components.dev-switsher')
 @cookieconsentview
