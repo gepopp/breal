@@ -6,17 +6,18 @@
                 <flux:heading size="lg" class="!mb-0">Wichtiger Hinweis – Telefonische Erreichbarkeit</flux:heading>
             </div>
 
-            <p>Aufgrund eines Wasserschadens in unserem Büro ist unsere Telefonanlage derzeit außer Betrieb.</p>
+            <p>Aufgrund eines Wasserschadens in unseren Büroräumlichkeiten ist unsere Telefonanlage derzeit außer Betrieb.</p>
 
             <p>Wir arbeiten mit Hochdruck daran, unsere telefonische Erreichbarkeit schnellstmöglich wiederherzustellen.</p>
 
             <p>
-                Bitte kontaktieren Sie uns in der Zwischenzeit per E-Mail
-                (<a href="mailto:office@bereal-immobilien.at" class="underline font-semibold">office@bereal-immobilien.at</a>).
-                Wir kümmern uns selbstverständlich weiterhin um Ihre Anliegen.
+                In der Zwischenzeit bitten wir Sie, sich weiterhin an die Ihnen bekannten E-Mail-Adressen oder alternativ an
+                <a href="mailto:empfang@bereal-immobilien.at" class="underline font-semibold">empfang@bereal-immobilien.at</a>
+                bzw. <a href="mailto:office@bereal-immobilien.at" class="underline font-semibold">office@bereal-immobilien.at</a>
+                zu wenden. Selbstverständlich stehen wir Ihnen weiterhin zur Verfügung und kümmern uns wie gewohnt um Ihre Anliegen.
             </p>
 
-            <p>Wir entschuldigen uns für die entstandenen Unannehmlichkeiten und bedanken uns für Ihr Verständnis.</p>
+            <p>Wir entschuldigen uns für die entstandenen Unannehmlichkeiten und bedanken uns herzlich für Ihr Verständnis.</p>
 
             <p class="font-semibold">Ihr be real Team</p>
 

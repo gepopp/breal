@@ -11,8 +11,10 @@ class PhoneOutageNoticeTest extends TestCase
         $view = $this->blade('<x-phone-outage-notice/>');
 
         $view->assertSee('Wichtiger Hinweis – Telefonische Erreichbarkeit');
-        $view->assertSee('Aufgrund eines Wasserschadens in unserem Büro ist unsere Telefonanlage derzeit außer Betrieb.');
+        $view->assertSee('Aufgrund eines Wasserschadens in unseren Büroräumlichkeiten ist unsere Telefonanlage derzeit außer Betrieb.');
+        $view->assertSee('bedanken uns herzlich für Ihr Verständnis');
         $view->assertSee('Ihr be real Team');
+        $view->assertSee('mailto:empfang@bereal-immobilien.at', false);
         $view->assertSee('mailto:office@bereal-immobilien.at', false);
         $view->assertSee("\$flux.modal('phone-outage-notice').show()", false);
     }
