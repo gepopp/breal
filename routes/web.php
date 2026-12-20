@@ -19,6 +19,7 @@ use App\Livewire\Pages\AccessabilityDeclaration;
 use App\Livewire\Pages\Compentence;
 use App\Livewire\Pages\Contact;
 use App\Livewire\Pages\FAQ;
+use App\Livewire\Pages\Gruppe;
 use App\Livewire\Pages\Immobilie;
 use App\Livewire\Pages\JobVacancy;
 use App\Livewire\Pages\Policy;
@@ -86,6 +87,9 @@ Route::group(['localized' => true], function () {
     Route::get('/faq/{slug}', FAQSingle::class)->name('faq.single');
     Route::get('/stellenanzeige/{JobVacancy}', JobVacancy::class)->name('stellenanzeige');
     Route::get('/objekt/{number}', LegacyObjectController::class)->whereNumber('number')->name('objekt');
+
+    // Page of the group with its three companies; a draft, not yet the start page.
+    Route::get('gruppe', Gruppe::class)->name('gruppe');
 
     Route::get('impressum', Imprint::class)->name('impressum');
     Route::get('barrierefreiheit', AccessabilityDeclaration::class)->name('barrierefreiheit');
