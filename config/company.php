@@ -21,9 +21,13 @@ return [
 
         /*
         | Profile URLs (LinkedIn, Facebook, Instagram, ...) for the structured
-        | data "sameAs". Empty until the profiles exist (delivery from Ronald).
+        | data "sameAs" of the group.
         */
-        'social_profiles' => [],
+        'social_profiles' => [
+            'https://at.linkedin.com/company/be-real-immobilienmanagement-gmbh',
+            'https://www.facebook.com/bereal.immo/',
+            'https://www.instagram.com/be_real_immobilien/',
+        ],
     ],
 
     'address' => [

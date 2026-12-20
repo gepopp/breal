@@ -58,7 +58,8 @@ class StructuredDataTest extends TestCase
         $this->assertSame('1010', $group['address']['postalCode']);
         $this->assertSame('AT', $group['address']['addressCountry']);
         $this->assertCount(3, $group['subOrganization']);
-        $this->assertArrayNotHasKey('sameAs', $group, 'no profile URLs are known yet, so none are claimed');
+        $this->assertSame(config('company.group.social_profiles'), $group['sameAs']);
+        $this->assertContains('https://www.instagram.com/be_real_immobilien/', $group['sameAs']);
 
         foreach ($group['subOrganization'] as $reference) {
             $this->assertArrayHasKey($reference['@id'], $graph);
@@ -73,6 +74,15 @@ class StructuredDataTest extends TestCase
 
         $this->assertSame('be real Baumanagement GmbH', $graph['https://www.bereal-technik.at/#organization']['legalName']);
         $this->assertSame('office@bereal-immobilien.at', $graph['https://www.bereal-immobilien.at/#organization']['email']);
+    }
+
+    public function test_group_omits_same_as_without_profile_urls(): void
+    {
+        config(['company.group.social_profiles' => []]);
+
+        $group = $this->graphById($this->nodesOf('/')[0])['https://www.bereal-immobilien.at/#group'];
+
+        $this->assertArrayNotHasKey('sameAs', $group);
     }
 
     public function test_opening_hours_are_complete_and_well_formed(): void
