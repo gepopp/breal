@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\ContactRequest;
 use App\Models\User;
 use App\Services\EditorStyles;
 use App\Services\LocaleUrls;
@@ -11,16 +12,20 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Http\Events\RequestHandled;
 use Illuminate\Http\Request;
 use Illuminate\Queue\Events\JobFailed;
+use Illuminate\Routing\Events\RouteMatched;
 use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Route as RouteFacade;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Livewire\Livewire;
 use Opcodes\LogViewer\Facades\LogViewer;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -55,6 +60,25 @@ class AppServiceProvider extends ServiceProvider
         // if the pages tried to decrypt it, it would be dropped and the banner would return on every page.
         // Read from the config (not env()), so it also works with a cached configuration.
         EncryptCookies::except(config('cookieconsent.cookie.name'));
+
+        // The download links in the mails: the browser saves an upload under the name the visitor gave it. Set only when
+        // such a link is opened, so that other requests do not create the disk.
+        Event::listen(RouteMatched::class, function (RouteMatched $event): void {
+            if ($event->route->getName() !== 'storage.'.ContactRequest::UPLOAD_DISK) {
+                return;
+            }
+
+            $disk = Storage::disk(ContactRequest::UPLOAD_DISK);
+
+            $disk->serveUsing(function (Request $request, string $path, array $headers) use ($disk): StreamedResponse {
+                $upload = Media::query()
+                    ->where('disk', ContactRequest::UPLOAD_DISK)
+                    ->where('file_name', basename($path))
+                    ->find((int) dirname($path));
+
+                return $disk->response($path, $upload ? ContactRequest::uploadName($upload) : null, $headers);
+            });
+        });
 
         URL::formatPathUsing(function (string $path, ?Route $route): string {
             return LocaleUrls::isLocalizedRoute($route)

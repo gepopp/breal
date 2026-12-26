@@ -22,6 +22,11 @@ class UploadNameTest extends TestCase
     {
         Storage::fake(ContactRequest::UPLOAD_DISK);
 
+        return $this->storeUpload($name);
+    }
+
+    private function storeUpload(string $name): ContactRequest
+    {
         $contactRequest = ContactRequest::create([
             'subject' => 'Anfrage', 'firstname' => 'Max', 'lastname' => 'Mustermann', 'email' => 'max@gmail.com',
             'phone' => '+43 123 456789', 'message' => 'Hallo', 'token' => 'the-token', 'verified_at' => now(),
@@ -55,6 +60,22 @@ class UploadNameTest extends TestCase
         $this->assertStringNotContainsString('href="http: evil.test', $html);
         $this->assertStringNotContainsString('<b>y', $html);
         $this->assertStringContainsString('Rechnung', $html);
+    }
+
+    public function test_a_download_through_the_mail_link_gets_the_original_name(): void
+    {
+        config(['filesystems.disks.'.ContactRequest::UPLOAD_DISK.'.root' => sys_get_temp_dir().DIRECTORY_SEPARATOR.'private-'.uniqid()]);
+        Storage::forgetDisk(ContactRequest::UPLOAD_DISK);
+
+        $upload = $this->storeUpload('Rechnung März (1).pdf')->getFirstMedia('uploads');
+        $url = $upload->getTemporaryUrl(now()->addHour());
+
+        $response = $this->get($url)->assertOk()->assertStreamedContent('content');
+
+        $this->assertStringContainsString("filename*=utf-8''Rechnung%20M%C3%A4rz%20%281%29.pdf", $response->headers->get('Content-Disposition'));
+        $this->assertStringContainsString('sandbox', $response->headers->get('Content-Security-Policy'));
+
+        $this->get(strtok($url, '?'))->assertForbidden();
     }
 
     /**
