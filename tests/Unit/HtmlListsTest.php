@@ -42,4 +42,14 @@ class HtmlListsTest extends TestCase
         $this->assertSame('<p>Text</p><h2>Leistungen</h2><ul><li>Eins</li></ul>', HtmlLists::normalize('<p>Text</p><h3>Leistungen</h3><ul><li>Eins</li></ul>'));
         $this->assertSame('<h2>A</h2><h3>B</h3>', HtmlLists::normalize('<h2>A</h2><h3>B</h3>'));
     }
+
+    public function test_blank_lines_at_the_end_of_a_list_and_of_the_text_are_removed(): void
+    {
+        $this->assertSame(
+            '<p>Intro</p><ul><li>Eins</li><li>Zwei</li></ul>',
+            HtmlLists::normalize('<p>Intro</p><p>• Eins<br>• Zwei.<br><br><br></p><p><br></p>')
+        );
+        $this->assertSame('<p>Text</p>', HtmlLists::normalize('<p>Text</p><p><br></p><p>&nbsp;</p>'));
+        $this->assertSame('<p>A</p><p><br></p><p>B<br>C</p>', HtmlLists::normalize('<p>A</p><p><br></p><p>B<br>C</p>'));
+    }
 }

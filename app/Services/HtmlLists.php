@@ -14,6 +14,8 @@ class HtmlLists
 
     private const SPACE = '(?:\s|&nbsp;)';
 
+    private const BLANK = '(?:\s|&nbsp;|<br\s*/?>)';
+
     /**
      * Imported texts (e.g. from the property feed) bring their own <h1>,
      * the page template already has one, so they become <h2>.
@@ -40,6 +42,9 @@ class HtmlLists
 
     public static function normalize(string $html): string
     {
+        // Empty paragraphs at the end of a text only push the next section away.
+        $html = preg_replace('#(?:<p>'.self::BLANK.'*</p>'.self::SPACE.'*)+$#iu', '', $html);
+
         if (! preg_match('/<h2[\s>]/i', $html)) {
             $html = preg_replace(['#<h3(?=[\s>])#i', '#</h3>#i'], ['<h2', '</h2>'], $html);
         }
@@ -57,6 +62,8 @@ class HtmlLists
 
                 foreach ($paragraphs[1] as $paragraph) {
                     foreach (preg_split('#<br\s*/?>'.self::SPACE.'*'.self::BULLET.'#u', $paragraph) as $item) {
+                        // Line breaks after the last item would become empty lines inside the list.
+                        $item = preg_replace('#'.self::BLANK.'+$#iu', '', $item);
                         $item = trim(preg_replace('/^'.self::SPACE.'+|'.self::SPACE.'+$|\.$/u', '', $item));
 
                         if ($item !== '') {
