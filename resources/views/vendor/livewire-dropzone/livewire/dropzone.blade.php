@@ -4,6 +4,12 @@
         _this: @this,
         uuid: @js($uuid),
         multiple: @js($multiple),
+        maxBytes: @js(is_null($this->maxFileSize) ? null : $this->maxFileSize * 1024),
+        messages: @js([
+            'tooLarge' => __('dropzone.too_large', ['size' => \Illuminate\Support\Number::fileSize(($this->maxFileSize ?? 0) * 1024)]),
+            'failed' => __('dropzone.upload_failed'),
+            'refused' => __('dropzone.refused', ['types' => Str::upper($this->mimes)]),
+        ]),
     })"
         @dragenter.prevent.document="onDragenter($event)"
         @dragleave.prevent="onDragleave($event)"
@@ -12,8 +18,9 @@
         class="block antialiased"
 >
     <div class="flex flex-col items-start h-full w-full justify-center bg-transparent dark:border-gray-600 dark:hover:border-gray-500">
+        <p x-show="problems.length" x-text="problems.join('\n')" role="alert" class="whitespace-pre-line bg-red-50 p-4 w-full mb-4 rounded text-sm font-medium text-red-800 dark:bg-red-600 dark:text-red-100"></p>
         @if(! is_null($error))
-            <div class="bg-red-50 p-4 w-full mb-4 rounded dark:bg-red-600">
+            <div x-show="! problems.length" class="bg-red-50 p-4 w-full mb-4 rounded dark:bg-red-600">
                 <div class="flex gap-3 items-start">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 text-red-400 dark:text-red-200">
                         <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd"/>
@@ -41,15 +48,11 @@
             </button>
             <input
                     x-ref="input"
-                    wire:model="upload"
                     type="file"
+                    @change="onChoose($event)"
                     aria-label="{{ __('dropzone.input_label') }}"
                     tabindex="-1"
                     class="hidden"
-                    x-on:livewire-upload-start="isLoading = true"
-                    x-on:livewire-upload-cancel="isLoading = false"
-                    x-on:livewire-upload-finish="isLoading = false"
-                    x-on:livewire-upload-error="console.log('livewire-dropzone upload error')"
                     @if(! is_null($this->accept)) accept="{{ $this->accept }}" @endif
                     @if($multiple === true) multiple @endif
             >
@@ -121,36 +124,76 @@
 
     @script
     <script>
-        Alpine.data('dropzone', ({_this, uuid, multiple}) => {
+        Alpine.data('dropzone', ({_this, uuid, multiple, maxBytes, messages}) => {
+            // Files still to be uploaded, and the one on its way.
+            const waiting = []
+            let current = null
+
             return ({
                 isDragging: false,
                 isDropped: false,
                 isLoading: false,
+                problems: [],
                 init() {
+                    // The server refused the file, e.g. because of its type.
+                    _this.$on(uuid + ':uploadError', () => this.report(messages.refused, current))
+
                     this.$watch('isLoading', (isLoading) => {
-                        console.log('livewire-dropzone isLoading', isLoading);
                         this.$dispatch('upload', isLoading)
                     })
+                },
+                report(message, file) {
+                    this.problems.push(message.replace(':name', () => file?.name ?? ''))
+                },
+                onChoose(e) {
+                    this.uploadAll([...e.target.files])
+                    e.target.value = ''
                 },
                 onDrop(e) {
                     this.isDropped = true
                     this.isDragging = false
 
-                    const file = multiple ? e.dataTransfer.files : e.dataTransfer.files[0]
+                    this.uploadAll([...e.dataTransfer.files])
+                },
+                // One request per file: together the files can exceed what the server accepts in one request, and a
+                // file that fails must not take the others with it.
+                async uploadAll(files) {
+                    if (! this.isLoading) {
+                        this.problems = []
+                    }
 
-                    const args = ['upload', file, () => {
-                        // Upload completed
-                        this.isLoading = false
-                    }, (error) => {
-                        // An error occurred while uploading
-                        console.log('livewire-dropzone upload error', error);
-                    }, () => {
-                        // Uploading is in progress
-                        this.isLoading = true
-                    }];
+                    for (const file of multiple ? files : files.slice(0, 1)) {
+                        // Refused before the upload: the server may cut a large file off without a usable answer.
+                        if (maxBytes !== null && file.size > maxBytes) {
+                            this.report(messages.tooLarge, file)
+                        } else {
+                            waiting.push(file)
+                        }
+                    }
 
-                    // Upload file(s)
-                    multiple ? _this.uploadMultiple(...args) : _this.upload(...args)
+                    if (this.isLoading || waiting.length === 0) {
+                        return
+                    }
+
+                    this.isLoading = true
+
+                    while (waiting.length > 0) {
+                        current = waiting.shift()
+
+                        // A second try, for a server that was only busy for a moment.
+                        if (await this.uploadOne(current) === 'failed' && await this.uploadOne(current) === 'failed') {
+                            this.report(messages.failed, current)
+                        }
+                    }
+
+                    this.isLoading = false
+                },
+                uploadOne(file) {
+                    return new Promise((resolve) => {
+                        const callbacks = [() => resolve('finished'), () => resolve('failed'), () => {}, () => resolve('cancelled')]
+
+                        multiple ? _this.uploadMultiple('upload', [file], ...callbacks, false) : _this.upload('upload', file, ...callbacks)
+                    })
                 },
                 onDragenter() {
                     this.isDragging = true
@@ -162,9 +205,9 @@
                     this.isDragging = true
                 },
                 cancelUpload() {
-                    _this.cancelUpload('upload')
+                    waiting.length = 0
 
-                    this.isLoading = false
+                    _this.cancelUpload('upload')
                 },
                 removeUpload(tmpFilename) {
                     // Dispatch an event to remove the temporarily uploaded file

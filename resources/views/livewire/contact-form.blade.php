@@ -35,7 +35,7 @@
                         <livewire:dropzone
                                 wire:key="dropzone"
                                 wire:model="uploads"
-                                :rules="['mimes:png,jpeg,pdf','max:5000']"
+                                :rules="['mimes:png,jpg,jpeg,pdf','max:5120']"
                                 :multiple="true"/>
                         <flux:error name="uploads"/>
                     </div>
