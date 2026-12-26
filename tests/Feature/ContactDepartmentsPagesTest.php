@@ -48,28 +48,15 @@ class ContactDepartmentsPagesTest extends TestCase
         $this->get('/makler/kontakt')->assertSee('Berta Muster')->assertDontSee('Anna Beispiel');
     }
 
-    #[DataProvider('teamPages')]
-    public function test_every_team_page_shows_the_same_team(string $uri): void
+    public function test_the_team_page_shows_the_departments_of_all_companies(): void
     {
-        $this->get($uri)
+        $this->get('/team')
             ->assertOk()
             ->assertSee('Verwaltung Spezialteam')
             ->assertSee('Anna Beispiel')
             ->assertSee('Makler Vermittlungsteam')
             ->assertSee('Berta Muster')
-            ->assertSee('rel="canonical" href="'.route('hausverwaltung.team').'"', false);
-    }
-
-    /**
-     * @return array<string, array{0: string}>
-     */
-    public static function teamPages(): array
-    {
-        return [
-            'verwaltung' => ['/team'],
-            'makler' => ['/makler/team'],
-            'technik' => ['/technik/team'],
-        ];
+            ->assertSee('rel="canonical" href="'.route('team').'"', false);
     }
 
     public function test_technik_contact_page_does_not_show_the_departments_of_other_companies(): void

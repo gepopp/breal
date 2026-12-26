@@ -21,7 +21,7 @@ class SubpageRenderingTest extends TestCase
             'FAQ' => ['/faq'],
             'Karriere' => ['/karriere'],
             'Leistungen' => ['/leistungen'],
-            'Technik Team' => ['/technik/team'],
+            'Technik Kontakt' => ['/technik/kontakt'],
         ];
     }
 

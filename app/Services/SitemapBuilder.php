@@ -26,8 +26,7 @@ class SitemapBuilder
 {
     /**
      * Static pages with the settings groups and models whose last change
-     * decides their lastmod. The team pages of the makler and technik sections
-     * are left out on purpose: they share the canonical address of /team.
+     * decides their lastmod.
      *
      * @var array<string, array{groups: list<string>, models: list<class-string>}>
      */
@@ -35,20 +34,18 @@ class SitemapBuilder
         'hausverwaltung.home' => ['groups' => ['translatable_hausverwaltung_landingpage'], 'models' => [Competence::class, Reference::class, Timeline::class, Service::class]],
         'hausverwaltung.leistungen' => ['groups' => ['translatable_leistungen'], 'models' => [Competence::class]],
         'hausverwaltung.service' => ['groups' => ['pages'], 'models' => [Service::class]],
-        'hausverwaltung.karriere' => ['groups' => ['translatable_vacancies'], 'models' => [JobVacancy::class]],
+        'karriere' => ['groups' => ['translatable_vacancies'], 'models' => [JobVacancy::class]],
         'hausverwaltung.kontakt' => ['groups' => ['translatable_contact', 'pages'], 'models' => [Department::class, Contactperson::class]],
-        'hausverwaltung.team' => ['groups' => ['translatable_team'], 'models' => [Department::class, Contactperson::class]],
+        'team' => ['groups' => ['translatable_team'], 'models' => [Department::class, Contactperson::class]],
         'hausverwaltung.faq' => ['groups' => ['translatable_faq'], 'models' => [Question::class]],
         'verwalterservice' => ['groups' => ['translatable_verwalterservicelandingpage'], 'models' => [ServiceCard::class]],
         'makler.home' => ['groups' => ['translatable_makler'], 'models' => [Realty::class]],
         'makler.ueber-uns' => ['groups' => ['translatable_makler'], 'models' => []],
         'makler.immobiliensuche' => ['groups' => ['translatable_search'], 'models' => [Realty::class]],
-        'makler.karriere' => ['groups' => ['translatable_vacancies'], 'models' => [JobVacancy::class]],
         'makler.kontakt' => ['groups' => ['translatable_contact', 'pages'], 'models' => [Department::class, Contactperson::class]],
         'makler.faq' => ['groups' => ['translatable_faq'], 'models' => [Question::class]],
         'technik.home' => ['groups' => ['translatable_technik'], 'models' => [Competence::class]],
         'technik.leistungen' => ['groups' => ['translatable_leistungen'], 'models' => [Competence::class]],
-        'technik.karriere' => ['groups' => ['translatable_vacancies'], 'models' => [JobVacancy::class]],
         'technik.kontakt' => ['groups' => ['translatable_contact', 'pages'], 'models' => [Department::class, Contactperson::class]],
         'technik.faq' => ['groups' => ['translatable_faq'], 'models' => [Question::class]],
         'impressum' => ['groups' => ['translatable_legal', 'pages'], 'models' => []],

@@ -105,22 +105,20 @@
              class="absolute top-full w-full shadow-xl lg:hidden bg-white z-[9999]">
             <div @class([
         "border-b-2 shadow lg:max-w-4xl xl:max-w-6xl mx-auto flex justify-between items-center p-4 w-full",
-        "bg-white dark:bg-logo-950 border-logo-900 dark:border-logo-50 text-logo-950 dark:text-logo-50 dark:border-logo-50" => Route::is('hausverwaltung.*'),
+        "bg-white dark:bg-logo-950 border-logo-900 dark:border-logo-50 text-logo-950 dark:text-logo-50 dark:border-logo-50" => !Route::is('makler.*', 'technik.*'),
         "bg-white dark:bg-technik-950 border-technik-900 dark:border-technik-50 text-technik-950 dark:text-technik-50 dark:border-technik-50" => Route::is('technik.*'),
         "bg-white dark:bg-makler-950 border-makler-900 dark:border-makler-50 text-makler-950 dark:text-makler-50 dark:border-makler-50" => Route::is('makler.*'),
 ])>
                 <ul class="flex flex-col space-y-8 text-lg font-bold uppercase">
-                    @if( Route::is('hausverwaltung.*', 'verwalterservice', 'makler.*', 'technik.*') )
-                        @foreach(collect($navigation['items'])->where('mobile') as $item)
-                            <a href="{{ route($item['route']) }}">{{ $item['label'] }}</a>
-                        @endforeach
-                    @endif
+                    @foreach(collect($navigation['items'])->where('mobile') as $item)
+                        <a href="{{ route($item['route']) }}">{{ $item['label'] }}</a>
+                    @endforeach
                 </ul>
             </div>
 
             <div @class([
         "grid grid-cols-2 w-full border-b-2 bg-white",
-        "border-logo-900 dark:border-logo-50 dark:bg-logo-950" => Route::is('hausverwaltung.*'),
+        "border-logo-900 dark:border-logo-50 dark:bg-logo-950" => !Route::is('makler.*', 'technik.*'),
         "border-technik-900 dark:border-technik-50 dark:bg-technik-950" => Route::is('technik.*'),
         "border-makler-900 dark:border-makler-50 dark:bg-makler-950" => Route::is('makler.*'),
 ])>
@@ -157,7 +155,7 @@
 
 
             <div @class([ "py-2 px-4 flex justify-between",
-             "bg-logo-900 dark:bg-logo-950" => Route::is('hausverwaltung.*'),
+             "bg-logo-900 dark:bg-logo-950" => !Route::is('makler.*', 'technik.*'),
              "bg-technik-900 dark:bg-technik-950" => Route::is('technik.*'),
              "bg-makler-900 dark:bg-makler-950" => Route::is('makler.*'),
              ])>

@@ -1,9 +1,5 @@
 <x-section>
-    <section @class([
-        "text-logo-950" => \Illuminate\Support\Facades\Route::is('hausverwaltung.*'),
-        "text-technik-950" => \Illuminate\Support\Facades\Route::is('technik.*'),
-        "text-makler-950" => \Illuminate\Support\Facades\Route::is('makler.*'),
-    ])>
+    <section class="text-logo-950">
         <div class="max-w-md">
             <x-headings level="1">
                 <x-slot name="tag">{{ $pagesSettings->vacancies_header }}</x-slot>

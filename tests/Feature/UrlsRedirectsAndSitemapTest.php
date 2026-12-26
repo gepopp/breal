@@ -47,7 +47,7 @@ class UrlsRedirectsAndSitemapTest extends TestCase
     public function test_addresses_in_other_letter_case_go_to_their_lowercase_page(): void
     {
         $this->get('/Makler')->assertRedirect(url('/makler'))->assertStatus(301);
-        $this->get('/Makler/Team?x=1')->assertRedirect(url('/makler/team').'?x=1')->assertStatus(301);
+        $this->get('/Makler/Kontakt?x=1')->assertRedirect(url('/makler/kontakt').'?x=1')->assertStatus(301);
         $this->get('/Diese-Seite-Gibt-Es-Nicht')->assertNotFound();
     }
 

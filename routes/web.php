@@ -50,9 +50,7 @@ Route::group(['as' => 'hausverwaltung.', 'localized' => true], function () {
     Route::get('/', FacilityManagment::class)->name('home');
     Route::get('/leistungen', Leistungen::class)->name('leistungen');
     Route::get('/service', Service::class)->name('service');
-    Route::get('/karriere', Vacancies::class)->name('karriere');
     Route::get('/kontakt', Contact::class)->name('kontakt');
-    Route::get('/team', Team::class)->name('team');
     Route::get('/faq', FAQ::class)->name('faq');
     Route::get('/leistung/{competence}', Compentence::class)->middleware(RedirectCompetenceToItsSection::class)->name('leistung');
 
@@ -62,9 +60,7 @@ Route::group(['prefix' => 'makler', 'as' => 'makler.', 'localized' => true], fun
     Route::get('/', RealEstate::class)->name('home');
     Route::get('/immobiliensuche', Immobiliensuche::class)->name('immobiliensuche');
     Route::get('/ueber-uns', Ueber::class)->name('ueber-uns');
-    Route::get('/karriere', Vacancies::class)->name('karriere');
     Route::get('/kontakt', Contact::class)->name('kontakt');
-    Route::get('/team', Team::class)->name('team');
     Route::get('/faq', FAQ::class)->name('faq');
     //    Route::get('/leistungen', \App\Livewire\Hausverwaltung\Leistungen::class)->name('leistungen');
     Route::get('/leistung/{competence}', Compentence::class)->middleware(RedirectCompetenceToItsSection::class)->name('leistung');
@@ -74,15 +70,17 @@ Route::group(['prefix' => 'makler', 'as' => 'makler.', 'localized' => true], fun
 
 Route::group(['prefix' => 'technik', 'as' => 'technik.', 'localized' => true], function () {
     Route::get('/', Technik::class)->name('home');
-    Route::get('/karriere', Vacancies::class)->name('karriere');
     Route::get('/kontakt', Contact::class)->name('kontakt');
-    Route::get('/team', Team::class)->name('team');
     Route::get('/faq', FAQ::class)->name('faq');
     Route::get('/leistungen', Leistungen::class)->name('leistungen');
     Route::get('/leistung/{competence}', Compentence::class)->middleware(RedirectCompetenceToItsSection::class)->name('leistung');
 });
 
 Route::group(['localized' => true], function () {
+
+    // One page each for the whole group; the old addresses under /makler and /technik redirect here (config/redirects.php).
+    Route::get('/karriere', Vacancies::class)->name('karriere');
+    Route::get('/team', Team::class)->name('team');
 
     Route::get('/faq/{slug}', FAQSingle::class)->name('faq.single');
     Route::get('/stellenanzeige/{JobVacancy}', JobVacancy::class)->name('stellenanzeige');

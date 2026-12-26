@@ -117,9 +117,9 @@ class CompanyContactDataTest extends TestCase
     public static function sectionPages(): array
     {
         return [
-            'verwaltung' => ['/team', 'be real Immobilienmanagement GmbH', 'office@bereal-immobilien.at'],
-            'makler' => ['/makler/team', 'be real Immobilienmakler GmbH', 'office@bereal-makler.at'],
-            'technik' => ['/technik/team', 'be real Baumanagement GmbH', 'office@bereal-technik.at'],
+            'verwaltung' => ['/kontakt', 'be real Immobilienmanagement GmbH', 'office@bereal-immobilien.at'],
+            'makler' => ['/makler/kontakt', 'be real Immobilienmakler GmbH', 'office@bereal-makler.at'],
+            'technik' => ['/technik/kontakt', 'be real Baumanagement GmbH', 'office@bereal-technik.at'],
         ];
     }
 
@@ -152,7 +152,7 @@ class CompanyContactDataTest extends TestCase
 
     public function test_english_footer_labels_the_hours(): void
     {
-        $footer = $this->footerOf($this->get('/en/makler/team')->getContent());
+        $footer = $this->footerOf($this->get('/en/makler/kontakt')->getContent());
 
         $this->assertStringContainsString('Phone hours', $footer);
         $this->assertStringContainsString('Mon–Thu 09:00–12:00 and 13:00–16:00', preg_replace('/\s+/u', ' ', strip_tags($footer)));
@@ -177,10 +177,8 @@ class CompanyContactDataTest extends TestCase
     }
 
     #[DataProvider('sectionPages')]
-    public function test_contact_area_shows_the_section_email_as_link_and_the_full_address(string $teamUri, string $legalName, string $email): void
+    public function test_contact_area_shows_the_section_email_as_link_and_the_full_address(string $uri, string $legalName, string $email): void
     {
-        $uri = str_replace('/team', '/kontakt', $teamUri);
-
         $response = $this->get($uri);
 
         $response->assertSee('href="mailto:'.$email.'"', false);
@@ -207,7 +205,7 @@ class CompanyContactDataTest extends TestCase
     public function test_no_page_links_with_a_wrong_mail_or_tel_scheme(): void
     {
         $paths = ['/', '/leistungen', '/service', '/karriere', '/kontakt', '/team', '/faq', '/unternehmensservice',
-            '/makler', '/makler/kontakt', '/makler/team', '/technik', '/technik/kontakt', '/technik/team',
+            '/makler', '/makler/kontakt', '/technik', '/technik/kontakt',
             '/impressum', '/barrierefreiheit', '/datenschutz', '/en', '/en/makler/kontakt', '/en/technik/kontakt'];
 
         foreach ($paths as $path) {

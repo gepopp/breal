@@ -75,14 +75,15 @@ class GalleryNoteAndSitemapTest extends TestCase
             ->assertDontSee('only available in German');
     }
 
-    public function test_sitemap_leaves_out_the_team_pages_that_share_the_team_canonical(): void
+    public function test_sitemap_lists_team_and_karriere_once_for_the_group(): void
     {
         $xml = $this->get('sitemap.xml')->assertOk()->getContent();
 
-        $this->assertStringContainsString('<loc>'.url('/team').'</loc>', $xml);
-        $this->assertStringContainsString('<loc>'.url('/en/team').'</loc>', $xml);
+        foreach (['/team', '/en/team', '/karriere', '/en/karriere'] as $path) {
+            $this->assertStringContainsString('<loc>'.url($path).'</loc>', $xml, $path);
+        }
 
-        foreach (['/makler/team', '/technik/team', '/en/makler/team', '/en/technik/team'] as $path) {
+        foreach (['/makler/team', '/technik/team', '/en/makler/team', '/en/technik/team', '/makler/karriere', '/technik/karriere', '/en/makler/karriere', '/en/technik/karriere'] as $path) {
             $this->assertStringNotContainsString('<loc>'.url($path).'</loc>', $xml, $path);
         }
     }

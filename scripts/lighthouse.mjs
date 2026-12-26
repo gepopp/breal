@@ -29,8 +29,8 @@ const only = args.only ? args.only.split(',') : null;
 const paths = [
     '/', '/makler', '/technik',
     '/leistungen', '/service', '/team', '/faq', '/karriere', '/kontakt',
-    '/makler/ueber-uns', '/makler/immobiliensuche', '/makler/team', '/makler/kontakt',
-    '/technik/leistungen', '/technik/team', '/technik/kontakt',
+    '/makler/ueber-uns', '/makler/immobiliensuche', '/makler/kontakt',
+    '/technik/leistungen', '/technik/kontakt',
     '/leistung/allgemeine-beratung', '/technik/leistung/energieausweis',
     '/impressum', '/datenschutz', '/barrierefreiheit',
     '/en',

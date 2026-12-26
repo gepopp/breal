@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use App\Services\LocaleUrls;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -26,7 +27,7 @@ class RedirectLegacyUrls
         $query = (string) $request->server->get('QUERY_STRING');
         $redirects = config('redirects.permanent');
 
-        $target = $redirects[$path.($query !== '' ? '?'.$query : '')] ?? $redirects[$path] ?? null;
+        $target = $redirects[$path.($query !== '' ? '?'.$query : '')] ?? $redirects[$path] ?? $redirects[Str::lower($path)] ?? null;
 
         if ($target === null) {
             return $next($request);

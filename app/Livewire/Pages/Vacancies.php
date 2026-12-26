@@ -2,7 +2,6 @@
 
 namespace App\Livewire\Pages;
 
-use App\Enums\CompaniesEnum;
 use App\Models\JobVacancy;
 use App\Services\PageMeta;
 use App\Settings\VacanciesSettings;
@@ -13,14 +12,10 @@ class Vacancies extends Component
 {
     use SplitsHtmlText;
 
-    public string $company = CompaniesEnum::Hausverwaltung->name;
-
     public string $text = '';
 
     public function mount(VacanciesSettings $pagesSettings)
     {
-        $this->company = CompaniesEnum::getByRoute();
-
         $this->text = $pagesSettings->vacancies_introtext;
     }
 
@@ -35,7 +30,7 @@ class Vacancies extends Component
             ->title(PageMeta::title('karriere'))
             ->layout('components.layouts.site')
             ->layoutData([
-                'canonical' => route($this->company === CompaniesEnum::Hausverwaltung->name ? 'hausverwaltung.karriere' : ($this->company === CompaniesEnum::Makler->name ? 'makler.karriere' : 'technik.karriere')),
+                'canonical' => route('karriere'),
                 'description' => PageMeta::description('karriere'),
             ]);
     }

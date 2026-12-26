@@ -25,8 +25,8 @@ class PageMetaTest extends TestCase
     {
         return [
             '/', '/leistungen', '/service', '/karriere', '/kontakt', '/team', '/faq', '/unternehmensservice',
-            '/makler', '/makler/ueber-uns', '/makler/immobiliensuche', '/makler/karriere', '/makler/kontakt', '/makler/team', '/makler/faq',
-            '/technik', '/technik/karriere', '/technik/kontakt', '/technik/team', '/technik/faq', '/technik/leistungen',
+            '/makler', '/makler/ueber-uns', '/makler/immobiliensuche', '/makler/kontakt', '/makler/faq',
+            '/technik', '/technik/kontakt', '/technik/faq', '/technik/leistungen',
             '/impressum', '/barrierefreiheit', '/datenschutz',
         ];
     }
@@ -95,11 +95,8 @@ class PageMetaTest extends TestCase
     public function test_section_pages_use_their_own_section_texts(): void
     {
         $this->assertSame('Unser Team – Hausverwaltung, Makler und Technik', $this->metaOf($this->get('/team'))['title']);
-        $this->assertSame('Unser Team – be real Makler in Wien', $this->metaOf($this->get('/makler/team'))['title']);
-        $this->assertSame('Unser Team – be real Technik in Wien', $this->metaOf($this->get('/technik/team'))['title']);
         $this->assertSame('be real Makler – Immobilien kaufen, verkaufen und mieten', $this->metaOf($this->get('/makler'))['title']);
         $this->assertSame('be real Technik – Baumanagement in Wien', $this->metaOf($this->get('/technik'))['title']);
-        $this->assertSame('Our team – be real Makler in Vienna', $this->metaOf($this->get('/en/makler/team'))['title']);
     }
 
     public function test_home_page_uses_the_proposed_title_and_description(): void
@@ -113,9 +110,9 @@ class PageMetaTest extends TestCase
     public function test_share_image_matches_the_section(): void
     {
         $this->assertStringEndsWith('/og-image.png', $this->metaOf($this->get('/'))['ogImage']);
-        $this->assertStringEndsWith('/og-makler.png', $this->metaOf($this->get('/makler/team'))['ogImage']);
-        $this->assertStringEndsWith('/og-technik.png', $this->metaOf($this->get('/technik/team'))['ogImage']);
-        $this->get('/makler/team')->assertSee('content="Logo be real Makler"', false);
+        $this->assertStringEndsWith('/og-makler.png', $this->metaOf($this->get('/makler/kontakt'))['ogImage']);
+        $this->assertStringEndsWith('/og-technik.png', $this->metaOf($this->get('/technik/kontakt'))['ogImage']);
+        $this->get('/makler/kontakt')->assertSee('content="Logo be real Makler"', false);
         $this->get('/en')->assertSee('content="en_GB"', false);
         $this->get('/')->assertSee('content="de_AT"', false);
     }

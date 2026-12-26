@@ -22,7 +22,7 @@ class NavigationAndFormAccessibilityTest extends TestCase
 
     public function test_both_menus_are_built_from_the_same_definition(): void
     {
-        foreach (['hausverwaltung', 'makler', 'technik'] as $company) {
+        foreach (['hausverwaltung', 'makler', 'technik', 'gruppe'] as $company) {
             $items = collect(MainNavigation::items($company));
 
             $this->assertTrue($items->every(fn (array $item): bool => $item['desktop'] || $item['mobile']), $company);
@@ -39,10 +39,12 @@ class NavigationAndFormAccessibilityTest extends TestCase
 
     public function test_every_company_menu_keeps_its_links_on_both_menus(): void
     {
-        foreach (['/' => 'hausverwaltung.team', '/makler' => 'makler.team', '/technik' => 'technik.team'] as $uri => $route) {
+        foreach (['/', '/makler', '/technik', '/impressum'] as $uri) {
             $html = $this->get($uri)->assertOk()->getContent();
 
-            $this->assertSame(2, substr_count($html, 'href="'.route($route).'"'), $uri);
+            foreach (['team', 'karriere'] as $route) {
+                $this->assertSame(2, substr_count($html, 'href="'.route($route).'"'), $uri.' '.$route);
+            }
         }
     }
 

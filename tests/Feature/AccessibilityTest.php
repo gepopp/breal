@@ -11,7 +11,7 @@ class AccessibilityTest extends TestCase
 
     public function test_page_offers_a_skip_link_to_the_main_landmark(): void
     {
-        $response = $this->get(route('hausverwaltung.team'));
+        $response = $this->get(route('team'));
 
         $response->assertOk();
         $response->assertSee('href="#main"', false);
@@ -20,7 +20,7 @@ class AccessibilityTest extends TestCase
 
     public function test_mobile_menu_toggle_is_a_labelled_button_with_expanded_state(): void
     {
-        $response = $this->get(route('hausverwaltung.team'));
+        $response = $this->get(route('team'));
 
         $response->assertSee('aria-controls="mobile-menu"', false);
         $response->assertSee('x-bind:aria-expanded="open.toString()"', false);

@@ -23,6 +23,12 @@ return [
         '/makler/start' => '/makler',
         '/technik/start' => '/technik',
 
+        // Team and Karriere exist once for the whole group.
+        '/makler/karriere' => '/karriere',
+        '/makler/team' => '/team',
+        '/technik/karriere' => '/karriere',
+        '/technik/team' => '/team',
+
         // Old Bontus Eybel website (bontus-eybel.at): the resident service page, indexed by Google, is now the service page.
         '/bewohnerservice' => '/service',
 
