@@ -111,6 +111,12 @@ class ContactForm extends Component
     {
         $data = $this->validate();
 
+        $files = $this->resolveUploads($data['uploads'] ?? []);
+
+        if ($files === null) {
+            return;
+        }
+
         $data['data']['company'] = CompaniesEnum::tryFrom($this->company)?->name ?? CompaniesEnum::Hausverwaltung->name;
         $data['data']['token'] = Str::uuid();
         $data['data']['locale'] = app()->getLocale();
@@ -122,20 +128,16 @@ class ContactForm extends Component
         $request = ContactRequest::create($data['data']);
 
         try {
-            foreach ($data['uploads'] ?? [] as $upload) {
-                $file = $this->resolveTemporaryUpload($upload['tmpFilename']);
-
-                if ($file === null) {
-                    continue;
-                }
-
+            foreach ($files as ['file' => $file, 'name' => $name]) {
+                // The temporary file is copied, not moved: the visitor needs it again if sending fails.
                 $media = $request->addMedia($file->getRealPath())
-                    ->usingName($upload['name'])
+                    ->preservingOriginal()
+                    ->usingName($name)
                     ->toMediaCollection('uploads', ContactRequest::UPLOAD_DISK);
 
                 // The private disk does not throw, so a failed write would go unnoticed.
                 if (! Storage::disk(ContactRequest::UPLOAD_DISK)->exists($media->getPathRelativeToRoot())) {
-                    throw new RuntimeException("Upload {$upload['name']} was not stored on the private disk.");
+                    throw new RuntimeException("Upload {$name} was not stored on the private disk.");
                 }
             }
 
@@ -148,6 +150,10 @@ class ContactForm extends Component
             $this->addError('save', __('contact.form.send_failed'));
 
             return;
+        }
+
+        foreach ($files as ['file' => $file]) {
+            $file->delete();
         }
 
         $this->reset();
@@ -186,6 +192,32 @@ class ContactForm extends Component
     public function placeholder(): string
     {
         return '<div class="min-h-[52rem]" aria-busy="true"></div>';
+    }
+
+    /**
+     * The temporary files of all uploads, or null (with an error on the form) when one of them is gone, e.g. because
+     * the form was open for more than a day: a request must not be sent without a file the visitor attached.
+     *
+     * @param  array<array{tmpFilename: string, name: string}>  $uploads
+     * @return list<array{file: TemporaryUploadedFile, name: string}>|null
+     */
+    private function resolveUploads(array $uploads): ?array
+    {
+        $files = [];
+
+        foreach ($uploads as $upload) {
+            $file = $this->resolveTemporaryUpload($upload['tmpFilename']);
+
+            if ($file === null) {
+                $this->addError('uploads', __('contact.form.upload_missing', ['name' => $upload['name']]));
+
+                return null;
+            }
+
+            $files[] = ['file' => $file, 'name' => $upload['name']];
+        }
+
+        return $files;
     }
 
     /**

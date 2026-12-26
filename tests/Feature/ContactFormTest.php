@@ -225,13 +225,11 @@ bitte um Infos.</p><p>&lt;script&gt;alert(1)&lt;/script&gt;</p>',
                 'name' => 'evil',
             ]])
             ->call('submitWithoutAddress')
-            ->assertHasNoErrors()
-            ->assertSet('is_sent', true);
+            ->assertHasErrors('uploads')
+            ->assertSet('is_sent', false);
 
-        $this->assertCount(
-            0,
-            ContactRequest::withoutGlobalScopes()->firstOrFail()->getMedia('uploads')
-        );
+        $this->assertDatabaseCount('contact_requests', 0);
+        Mail::assertNothingQueued();
     }
 
     public function test_save_rejects_non_array_upload_entry(): void
