@@ -9,6 +9,7 @@ use App\Models\ContactRequest;
 use Database\Factories\QuestionFactory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
 use Livewire\Livewire;
@@ -227,12 +228,12 @@ class EnglishContentTest extends TestCase
             foreach ($matches[1] as $key) {
                 $key = stripslashes($key);
 
-                if (! array_key_exists($key, $english) && ! str_contains($key, '::') && ! str_ends_with($key, '.')) {
+                if (! array_key_exists($key, $english) && ! Lang::hasForLocale($key, 'en') && ! str_contains($key, '::') && ! str_ends_with($key, '.')) {
                     $missing[$key] = basename($path);
                 }
             }
         }
 
-        $this->assertSame([], $missing, 'Keys without English text in lang/en.json: '.json_encode($missing, JSON_UNESCAPED_UNICODE));
+        $this->assertSame([], $missing, 'Keys without English text in lang/en.json or lang/en: '.json_encode($missing, JSON_UNESCAPED_UNICODE));
     }
 }
