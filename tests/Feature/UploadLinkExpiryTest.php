@@ -43,6 +43,15 @@ class UploadLinkExpiryTest extends TestCase
         $this->assertGreaterThan(5 * 24 * 3600, $seconds);
     }
 
+    public function test_the_visitor_mail_names_the_real_validity_of_the_links(): void
+    {
+        $this->freezeTime();
+        $days = (int) now()->diffInDays(ContactRequest::uploadLinkExpiresAt());
+
+        $this->assertStringContainsString("{$days} Tage", __('mail.confirmed.uploads_valid', locale: 'de'));
+        $this->assertStringContainsString("{$days} days", __('mail.confirmed.uploads_valid', locale: 'en'));
+    }
+
     public function test_the_expiry_can_be_signed_for_the_private_bucket(): void
     {
         $url = $this->s3Disk()->temporaryUrl('uploads/photo.jpg', ContactRequest::uploadLinkExpiresAt());

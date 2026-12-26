@@ -44,7 +44,7 @@
     "mail.confirmed.team": "Your be real team!",
     "mail.confirmed.details": "Your details",
     "mail.confirmed.uploads": "Your uploaded files",
-    "mail.confirmed.uploads_valid": "These links are valid for 7 days.",
+    "mail.confirmed.uploads_valid": "These links are valid for 6 days.",
     "faq.questions_cta": "Do you have questions or suggestions on this topic?",
     "faq.contact_us": "Contact us",
     "faq.as_of": "As of: :date",
