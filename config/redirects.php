@@ -23,6 +23,9 @@ return [
         '/makler/start' => '/makler',
         '/technik/start' => '/technik',
 
+        // The page about the Makler company was removed; its text is on the start page of the section.
+        '/makler/ueber-uns' => '/makler',
+
         // Team and Karriere exist once for the whole group.
         '/makler/karriere' => '/karriere',
         '/makler/team' => '/team',

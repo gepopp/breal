@@ -209,16 +209,13 @@ class UrlsRedirectsAndSitemapTest extends TestCase
         $this->assertDatabaseHas('competences', ['slug' => 'alias-qui-vel-ea-repellendus']);
     }
 
-    public function test_about_page_shows_the_makler_about_content_and_is_indexable(): void
+    public function test_the_removed_makler_about_page_redirects_to_the_makler_start_page_with_its_content(): void
     {
-        $response = $this->get('/makler/ueber-uns')
-            ->assertOk()
-            ->assertSee('Über uns')
-            ->assertSee('Geschäftsführerin und Eigentümerin Tanja Bachschwöller')
-            ->assertDontSee('name="robots"', false);
+        $this->get('/makler/ueber-uns')->assertStatus(301)->assertRedirect($this->root().'/makler');
+        $this->get('/en/makler/ueber-uns')->assertStatus(301)->assertRedirect($this->root().'/en/makler');
 
-        $this->assertSame(1, substr_count($response->getContent(), '<h1'));
-        $this->get('/en/makler/ueber-uns')->assertOk()->assertSee('About us')->assertSee('Managing Director and Owner Tanja Bachschwöller');
+        $this->get('/makler')->assertOk()->assertSee('Geschäftsführerin und Eigentümerin Tanja Bachschwöller');
+        $this->get('/en/makler')->assertOk()->assertSee('Managing Director and Owner Tanja Bachschwöller');
     }
 
     public function test_sitemap_lists_every_page_once_with_lastmod_and_alternates(): void
@@ -241,8 +238,8 @@ class UrlsRedirectsAndSitemapTest extends TestCase
             $this->assertContains($this->root().($path === '/' ? '' : $path), $locations, $path);
         }
 
-        $this->assertContains($this->root().'/makler/ueber-uns', $locations);
-        $this->assertContains($this->root().'/en/makler/ueber-uns', $locations);
+        $this->assertNotContains($this->root().'/makler/ueber-uns', $locations);
+        $this->assertNotContains($this->root().'/en/makler/ueber-uns', $locations);
 
         foreach ($locations as $location) {
             $this->assertStringNotContainsString('/sitemap', $location);

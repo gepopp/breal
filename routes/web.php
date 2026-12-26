@@ -14,7 +14,6 @@ use App\Livewire\Landing\FacilityManagment;
 use App\Livewire\Landing\RealEstate;
 use App\Livewire\Landing\Technik;
 use App\Livewire\Makler\Immobiliensuche;
-use App\Livewire\Makler\Ueber;
 use App\Livewire\Pages\AccessabilityDeclaration;
 use App\Livewire\Pages\Compentence;
 use App\Livewire\Pages\Contact;
@@ -59,7 +58,6 @@ Route::group(['as' => 'hausverwaltung.', 'localized' => true], function () {
 Route::group(['prefix' => 'makler', 'as' => 'makler.', 'localized' => true], function () {
     Route::get('/', RealEstate::class)->name('home');
     Route::get('/immobiliensuche', Immobiliensuche::class)->name('immobiliensuche');
-    Route::get('/ueber-uns', Ueber::class)->name('ueber-uns');
     Route::get('/kontakt', Contact::class)->name('kontakt');
     Route::get('/faq', FAQ::class)->name('faq');
     //    Route::get('/leistungen', \App\Livewire\Hausverwaltung\Leistungen::class)->name('leistungen');

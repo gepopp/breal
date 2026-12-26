@@ -40,7 +40,6 @@ class SitemapBuilder
         'hausverwaltung.faq' => ['groups' => ['translatable_faq'], 'models' => [Question::class]],
         'verwalterservice' => ['groups' => ['translatable_verwalterservicelandingpage'], 'models' => [ServiceCard::class]],
         'makler.home' => ['groups' => ['translatable_makler'], 'models' => [Realty::class]],
-        'makler.ueber-uns' => ['groups' => ['translatable_makler'], 'models' => []],
         'makler.immobiliensuche' => ['groups' => ['translatable_search'], 'models' => [Realty::class]],
         'makler.kontakt' => ['groups' => ['translatable_contact', 'pages'], 'models' => [Department::class, Contactperson::class]],
         'makler.faq' => ['groups' => ['translatable_faq'], 'models' => [Question::class]],

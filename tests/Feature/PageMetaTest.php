@@ -25,7 +25,7 @@ class PageMetaTest extends TestCase
     {
         return [
             '/', '/leistungen', '/service', '/karriere', '/kontakt', '/team', '/faq', '/unternehmensservice',
-            '/makler', '/makler/ueber-uns', '/makler/immobiliensuche', '/makler/kontakt', '/makler/faq',
+            '/makler', '/makler/immobiliensuche', '/makler/kontakt', '/makler/faq',
             '/technik', '/technik/kontakt', '/technik/faq', '/technik/leistungen',
             '/impressum', '/barrierefreiheit', '/datenschutz',
         ];

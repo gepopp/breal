@@ -72,9 +72,9 @@ class ManagingDirectorNameTest extends TestCase
         }
     }
 
-    public function test_makler_about_page_shows_the_full_name(): void
+    public function test_makler_start_page_shows_the_full_name(): void
     {
-        $this->get('/makler/ueber-uns')->assertOk()->assertSee('Tanja Bachschwöller-Eybel');
-        $this->get('/en/makler/ueber-uns')->assertOk()->assertSee('Tanja Bachschwöller-Eybel');
+        $this->get('/makler')->assertOk()->assertSee('Tanja Bachschwöller-Eybel');
+        $this->get('/en/makler')->assertOk()->assertSee('Tanja Bachschwöller-Eybel');
     }
 }
