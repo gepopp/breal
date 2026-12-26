@@ -59,7 +59,6 @@ class ContactRequestCompanyTest extends TestCase
 
         Livewire::test(ContactForm::class)
             ->set('company', $company)
-            ->set('address', false)
             ->set('data.subject', 'Frage')
             ->set('data.firstname', 'Max')
             ->set('data.lastname', 'Muster')
@@ -67,7 +66,7 @@ class ContactRequestCompanyTest extends TestCase
             ->set('data.phone', '+43 123 456789')
             ->set('data.message', 'Hallo')
             ->set('data.terms', true)
-            ->call('submitWithoutAddress')
+            ->call('save')
             ->assertHasNoErrors();
     }
 

@@ -89,8 +89,8 @@ class TurnstileTest extends TestCase
     {
         Http::fake();
 
-        $this->filledForm()->set('data.phone', '')->call('save')
-            ->assertHasErrors('data.phone')
+        $this->filledForm()->set('data.message', '')->call('save')
+            ->assertHasErrors('data.message')
             ->assertSet('turnstileToken', 'the-token');
 
         Http::assertNothingSent();

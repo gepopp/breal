@@ -30,7 +30,6 @@ class ContactFormTest extends TestCase
     private function validContactForm(): Testable
     {
         return Livewire::test(ContactForm::class)
-            ->set('address', false)
             ->set('data.subject', 'Anfrage')
             ->set('data.firstname', 'Max')
             ->set('data.lastname', 'Mustermann')
@@ -53,7 +52,7 @@ class ContactFormTest extends TestCase
             ->set('data.message', 'Bitte um Infos.')
             ->set('data.address', 'Testgasse 1, 1010 Wien')
             ->set('data.terms', true)
-            ->call('submitWithAddress')
+            ->call('save')
             ->assertHasNoErrors()
             ->assertSet('is_sent', true);
 
@@ -68,50 +67,6 @@ class ContactFormTest extends TestCase
         Mail::assertQueued(NewContactRequestAdminMail::class, fn (NewContactRequestAdminMail $mail) => $mail->hasTo(ContactForm::RECIPIENT));
         Mail::assertQueued(ContactRequestConfirmedMail::class, fn (ContactRequestConfirmedMail $mail) => $mail->hasTo('max@gmail.com'));
         Mail::assertQueuedCount(2);
-    }
-
-    public function test_submission_without_address_is_allowed_when_disabled(): void
-    {
-        Mail::fake();
-
-        Livewire::test(ContactForm::class)
-            ->set('address', false)
-            ->set('data.subject', 'Anfrage')
-            ->set('data.firstname', 'Max')
-            ->set('data.lastname', 'Mustermann')
-            ->set('data.email', 'max@gmail.com')
-            ->set('data.phone', '+43 123 456789')
-            ->set('data.message', 'Text.')
-            ->set('data.terms', true)
-            ->call('submitWithoutAddress')
-            ->assertHasNoErrors()
-            ->assertSet('is_sent', true);
-
-        $this->assertDatabaseHas('contact_requests', [
-            'email' => 'max@gmail.com',
-            'address' => null,
-        ]);
-    }
-
-    public function test_address_is_required_when_submitting_with_address(): void
-    {
-        Mail::fake();
-
-        Livewire::test(ContactForm::class)
-            ->set('data.subject', 'Anfrage')
-            ->set('data.firstname', 'Max')
-            ->set('data.lastname', 'Mustermann')
-            ->set('data.email', 'max@gmail.com')
-            ->set('data.phone', '+43 123 456789')
-            ->set('data.message', 'Text.')
-            ->set('data.address', null)
-            ->set('data.terms', true)
-            ->call('submitWithAddress')
-            ->assertHasErrors(['data.address' => 'required']);
-
-        $this->assertDatabaseCount('contact_requests', 0);
-        Mail::assertNothingQueued();
-        Mail::assertNothingSent();
     }
 
     public function test_confirmation_route_dispatches_admin_and_user_mails_with_contact_request(): void
@@ -170,7 +125,7 @@ bitte um Infos.
 <script>alert(1)</script>')
             ->set('data.address', 'Testgasse 1, 1010 Wien')
             ->set('data.terms', true)
-            ->call('submitWithAddress')
+            ->call('save')
             ->assertHasNoErrors();
 
         $this->assertSame(
@@ -204,7 +159,7 @@ bitte um Infos.</p><p>&lt;script&gt;alert(1)&lt;/script&gt;</p>',
                 'extension' => 'png',
                 'size' => 999999,
             ]])
-            ->call('submitWithoutAddress')
+            ->call('save')
             ->assertHasNoErrors()
             ->assertSet('is_sent', true);
 
@@ -225,7 +180,7 @@ bitte um Infos.</p><p>&lt;script&gt;alert(1)&lt;/script&gt;</p>',
                 'tmpFilename' => '../../../../etc/passwd',
                 'name' => 'evil',
             ]])
-            ->call('submitWithoutAddress')
+            ->call('save')
             ->assertHasErrors('uploads')
             ->assertSet('is_sent', false);
 
@@ -239,7 +194,7 @@ bitte um Infos.</p><p>&lt;script&gt;alert(1)&lt;/script&gt;</p>',
 
         $this->validContactForm()
             ->set('uploads', [123])
-            ->call('submitWithoutAddress')
+            ->call('save')
             ->assertHasErrors(['uploads.0'])
             ->assertSet('is_sent', false);
 

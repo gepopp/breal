@@ -559,12 +559,14 @@
                 <tr>
                     <td height="20" style="font-size:20px;line-height:20px;">&nbsp;</td>
                 </tr>
-                <tr>
-                    <td align="center"
-                        style="font-family:'Poppins',Arial,Helvetica,sans-serif;font-size:18px;line-height:32px;font-weight:400;font-style:normal;color:#1b1b18;text-decoration:none;letter-spacing:0px;">
-                        {{ $contactRequest->subject }}
-                    </td>
-                </tr>
+                @if($contactRequest->subject)
+                    <tr>
+                        <td align="center"
+                            style="font-family:'Poppins',Arial,Helvetica,sans-serif;font-size:18px;line-height:32px;font-weight:400;font-style:normal;color:#1b1b18;text-decoration:none;letter-spacing:0px;">
+                            {{ $contactRequest->subject }}
+                        </td>
+                    </tr>
+                @endif
                 <tr>
                     <td align="center"
                         style="font-family:'Poppins',Arial,Helvetica,sans-serif;font-size:18px;line-height:32px;font-weight:400;font-style:normal;color:#1b1b18;text-decoration:none;letter-spacing:0px;">
@@ -577,12 +579,14 @@
                         {{ $contactRequest->email }}
                     </td>
                 </tr>
-                <tr>
-                    <td align="center"
-                        style="font-family:'Poppins',Arial,Helvetica,sans-serif;font-size:18px;line-height:32px;font-weight:400;font-style:normal;color:#1b1b18;text-decoration:none;letter-spacing:0px;">
-                        {{ $contactRequest->phone }}
-                    </td>
-                </tr>
+                @if($contactRequest->phone)
+                    <tr>
+                        <td align="center"
+                            style="font-family:'Poppins',Arial,Helvetica,sans-serif;font-size:18px;line-height:32px;font-weight:400;font-style:normal;color:#1b1b18;text-decoration:none;letter-spacing:0px;">
+                            {{ $contactRequest->phone }}
+                        </td>
+                    </tr>
+                @endif
                 @if($contactRequest->address)
                     <tr>
                         <td align="center"

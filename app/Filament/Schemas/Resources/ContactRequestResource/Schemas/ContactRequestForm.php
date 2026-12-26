@@ -25,10 +25,8 @@ class ContactRequestForm
                     ->required(),
                 TextInput::make('phone')
                     ->tel()
-                    ->required(),
-                TextInput::make('address')
-                    ->tel()
-                    ->required(),
+                    ->dehydrateStateUsing(fn (?string $state): string => (string) $state),
+                TextInput::make('address'),
                 RichEditor::make('message')
                     ->required(),
                 Select::make('company')

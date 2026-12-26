@@ -19,13 +19,13 @@
                     <flux:input wire:model="data.firstname" label="{{ __('contact.form.firstname') }}" autocomplete="given-name" required badge="{{ __('form.required') }}"/>
                     <flux:input wire:model="data.lastname" label="{{ __('contact.form.lastname') }}" autocomplete="family-name" required badge="{{ __('form.required') }}"/>
                     <flux:input wire:model="data.email" label="{{ __('form.email') }}" type="email" autocomplete="email" required badge="{{ __('form.required') }}"/>
-                    <flux:input wire:model="data.phone" label="{{ __('contact.form.phone') }}" type="tel" autocomplete="tel" required badge="{{ __('form.required') }}"/>
+                    <flux:input wire:model="data.phone" label="{{ __('contact.form.phone') }}" type="tel" autocomplete="tel" :required="$damageReport" :badge="$damageReport ? __('form.required') : null"/>
 
                     <div class="md:col-span-2 space-y-4">
-                        @if($address)
-                            <flux:input wire:model="data.address" description="{{ __('contact.form.address_description') }}" label="{{ __('contact.form.property_address') }}" required badge="{{ __('form.required') }}"/>
+                        @if($this->asksForAddress())
+                            <flux:input wire:model="data.address" :description="$damageReport ? __('contact.form.address_description') : __('contact.form.address_optional_description')" label="{{ __('contact.form.property_address') }}" :required="$damageReport" :badge="$damageReport ? __('form.required') : null"/>
                         @endif
-                        <flux:input wire:model="data.subject" label="{{ __('contact.form.subject') }}" required badge="{{ __('form.required') }}"/>
+                        <flux:input wire:model="data.subject" label="{{ __('contact.form.subject') }}" :required="$damageReport" :badge="$damageReport ? __('form.required') : null"/>
                         <flux:textarea wire:model="data.message" label="{{ __('contact.form.message') }}" rows="6" required badge="{{ __('form.required') }}"/>
                     </div>
 
@@ -61,30 +61,10 @@
                          x-on:upload.window="isLoading = $event.detail"
                          wire:ignore
                     >
-                        @if($address)
-                            <div :class="isLoading ? 'opacity-0' : 'opacity-100'" class="transition-all duration-500 ease-in-out delay-[1s]">
-                                <x-button>{{ __('contact.form.submit') }}</x-button>
-                            </div>
-                        @else
-                            <flux:button type="button" variant="primary" x-on:click="$flux.modal('damage').show()">{{ __('contact.form.submit') }}</flux:button>
-                        @endif
-
-                    </div>
-
-                    <flux:modal name="damage" class="md:w-96">
-                        <div class="space-y-6">
-                            <div>
-                                <flux:heading size="lg">{{ __('contact.form.damage_heading') }}</flux:heading>
-                                <flux:text class="mt-2">{{ __('contact.form.damage_description') }}</flux:text>
-                            </div>
-                            <flux:input label="{{ __('contact.form.address') }}" badge="{{ __('form.required') }}" wire:model="data.address"/>
-                            <div class="flex items-center">
-                                <flux:spacer />
-                                <flux:button type="button" wire:click="submitWithoutAddress" size="xs" variant="ghost">{{ __('contact.form.no_damage') }}</flux:button>
-                                <flux:button type="button" wire:click="submitWithAddress" variant="primary">{{ __('contact.form.submit') }}</flux:button>
-                            </div>
+                        <div :class="isLoading ? 'opacity-0' : 'opacity-100'" class="transition-all duration-500 ease-in-out delay-[1s]">
+                            <x-button>{{ __('contact.form.submit') }}</x-button>
                         </div>
-                    </flux:modal>
+                    </div>
 
                 </form>
 

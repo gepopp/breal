@@ -60,7 +60,7 @@ class ContactFormFailureTest extends TestCase
         Mail::shouldReceive('to')->andThrow(new RuntimeException('mail service down'));
 
         $this->filledForm()
-            ->call('submitWithAddress')
+            ->call('save')
             ->assertHasErrors('save')
             ->assertSet('is_sent', false);
 
@@ -76,7 +76,7 @@ class ContactFormFailureTest extends TestCase
         $this->useLocalPrivateDisk($blocked);
 
         $this->filledForm([$this->upload()])
-            ->call('submitWithAddress')
+            ->call('save')
             ->assertHasErrors('save')
             ->assertSet('is_sent', false);
 
@@ -93,7 +93,7 @@ class ContactFormFailureTest extends TestCase
         $this->useLocalPrivateDisk($root);
 
         $this->filledForm([$this->upload()])
-            ->call('submitWithAddress')
+            ->call('save')
             ->assertHasNoErrors()
             ->assertSet('is_sent', true);
 
@@ -110,12 +110,12 @@ class ContactFormFailureTest extends TestCase
 
         $mailer = Mail::getFacadeRoot();
         Mail::shouldReceive('to')->once()->andThrow(new RuntimeException('mail service down'));
-        $form->call('submitWithAddress')->assertHasErrors('save')->assertSet('is_sent', false);
+        $form->call('save')->assertHasErrors('save')->assertSet('is_sent', false);
         $this->assertSame('content', Storage::disk('tmp-for-tests')->get(self::TEMPORARY_FILE));
 
         Mail::swap($mailer);
         Mail::fake();
-        $form->call('submitWithAddress')->assertHasNoErrors()->assertSet('is_sent', true);
+        $form->call('save')->assertHasNoErrors()->assertSet('is_sent', true);
 
         $media = ContactRequest::withoutGlobalScopes()->sole()->getMedia('uploads')->sole();
         $this->assertSame(strlen('content'), (int) $media->size);
@@ -130,7 +130,7 @@ class ContactFormFailureTest extends TestCase
         // The whole directory, because Livewire creates a missing temporary file anew while tests run.
         Storage::disk('tmp-for-tests')->deleteDirectory('livewire-tmp');
 
-        $form->call('submitWithAddress')
+        $form->call('save')
             ->assertHasErrors('uploads')
             ->assertSee(__('contact.form.upload_missing', ['name' => 'plan.txt']))
             ->assertSet('is_sent', false);
@@ -144,7 +144,7 @@ class ContactFormFailureTest extends TestCase
         Mail::shouldReceive('to')->andThrow(new RuntimeException('mail service down'));
 
         $this->filledForm()
-            ->call('submitWithAddress')
+            ->call('save')
             ->assertSee(__('contact.form.send_failed'));
     }
 }

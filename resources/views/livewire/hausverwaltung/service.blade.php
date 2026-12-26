@@ -77,13 +77,13 @@
 
                     @if($selected['form'] === 'form')
                         <div class="px-3">
-                            <livewire:contact-form :sidebar="false" wire:key="form_without_address"/>
+                            <livewire:contact-form :sidebar="false" wire:key="contact_form"/>
                         </div>
                     @endif
 
                     @if($selected['form'] === 'address')
                         <div class="px-3">
-                            <livewire:contact-form :sidebar="false" :address="true" wire:key="form_with_address"/>
+                            <livewire:contact-form :sidebar="false" :damage-report="true" wire:key="damage_report_form"/>
                         </div>
                     @endif
 

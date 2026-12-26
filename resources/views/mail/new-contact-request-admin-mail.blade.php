@@ -5,13 +5,17 @@
 **Bereich:** {{ $contactRequest->company }}
 @endif
 
+@if($contactRequest->subject)
 {{ $contactRequest->subject }}
+@endif
 
 {{ $contactRequest->firstname }} {{ $contactRequest->lastname }}
 
 [{{ $contactRequest->email }}](mailto:{{ $contactRequest->email }})
 
+@if($contactRequest->phone)
 [{{ $contactRequest->phone }}]({{ \App\Services\CompanyInfo::telUri($contactRequest->phone) }})
+@endif
 
 @if($contactRequest->address)
 {{ $contactRequest->address }}

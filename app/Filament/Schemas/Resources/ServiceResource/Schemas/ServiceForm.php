@@ -41,8 +41,8 @@ class ServiceForm
                 Select::make('form')
                     ->label('Formular')
                     ->options([
-                        'form'    => 'Kontaktformular',
-                        'address' => 'mit Adressfeld',
+                        'form' => 'Kontaktformular',
+                        'address' => 'Schadensmeldung (Adresse, Telefon und Betreff verpflichtend)',
                     ])
                     ->nullable(),
 
@@ -51,9 +51,9 @@ class ServiceForm
                     ->schema([
 
                         FileUpload::make('path')
-                            ->getUploadedFileNameForStorageUsing(fn(TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
+                            ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file): string => (string) str($file->getClientOriginalName())
                                 ->replace(' ', '_')
-                                ->prepend(now()->format('Ymd_His')),)
+                                ->prepend(now()->format('Ymd_His')), )
                             ->disk('hetzner')
                             ->visibility('public')
                             ->required()
@@ -85,10 +85,10 @@ class ServiceForm
                         Radio::make('icon')
                             ->label('Symbol')
                             ->options([
-                                'none'       => '❌ Keines',
+                                'none' => '❌ Keines',
                                 'rufzeichen' => '❗ Rufzeichen',
-                                'stern'      => '⭐ Stern',
-                                'arrow'      => '➡️ Pfeil',
+                                'stern' => '⭐ Stern',
+                                'arrow' => '➡️ Pfeil',
                             ])
                             ->inline()
                             ->required(),

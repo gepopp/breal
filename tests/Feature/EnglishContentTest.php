@@ -117,7 +117,6 @@ class EnglishContentTest extends TestCase
         app()->setLocale('en');
 
         Livewire::test(ContactForm::class)
-            ->set('address', false)
             ->set('data.subject', 'Question')
             ->set('data.firstname', 'Jane')
             ->set('data.lastname', 'Doe')
@@ -125,7 +124,7 @@ class EnglishContentTest extends TestCase
             ->set('data.phone', '+43 123 456789')
             ->set('data.message', 'Hello')
             ->set('data.terms', true)
-            ->call('submitWithoutAddress')
+            ->call('save')
             ->assertHasNoErrors();
 
         $this->assertDatabaseHas('contact_requests', ['email' => 'jane@gmail.com', 'locale' => 'en']);
@@ -137,7 +136,6 @@ class EnglishContentTest extends TestCase
         Mail::fake();
 
         Livewire::test(ContactForm::class)
-            ->set('address', false)
             ->set('data.subject', 'Frage')
             ->set('data.firstname', 'Max')
             ->set('data.lastname', 'Muster')
@@ -145,7 +143,7 @@ class EnglishContentTest extends TestCase
             ->set('data.phone', '+43 123 456789')
             ->set('data.message', 'Hallo')
             ->set('data.terms', true)
-            ->call('submitWithoutAddress')
+            ->call('save')
             ->assertHasNoErrors();
 
         $this->assertDatabaseHas('contact_requests', ['email' => 'max@gmail.com', 'locale' => 'de']);

@@ -24,7 +24,10 @@ class ContactForm extends Component
 
     public bool $sidebar = true;
 
-    public bool $address = true;
+    /**
+     * A damage report needs the address and a phone number for queries; a general inquiry needs neither.
+     */
+    public bool $damageReport = false;
 
     /**
      * The business area (name of CompaniesEnum) of the page the form is on.
@@ -85,14 +88,14 @@ class ContactForm extends Component
     public function rules()
     {
         return [
-            'data.subject' => ['required', 'string', 'max:255'],
+            'data.subject' => [$this->damageReport ? 'required' : 'nullable', 'string', 'max:255'],
             'data.firstname' => ['required', 'string', 'max:255'],
             'data.lastname' => ['required', 'string', 'max:255'],
             'data.email' => ['required', 'string', 'email:rfc,dns', 'max:255'],
-            'data.phone' => ['required', 'string', 'max:255'],
+            'data.phone' => [$this->damageReport ? 'required' : 'nullable', 'string', 'max:255'],
             'data.message' => ['required', 'string'],
             'data.terms' => ['required', 'accepted'],
-            'data.address' => $this->address ? ['required', 'string', 'max:255'] : ['nullable'],
+            'data.address' => [$this->damageReport ? 'required' : 'nullable', 'string', 'max:255'],
             'uploads' => ['nullable', 'array', 'max:5'],
             'uploads.*' => ['array'],
             'uploads.*.tmpFilename' => ['required', 'string', 'max:255'],
@@ -100,18 +103,12 @@ class ContactForm extends Component
         ];
     }
 
-    public function submitWithoutAddress()
+    /**
+     * Visitors of the Makler look for a property, so they have no address to give.
+     */
+    public function asksForAddress(): bool
     {
-        $this->validate();
-        $this->address = false;
-        $this->save();
-    }
-
-    public function submitWithAddress()
-    {
-        $this->validate();
-        $this->address = true;
-        $this->save();
+        return $this->damageReport || $this->company !== CompaniesEnum::Makler->name;
     }
 
     public function save()
@@ -144,6 +141,11 @@ class ContactForm extends Component
         unset($data['data']['terms']);
 
         $data['data']['message'] = $this->messageAsHtml($data['data']['message']);
+
+        // The phone column does not allow null.
+        $data['data']['phone'] = trim((string) $data['data']['phone']);
+        $data['data']['subject'] = trim((string) $data['data']['subject']) ?: null;
+        $data['data']['address'] = $this->asksForAddress() ? (trim((string) $data['data']['address']) ?: null) : null;
 
         $request = ContactRequest::create($data['data']);
 
@@ -179,7 +181,7 @@ class ContactForm extends Component
             $file->delete();
         }
 
-        $this->reset();
+        $this->reset('data', 'uploads');
 
         $this->is_sent = true;
     }
