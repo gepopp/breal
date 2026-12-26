@@ -24,8 +24,12 @@
 **Anhänge:**
 
 @foreach($uploads as $upload)
-- [{!! \App\Mail\NewContactRequestAdminMail::markdownText(\App\Models\ContactRequest::uploadName($upload)) !!}]({{ $upload->getTemporaryUrl(\App\Models\ContactRequest::uploadLinkExpiresAt()) }})
+- [{!! \App\Mail\NewContactRequestAdminMail::markdownText(\App\Models\ContactRequest::uploadName($upload)) !!}]({{ $upload->getTemporaryUrl(\App\Models\ContactRequest::uploadLinkExpiresAt()) }}){{ $attachedUploads->contains('id', $upload->id) ? '' : ' (nur als Link)' }}
 @endforeach
+
+@if($attachedUploads->count() < $uploads->count())
+Dateien mit dem Hinweis „nur als Link“ sind zu groß für diese E-Mail. Die Links funktionieren bis {{ \App\Models\ContactRequest::uploadLinkExpiresAt()->format('d.m.Y') }}, danach finden Sie die Dateien im [Backend]({{ url('/admin') }}).
+@endif
 @endif
 
 </x-mail::message>

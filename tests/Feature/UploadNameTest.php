@@ -42,12 +42,17 @@ class UploadNameTest extends TestCase
             'phone' => '+43 123 456789', 'message' => 'Hallo', 'token' => 'the-token', 'verified_at' => now(),
         ]);
 
+        $this->addUpload($contactRequest, $name);
+
+        return $contactRequest->fresh();
+    }
+
+    private function addUpload(ContactRequest $contactRequest, string $name): void
+    {
         $contactRequest->addMediaFromString('content')
             ->usingFileName('zQU6uv4rnYvK.pdf')
             ->usingName($name)
             ->toMediaCollection('uploads', ContactRequest::UPLOAD_DISK);
-
-        return $contactRequest->fresh();
     }
 
     public function test_both_mails_and_the_attachment_show_the_original_name(): void
@@ -105,6 +110,27 @@ class UploadNameTest extends TestCase
 
         $this->travel(7)->days();
         $this->get($url)->assertForbidden();
+    }
+
+    public function test_files_beyond_the_size_limit_are_only_linked_in_the_office_mail(): void
+    {
+        $contactRequest = $this->requestWithUpload('eins.pdf');
+        foreach (['zwei.pdf', 'drei.pdf', 'klein.pdf'] as $name) {
+            $this->addUpload($contactRequest, $name);
+        }
+        Media::query()->where('name', '!=', 'klein.pdf')->update(['size' => 4.5 * 1024 * 1024]);
+
+        $mail = new NewContactRequestAdminMail($contactRequest->fresh());
+
+        $this->assertSame(['eins.pdf', 'zwei.pdf', 'klein.pdf'], array_map(fn ($attachment) => $attachment->as, $mail->attachments()));
+        $mail->assertSeeInHtml('>drei.pdf</a> (nur als Link)', false);
+        $mail->assertDontSeeInHtml('>eins.pdf</a> (nur als Link)', false);
+        $mail->assertSeeInHtml('Backend');
+    }
+
+    public function test_the_office_mail_has_no_link_hint_when_all_files_are_attached(): void
+    {
+        (new NewContactRequestAdminMail($this->requestWithUpload('eins.pdf')))->assertDontSeeInHtml('nur als Link');
     }
 
     /**
