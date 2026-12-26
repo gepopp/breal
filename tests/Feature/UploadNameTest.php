@@ -7,6 +7,7 @@ use App\Mail\NewContactRequestAdminMail;
 use App\Models\ContactRequest;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\URL;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Tests\TestCase;
@@ -23,6 +24,15 @@ class UploadNameTest extends TestCase
         Storage::fake(ContactRequest::UPLOAD_DISK);
 
         return $this->storeUpload($name);
+    }
+
+    /**
+     * The real disk in a temporary folder: a faked one has no signed links.
+     */
+    private function useTemporaryUploadFolder(): void
+    {
+        config(['filesystems.disks.'.ContactRequest::UPLOAD_DISK.'.root' => sys_get_temp_dir().DIRECTORY_SEPARATOR.'private-'.uniqid()]);
+        Storage::forgetDisk(ContactRequest::UPLOAD_DISK);
     }
 
     private function storeUpload(string $name): ContactRequest
@@ -64,8 +74,7 @@ class UploadNameTest extends TestCase
 
     public function test_a_download_through_the_mail_link_gets_the_original_name(): void
     {
-        config(['filesystems.disks.'.ContactRequest::UPLOAD_DISK.'.root' => sys_get_temp_dir().DIRECTORY_SEPARATOR.'private-'.uniqid()]);
-        Storage::forgetDisk(ContactRequest::UPLOAD_DISK);
+        $this->useTemporaryUploadFolder();
 
         $upload = $this->storeUpload('Rechnung März (1).pdf')->getFirstMedia('uploads');
         $url = $upload->getTemporaryUrl(now()->addHour());
@@ -76,6 +85,26 @@ class UploadNameTest extends TestCase
         $this->assertStringContainsString('sandbox', $response->headers->get('Content-Security-Policy'));
 
         $this->get(strtok($url, '?'))->assertForbidden();
+    }
+
+    public function test_the_file_links_on_the_solved_page_work_for_a_limited_time(): void
+    {
+        $this->useTemporaryUploadFolder();
+        $contactRequest = $this->storeUpload('Plan (1).pdf');
+
+        $html = $this->get(URL::signedRoute('solve', ['request' => $contactRequest->id, 'token' => 'the-token']))
+            ->assertOk()
+            ->assertSee('Plan (1).pdf')
+            ->getContent();
+
+        $this->assertSame(1, preg_match('#href="([^"]*/private-uploads/[^"]+)"#', $html, $matches));
+        $url = html_entity_decode($matches[1]);
+
+        $response = $this->get($url)->assertOk()->assertStreamedContent('content');
+        $this->assertStringContainsString('Plan (1).pdf', $response->headers->get('Content-Disposition'));
+
+        $this->travel(7)->days();
+        $this->get($url)->assertForbidden();
     }
 
     /**
