@@ -21,31 +21,31 @@ class ContactDepartmentsPagesTest extends TestCase
         $this->createDepartmentWithPerson(CompaniesEnum::Makler, 'Makler Vermittlungsteam', 'Berta Muster');
     }
 
+    #[DataProvider('contactPagesWithoutPersons')]
+    public function test_the_contact_pages_list_no_contact_persons(string $uri, string $heading): void
+    {
+        $this->get($uri)
+            ->assertOk()
+            ->assertDontSee($heading)
+            ->assertDontSee('Verwaltung Spezialteam')
+            ->assertDontSee('Anna Beispiel')
+            ->assertDontSee('Makler Vermittlungsteam')
+            ->assertDontSee('Berta Muster');
+    }
+
     /**
-     * @return array<string, array{0: string, 1: string, 2: string}>
+     * @return array<string, array{0: string, 1: string}>
      */
-    public static function pagesWithOwnTeam(): array
+    public static function contactPagesWithoutPersons(): array
     {
         return [
-            'verwaltung kontakt' => ['/kontakt', 'Verwaltung Spezialteam', 'Makler Vermittlungsteam'],
-            'makler kontakt' => ['/makler/kontakt', 'Makler Vermittlungsteam', 'Verwaltung Spezialteam'],
+            'verwaltung' => ['/kontakt', 'Ihre Ansprechpartner!'],
+            'verwaltung english' => ['/en/kontakt', 'Your Contact Persons!'],
+            'makler' => ['/makler/kontakt', 'Ihre Ansprechpartner!'],
+            'makler english' => ['/en/makler/kontakt', 'Your Contact Persons!'],
+            'technik' => ['/technik/kontakt', 'Ihre Ansprechpartner!'],
+            'technik english' => ['/en/technik/kontakt', 'Your Contact Persons!'],
         ];
-    }
-
-    #[DataProvider('pagesWithOwnTeam')]
-    public function test_contact_pages_list_only_the_departments_of_their_own_company_in_the_server_html(string $uri, string $expected, string $unexpected): void
-    {
-        $response = $this->get($uri);
-
-        $response->assertOk();
-        $response->assertSee($expected);
-        $response->assertDontSee($unexpected);
-    }
-
-    public function test_contact_persons_are_rendered_in_the_initial_html(): void
-    {
-        $this->get('/kontakt')->assertSee('Anna Beispiel')->assertDontSee('Berta Muster');
-        $this->get('/makler/kontakt')->assertSee('Berta Muster')->assertDontSee('Anna Beispiel');
     }
 
     public function test_the_team_page_shows_the_departments_of_all_companies(): void
@@ -57,11 +57,6 @@ class ContactDepartmentsPagesTest extends TestCase
             ->assertSee('Makler Vermittlungsteam')
             ->assertSee('Berta Muster')
             ->assertSee('rel="canonical" href="'.route('team').'"', false);
-    }
-
-    public function test_technik_contact_page_does_not_show_the_departments_of_other_companies(): void
-    {
-        $this->get('/technik/kontakt')->assertOk()->assertDontSee('Verwaltung Spezialteam')->assertDontSee('Makler Vermittlungsteam');
     }
 
     public function test_contact_page_contains_the_form_in_the_initial_html(): void

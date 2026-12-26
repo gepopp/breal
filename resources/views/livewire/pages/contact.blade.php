@@ -26,9 +26,4 @@
 
 
     <livewire:contact-form/>
-
-
-    <livewire:contact-departments :company="$company"/>
-
-
 </x-section>

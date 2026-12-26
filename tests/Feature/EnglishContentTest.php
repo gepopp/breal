@@ -46,8 +46,8 @@ class EnglishContentTest extends TestCase
 
     public function test_contact_headings_follow_the_language(): void
     {
-        $this->get('/en/kontakt')->assertOk()->assertSee('Say Hello to Us!')->assertSee('Your Contact Persons!')->assertDontSee('Sagen Sie uns Hallo!');
-        $this->get('/kontakt')->assertOk()->assertSee('Sagen Sie uns Hallo!')->assertSee('Ihre Ansprechpartner!')->assertDontSee('Say Hello to Us!');
+        $this->get('/en/kontakt')->assertOk()->assertSee('Say Hello to Us!')->assertDontSee('Sagen Sie uns Hallo!');
+        $this->get('/kontakt')->assertOk()->assertSee('Sagen Sie uns Hallo!')->assertDontSee('Say Hello to Us!');
     }
 
     public function test_privacy_policy_and_accessibility_statement_exist_in_english(): void
