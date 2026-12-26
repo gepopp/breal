@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class ContactRequest extends Model implements HasMedia
 {
@@ -31,6 +32,22 @@ class ContactRequest extends Model implements HasMedia
     public static function uploadLinkExpiresAt(): Carbon
     {
         return now()->addDays(6);
+    }
+
+    /**
+     * The name an upload had on the visitor's computer; on the disk it has a random one. The visitor chose the name,
+     * so characters that do not belong in a file name are removed and the extension is that of the stored file.
+     */
+    public static function uploadName(Media $upload): string
+    {
+        $name = trim((string) preg_replace('#[\p{C}/\\\\:*?"<>|]+#u', ' ', (string) $upload->name));
+        $extension = pathinfo($upload->file_name, PATHINFO_EXTENSION);
+
+        if ($name === '') {
+            return $upload->file_name;
+        }
+
+        return $extension === '' || strcasecmp(pathinfo($name, PATHINFO_EXTENSION), $extension) === 0 ? $name : $name.'.'.$extension;
     }
 
     //    public function registerMediaCollections(): void

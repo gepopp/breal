@@ -1,0 +1,80 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Mail\ContactRequestConfirmedMail;
+use App\Mail\NewContactRequestAdminMail;
+use App\Models\ContactRequest;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
+use Tests\TestCase;
+
+/**
+ * Uploads are stored under a random name; the mails show the name the visitor gave the file.
+ */
+class UploadNameTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private function requestWithUpload(string $name): ContactRequest
+    {
+        Storage::fake(ContactRequest::UPLOAD_DISK);
+
+        $contactRequest = ContactRequest::create([
+            'subject' => 'Anfrage', 'firstname' => 'Max', 'lastname' => 'Mustermann', 'email' => 'max@gmail.com',
+            'phone' => '+43 123 456789', 'message' => 'Hallo', 'token' => 'the-token', 'verified_at' => now(),
+        ]);
+
+        $contactRequest->addMediaFromString('content')
+            ->usingFileName('zQU6uv4rnYvK.pdf')
+            ->usingName($name)
+            ->toMediaCollection('uploads', ContactRequest::UPLOAD_DISK);
+
+        return $contactRequest->fresh();
+    }
+
+    public function test_both_mails_and_the_attachment_show_the_original_name(): void
+    {
+        $contactRequest = $this->requestWithUpload('Plan_Top 4 (1).pdf');
+        $officeMail = new NewContactRequestAdminMail($contactRequest);
+
+        $officeMail->assertSeeInHtml('>Plan_Top 4 (1).pdf</a>', false);
+        $officeMail->assertSeeInText('Plan_Top 4 (1).pdf');
+        $this->assertSame(['Plan_Top 4 (1).pdf'], array_map(fn ($attachment) => $attachment->as, $officeMail->attachments()));
+
+        (new ContactRequestConfirmedMail($contactRequest))->assertSeeInHtml('>Plan_Top 4 (1).pdf</a>', false);
+    }
+
+    public function test_a_file_name_cannot_add_a_link_or_markup_to_the_office_mail(): void
+    {
+        $html = (new NewContactRequestAdminMail($this->requestWithUpload('x](http://evil.test) [Rechnung](http://evil.test) <b>y</b>.pdf')))->render();
+
+        $this->assertStringNotContainsString('href="http://evil.test', $html);
+        $this->assertStringNotContainsString('href="http: evil.test', $html);
+        $this->assertStringNotContainsString('<b>y', $html);
+        $this->assertStringContainsString('Rechnung', $html);
+    }
+
+    /**
+     * @return array<string, array{0: string, 1: string, 2: string}>
+     */
+    public static function names(): array
+    {
+        return [
+            'original name' => ['Rechnung März.pdf', 'a1b2.pdf', 'Rechnung März.pdf'],
+            'extension in other case' => ['FOTO.JPG', 'a1b2.jpg', 'FOTO.JPG'],
+            'other extension than the stored file' => ['rechnung.exe', 'a1b2.pdf', 'rechnung.exe.pdf'],
+            'no extension (older uploads)' => ['foto', 'foto.jpg', 'foto.jpg'],
+            'path and line break' => ["../../etc\r\nBcc: x.pdf", 'a1b2.pdf', '.. .. etc Bcc  x.pdf'],
+            'empty' => ['', 'a1b2.pdf', 'a1b2.pdf'],
+        ];
+    }
+
+    #[DataProvider('names')]
+    public function test_the_name_is_safe_to_use_as_a_file_name(string $name, string $storedName, string $expected): void
+    {
+        $this->assertSame($expected, ContactRequest::uploadName(new Media(['name' => $name, 'file_name' => $storedName])));
+    }
+}

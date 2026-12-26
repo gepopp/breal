@@ -43,13 +43,22 @@ class NewContactRequestAdminMail extends Mailable
     }
 
     /**
+     * Text of a visitor for the markdown view: characters with a meaning in markdown become entities, so that a file
+     * name cannot add links or formatting to the mail.
+     */
+    public static function markdownText(string $text): string
+    {
+        return preg_replace_callback('/[\\\\`*_~\[\]()!]/', fn (array $match): string => '&#'.ord($match[0]).';', e($text));
+    }
+
+    /**
      * @return array<int, \Illuminate\Mail\Mailables\Attachment>
      */
     public function attachments(): array
     {
         return $this->contactRequest->getMedia('uploads')
             ->map(fn ($media) => Attachment::fromStorageDisk($media->disk, $media->getPathRelativeToRoot())
-                ->as($media->file_name)
+                ->as(ContactRequest::uploadName($media))
                 ->withMime($media->mime_type))
             ->all();
     }

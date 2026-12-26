@@ -24,7 +24,7 @@
 **Anhänge:**
 
 @foreach($uploads as $upload)
-- [{{ $upload->file_name }}]({{ $upload->getTemporaryUrl(\App\Models\ContactRequest::uploadLinkExpiresAt()) }})
+- [{!! \App\Mail\NewContactRequestAdminMail::markdownText(\App\Models\ContactRequest::uploadName($upload)) !!}]({{ $upload->getTemporaryUrl(\App\Models\ContactRequest::uploadLinkExpiresAt()) }})
 @endforeach
 @endif
 
