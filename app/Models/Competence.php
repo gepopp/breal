@@ -6,6 +6,7 @@ use App\Enums\CompaniesEnum;
 use App\Services\PageMeta;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
@@ -59,6 +60,30 @@ class Competence extends Model implements HasMedia, Sitemapable
 
         // An entered text is shown as written (the form allows 200 characters); the intro text is cut like before.
         return filled($text) ? PageMeta::excerpt($text, 200) : PageMeta::excerpt($this->description);
+    }
+
+    /**
+     * The Leistung before this one and the two after it, in the order of the section's list. The list wraps around;
+     * a section with fewer than four Leistungen gives each of the others once.
+     *
+     * @return Collection<int, Competence>
+     */
+    public function neighbours(): Collection
+    {
+        $list = self::query()->where('company', $this->company)->with('media')->get();
+        $position = $list->search(fn (Competence $competence): bool => $competence->is($this));
+
+        if ($position === false) {
+            return collect();
+        }
+
+        $count = $list->count();
+
+        return collect([-1, 1, 2])
+            ->map(fn (int $offset): Competence => $list[($position + $offset + $count) % $count])
+            ->reject(fn (Competence $competence): bool => $competence->is($this))
+            ->unique('id')
+            ->values();
     }
 
     public function getRouteKeyName(): string

@@ -21,7 +21,7 @@ class Compentence extends Component
     public function render()
     {
         return view('livewire.pages.compentence',
-            ['description' => $this->competence->description])
+            ['description' => $this->competence->description, 'neighbours' => $this->competence->neighbours()])
             ->title(PageMeta::compose($this->competence->name))
             ->layout('components.layouts.site')
             ->layoutData([

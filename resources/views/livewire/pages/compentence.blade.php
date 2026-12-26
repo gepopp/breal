@@ -26,7 +26,37 @@
             <div class="competence-body">{!! \App\Services\HtmlLists::normalize($competence->body) !!}</div>
         </div>
 
-        <div class="mt-12 flex justify-center">
+        @if($neighbours->isNotEmpty())
+            {{-- clear-both: the picture above floats and can be taller than a short text. --}}
+            <div class="clear-both pt-12">
+                <h2 @class([
+                    'text-xl font-bold dark:text-white',
+                    'text-logo-500' => ! \Illuminate\Support\Facades\Route::is('technik.*', 'makler.*'),
+                    'text-technik-700' => \Illuminate\Support\Facades\Route::is('technik.*'),
+                    'text-makler-500' => \Illuminate\Support\Facades\Route::is('makler.*'),
+                ]) data-aos="fade" data-aos-once="true">{{ __('common.more_services') }}</h2>
+
+                <div class="w-full grid grid-cols-1 lg:grid-cols-3 mt-8">
+                    @foreach($neighbours as $neighbour)
+                        <div class="relative p-12 flex justify-center items-center border-logo border-b-2 last:border-b-0 lg:border-b-0 lg:border-r-2 lg:last:border-r-0" data-aos="fade" data-aos-delay="{{ $loop->index * 100 }}">
+                            <div class="absolute top-2 left-2 opacity-50 z-10" aria-hidden="true">
+                                {{-- Same letter with the picture inside as in parts/competences.blade.php, loaded shortly before it scrolls into view. --}}
+                                <span x-data x-intersect.once.margin.300px="$el.style.backgroundImage = @js('url('.$neighbour->getFirstMediaUrl('titleimage', 'thumb').')')" class="text-8xl font-logo text-transparent bg-clip-text bg-center bg-logo-200">{{ \Illuminate\Support\Str::limit($neighbour->name, 1, '') }}</span>
+                            </div>
+
+                            <div class="z-20 w-full">
+                                <h3 class="font-bold line-clamp-1">{{ $neighbour->name }}</h3>
+                                <p class="!text-sm line-clamp-5">{{ $neighbour->description }}</p>
+
+                                <a href="{{ route(strtolower($neighbour->company->name).'.leistung', ['competence' => $neighbour]) }}" class="mt-4 py-2 text-right w-full block">{{ __('common.read_more') }}<span class="sr-only">: {{ $neighbour->name }}</span></a>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        @endif
+
+        <div class="mt-12 flex justify-center clear-both">
             @php
                 $company = strtolower($competence->company->value);
             @endphp
