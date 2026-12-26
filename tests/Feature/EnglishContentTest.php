@@ -98,7 +98,7 @@ class EnglishContentTest extends TestCase
 
         $this->blade('<x-contact-form-sent />')
             ->assertSee('Thank you!')
-            ->assertSee('please confirm your e-mail address')
+            ->assertSee('We have received your request')
             ->assertDontSee('Vielen Dank!');
     }
 
@@ -129,7 +129,7 @@ class EnglishContentTest extends TestCase
             ->assertHasNoErrors();
 
         $this->assertDatabaseHas('contact_requests', ['email' => 'jane@gmail.com', 'locale' => 'en']);
-        Mail::assertQueued(VerificationEmail::class, fn (VerificationEmail $mail): bool => $mail->locale === 'en');
+        Mail::assertQueued(ContactRequestConfirmedMail::class, fn (ContactRequestConfirmedMail $mail): bool => $mail->locale === 'en');
     }
 
     public function test_german_contact_request_is_stored_as_german(): void

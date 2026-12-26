@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Livewire\ContactForm;
 use App\Mail\ContactRequestConfirmedMail;
 use App\Mail\NewContactRequestAdminMail;
-use App\Mail\VerificationEmail;
 use App\Models\ContactRequest;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
@@ -41,7 +40,7 @@ class ContactFormTest extends TestCase
             ->set('data.terms', true);
     }
 
-    public function test_submission_with_address_creates_contact_request_and_sends_verification_email(): void
+    public function test_submission_with_address_creates_contact_request_and_sends_both_mails_at_once(): void
     {
         Mail::fake();
 
@@ -63,10 +62,12 @@ class ContactFormTest extends TestCase
             'address' => 'Testgasse 1, 1010 Wien',
         ]);
 
-        Mail::assertQueued(
-            VerificationEmail::class,
-            fn (VerificationEmail $mail) => $mail->hasTo('max@gmail.com')
-        );
+        // Found without removing the scopes: the inquiry counts as received and shows up in the admin area.
+        $this->assertSame('max@gmail.com', ContactRequest::query()->sole()->email);
+
+        Mail::assertQueued(NewContactRequestAdminMail::class, fn (NewContactRequestAdminMail $mail) => $mail->hasTo(ContactForm::RECIPIENT));
+        Mail::assertQueued(ContactRequestConfirmedMail::class, fn (ContactRequestConfirmedMail $mail) => $mail->hasTo('max@gmail.com'));
+        Mail::assertQueuedCount(2);
     }
 
     public function test_submission_without_address_is_allowed_when_disabled(): void

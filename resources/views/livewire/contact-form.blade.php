@@ -46,6 +46,13 @@
                     </div>
 
 
+                    @if($turnstileSiteKey)
+                        {{-- Cloudflare's script is loaded only when the visitor starts to fill in the form. The box shows up only if the visitor has to do something. --}}
+                        <div wire:ignore wire:key="turnstile" class="md:col-span-2" x-data="turnstile(@js($turnstileSiteKey))" x-on:turnstile-reset.window="reset()">
+                            <div x-ref="widget"></div>
+                        </div>
+                    @endif
+
                     @error('save')
                         <p class="mb-4 text-red-600" role="alert">{{ $message }}</p>
                     @enderror
@@ -86,3 +93,66 @@
         </div>
     </div>
 </div>
+
+@script
+<script>
+    Alpine.data('turnstile', (siteKey) => {
+        let widget = null
+        let requested = false
+
+        return {
+            init() {
+                this.$root.closest('form').addEventListener('focusin', () => this.show())
+            },
+
+            async show() {
+                if (requested) return
+                requested = true
+
+                try {
+                    await this.loadScript()
+                } catch (error) {
+                    // Tried again at the next field; without a token the server explains what to do.
+                    requested = false
+                    return
+                }
+
+                if (! this.$refs.widget?.isConnected) return
+
+                const setToken = (token) => this.$wire.set('turnstileToken', token, false)
+                widget = window.turnstile.render(this.$refs.widget, {
+                    sitekey: siteKey,
+                    appearance: 'interaction-only',
+                    language: document.documentElement.lang || 'auto',
+                    theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+                    'response-field': false,
+                    callback: setToken,
+                    'expired-callback': () => setToken(''),
+                })
+            },
+
+            loadScript() {
+                return window.turnstileScript ??= new Promise((resolve, reject) => {
+                    const script = document.createElement('script')
+                    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+                    script.onload = resolve
+                    script.onerror = () => {
+                        window.turnstileScript = null
+                        script.remove()
+                        reject(new Error('Turnstile could not be loaded'))
+                    }
+                    document.head.append(script)
+                })
+            },
+
+            reset() {
+                if (widget !== null) window.turnstile.reset(widget)
+            },
+
+            destroy() {
+                if (widget !== null) window.turnstile.remove(widget)
+            },
+        }
+    })
+</script>
+@endscript

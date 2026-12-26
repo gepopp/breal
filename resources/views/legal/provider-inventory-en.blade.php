@@ -54,6 +54,13 @@
                     <td class="py-2 pr-4 align-top">IP address and browser data as far as technically required for delivery</td>
                     <td class="py-2 align-top">Legitimate interest, Art. 6(1)(f) GDPR</td>
                 </tr>
+                <tr class="border-b border-gray-200">
+                    <th scope="row" class="py-2 pr-4 align-top font-semibold">Cloudflare Turnstile (spam protection)<br>Cloudflare, Inc., USA</th>
+                    <td class="py-2 pr-4 align-top">Protection of the contact form against automated requests (spam)</td>
+                    <td class="py-2 pr-4 align-top">Only when you start to fill in the contact form</td>
+                    <td class="py-2 pr-4 align-top">IP address, browser and device information and technical characteristics of the visit from which Cloudflare derives whether a human is filling in the form</td>
+                    <td class="py-2 align-top">Legitimate interest in protection against abuse, Art. 6(1)(f) GDPR; Section 165(3) TKG 2021 (technically necessary)</td>
+                </tr>
             </tbody>
         </table>
     </div>
@@ -70,8 +77,8 @@
         <li>
             <strong>Contact form:</strong> Your details (name, e-mail address, telephone number, subject, message and, if
             applicable, property address and file attachments) are stored in our database, attachments in a private storage
-            area at Hetzner Online GmbH. We send you a confirmation link by e-mail; we only process your request after you
-            have confirmed it.
+            area at Hetzner Online GmbH. Before the form is sent, Cloudflare Turnstile checks whether it is spam (see 4.1). You
+            receive a copy of your details by e-mail.
         </li>
         <li>
             <strong>E-mail delivery:</strong> We send confirmation and reply e-mails through the service provider Resend, Inc.,

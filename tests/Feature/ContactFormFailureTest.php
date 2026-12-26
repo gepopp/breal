@@ -3,7 +3,7 @@
 namespace Tests\Feature;
 
 use App\Livewire\ContactForm;
-use App\Mail\VerificationEmail;
+use App\Mail\NewContactRequestAdminMail;
 use App\Models\ContactRequest;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
@@ -85,7 +85,7 @@ class ContactFormFailureTest extends TestCase
         Mail::assertNothingSent();
     }
 
-    public function test_a_stored_upload_still_sends_the_verification_mail(): void
+    public function test_a_stored_upload_still_sends_the_office_mail(): void
     {
         Mail::fake();
 
@@ -99,7 +99,7 @@ class ContactFormFailureTest extends TestCase
 
         $this->assertSame(1, ContactRequest::withoutGlobalScopes()->count());
         $this->assertSame(1, ContactRequest::withoutGlobalScopes()->first()->getMedia('uploads')->count());
-        Mail::assertQueued(VerificationEmail::class);
+        Mail::assertQueued(NewContactRequestAdminMail::class);
         $this->assertFalse(Storage::disk('tmp-for-tests')->exists(self::TEMPORARY_FILE));
     }
 
@@ -119,7 +119,7 @@ class ContactFormFailureTest extends TestCase
 
         $media = ContactRequest::withoutGlobalScopes()->sole()->getMedia('uploads')->sole();
         $this->assertSame(strlen('content'), (int) $media->size);
-        Mail::assertQueued(VerificationEmail::class);
+        Mail::assertQueued(NewContactRequestAdminMail::class);
     }
 
     public function test_a_temporary_file_that_is_gone_is_named_and_nothing_is_sent(): void

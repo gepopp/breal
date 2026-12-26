@@ -3,8 +3,10 @@
 namespace App\Livewire;
 
 use App\Enums\CompaniesEnum;
-use App\Mail\VerificationEmail;
+use App\Mail\ContactRequestConfirmedMail;
+use App\Mail\NewContactRequestAdminMail;
 use App\Models\ContactRequest;
+use App\Services\Turnstile;
 use App\Settings\PagesSettings;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
@@ -30,6 +32,11 @@ class ContactForm extends Component
     public string $company = '';
 
     public array $uploads = [];
+
+    /**
+     * Set by the Turnstile widget in the browser.
+     */
+    public string $turnstileToken = '';
 
     public array $data = [
         'subject' => '',
@@ -117,9 +124,22 @@ class ContactForm extends Component
             return;
         }
 
+        $passed = Turnstile::passes($this->turnstileToken, request()->ip());
+
+        // A token works only once: the widget fetches a new one for the next try.
+        $this->turnstileToken = '';
+        $this->dispatch('turnstile-reset');
+
+        if (! $passed) {
+            $this->addError('save', __('contact.form.spam_check_failed'));
+
+            return;
+        }
+
         $data['data']['company'] = CompaniesEnum::tryFrom($this->company)?->name ?? CompaniesEnum::Hausverwaltung->name;
         $data['data']['token'] = Str::uuid();
         $data['data']['locale'] = app()->getLocale();
+        $data['data']['verified_at'] = now();
 
         unset($data['data']['terms']);
 
@@ -141,8 +161,8 @@ class ContactForm extends Component
                 }
             }
 
-            $address = $data['data']['email'];
-            Mail::to($address)->send(new VerificationEmail($request));
+            // Queued, so that the visitor does not wait until the attachments are handed to the mail service.
+            Mail::to(self::RECIPIENT)->queue(new NewContactRequestAdminMail($request));
         } catch (Throwable $exception) {
             report($exception);
 
@@ -151,6 +171,9 @@ class ContactForm extends Component
 
             return;
         }
+
+        // The office has the inquiry by now, so a problem with the copy for the visitor is only logged.
+        rescue(fn () => Mail::to($request->email)->queue(new ContactRequestConfirmedMail($request)));
 
         foreach ($files as ['file' => $file]) {
             $file->delete();
@@ -239,6 +262,6 @@ class ContactForm extends Component
 
     public function render(PagesSettings $pagesSettings)
     {
-        return view('livewire.contact-form', compact('pagesSettings'));
+        return view('livewire.contact-form', ['pagesSettings' => $pagesSettings, 'turnstileSiteKey' => Turnstile::siteKey()]);
     }
 }

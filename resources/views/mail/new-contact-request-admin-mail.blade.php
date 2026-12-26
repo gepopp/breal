@@ -1,5 +1,5 @@
 <x-mail::message>
-# Eine neue Kontaktanfrage wurde soeben bestätigt.
+# Eine neue Kontaktanfrage ist eingegangen.
 
 @if($contactRequest->company)
 **Bereich:** {{ $contactRequest->company }}

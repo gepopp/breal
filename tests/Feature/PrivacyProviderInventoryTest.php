@@ -176,6 +176,7 @@ class PrivacyProviderInventoryTest extends TestCase
             'stats.g.doubleclick.net' => 'Google Ads',
             'maps.googleapis.com' => 'Google Maps',
             'player.vimeo.com' => 'Vimeo',
+            'challenges.cloudflare.com' => 'Cloudflare Turnstile',
         ];
 
         foreach ($hosts as $source) {

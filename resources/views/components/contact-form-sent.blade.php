@@ -3,10 +3,10 @@
     <div class="max-w-xs text-center">
         <h2 class="text-2xl font-bold">{{ __('Vielen Dank!') }}</h2>
         <p class="!text-sm font-thin">
-            {{ __('Damit wir Ihre Anfrage bearbeiten können, bestätigen Sie bitte Ihre E-Mail-Adresse.') }}
+            {{ __('Wir haben Ihre Anfrage erhalten und melden uns so rasch wie möglich.') }}
         </p>
         <p class="!text-sm font-thin">
-            {{ __('Dazu haben wir Ihnen eine E-Mail mit einem Bestätigungslink gesendet.') }}
+            {{ __('Eine Kopie Ihrer Angaben senden wir Ihnen per E-Mail.') }}
         </p>
     </div>
 </div>

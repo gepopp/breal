@@ -64,6 +64,7 @@ return [
             'script-src' => [
                 "'self'", "'unsafe-inline'", "'unsafe-eval'",
                 'https://www.googletagmanager.com', 'https://maps.googleapis.com', 'https://player.vimeo.com',
+                'https://challenges.cloudflare.com',
             ],
             'style-src' => [
                 "'self'", "'unsafe-inline'",
@@ -71,7 +72,7 @@ return [
             'font-src' => ["'self'", 'data:'],
             'img-src' => ["'self'", 'data:', 'blob:', 'https:'],
             'media-src' => ["'self'", 'blob:', 'https:'],
-            'frame-src' => ["'self'", 'https://player.vimeo.com'],
+            'frame-src' => ["'self'", 'https://player.vimeo.com', 'https://challenges.cloudflare.com'],
             // Only what the pages really contact: Livewire (self), Google Analytics 4 and Ads conversion
             // measurement (after consent) and the Google Maps script. Refine with the collected reports.
             'connect-src' => [

@@ -54,6 +54,13 @@
                     <td class="py-2 pr-4 align-top">IP-Adresse und Browserdaten, soweit technisch für die Auslieferung erforderlich</td>
                     <td class="py-2 align-top">Berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO</td>
                 </tr>
+                <tr class="border-b border-gray-200">
+                    <th scope="row" class="py-2 pr-4 align-top font-semibold">Cloudflare Turnstile (Spamschutz)<br>Cloudflare, Inc., USA</th>
+                    <td class="py-2 pr-4 align-top">Schutz des Kontaktformulars vor automatisierten Anfragen (Spam)</td>
+                    <td class="py-2 pr-4 align-top">Erst wenn Sie beginnen, das Kontaktformular auszufüllen</td>
+                    <td class="py-2 pr-4 align-top">IP-Adresse, Browser- und Geräteinformationen sowie technische Merkmale des Besuchs, aus denen Cloudflare ableitet, ob das Formular von einem Menschen ausgefüllt wird</td>
+                    <td class="py-2 align-top">Berechtigtes Interesse am Schutz vor Missbrauch, Art. 6 Abs. 1 lit. f DSGVO; § 165 Abs. 3 TKG 2021 (technisch erforderlich)</td>
+                </tr>
             </tbody>
         </table>
     </div>
@@ -70,8 +77,8 @@
         <li>
             <strong>Kontaktformular:</strong> Ihre Angaben (Name, E-Mail-Adresse, Telefonnummer, Betreff, Nachricht, bei Bedarf
             Objektadresse und Dateianhänge) werden in unserer Datenbank gespeichert, Anhänge in einem privaten Speicherbereich bei
-            der Hetzner Online GmbH. Wir senden Ihnen einen Bestätigungslink per E-Mail; erst nach der Bestätigung bearbeiten wir
-            Ihre Anfrage.
+            der Hetzner Online GmbH. Vor dem Absenden prüft Cloudflare Turnstile, ob es sich um Spam handelt (siehe 4.1). Sie
+            erhalten eine Kopie Ihrer Angaben per E-Mail.
         </li>
         <li>
             <strong>E-Mail-Versand:</strong> Bestätigungs- und Antwort-E-Mails versenden wir über den Dienstleister Resend, Inc.,
