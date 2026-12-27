@@ -34,12 +34,12 @@ class ServicePageTest extends TestCase
 
     public function test_menu_and_default_service_are_part_of_the_server_html(): void
     {
-        $response = $this->get('/service');
+        $response = $this->get('/verwaltung/service');
 
         $response->assertOk();
 
         foreach (['sepa-mandat', 'meldezettel', 'schaden'] as $slug) {
-            $response->assertSee('href="'.$this->root().'/service?tab='.$slug.'"', false);
+            $response->assertSee('href="'.$this->root().'/verwaltung/service?tab='.$slug.'"', false);
         }
 
         $response->assertSee('SEPA-Mandat');
@@ -52,16 +52,16 @@ class ServicePageTest extends TestCase
 
     public function test_filter_is_hidden_for_short_lists_and_shown_for_long_ones(): void
     {
-        $this->get('/service')->assertDontSee('x-model="searchterm"', false);
+        $this->get('/verwaltung/service')->assertDontSee('x-model="searchterm"', false);
 
         config(['company.service_filter_min_items' => 3]);
 
-        $this->get('/service')->assertSee('x-model="searchterm"', false);
+        $this->get('/verwaltung/service')->assertSee('x-model="searchterm"', false);
     }
 
     public function test_selected_service_renders_description_list_and_downloads(): void
     {
-        $response = $this->get('/service?tab=meldezettel');
+        $response = $this->get('/verwaltung/service?tab=meldezettel');
 
         $response->assertOk();
         $response->assertSee(self::SECOND_TEXT);
@@ -75,29 +75,29 @@ class ServicePageTest extends TestCase
 
     public function test_default_and_unknown_tabs_show_the_first_service_with_the_plain_canonical(): void
     {
-        foreach (['/service', '/service?tab=gibt-es-nicht'] as $uri) {
+        foreach (['/verwaltung/service', '/verwaltung/service?tab=gibt-es-nicht'] as $uri) {
             $response = $this->get($uri);
 
             $response->assertSee(self::FIRST_TEXT);
-            $response->assertSee('<link rel="canonical" href="'.$this->root().'/service">', false);
+            $response->assertSee('<link rel="canonical" href="'.$this->root().'/verwaltung/service">', false);
         }
     }
 
     public function test_other_services_declare_their_own_canonical_url(): void
     {
-        $this->get('/service?tab=meldezettel')
-            ->assertSee('<link rel="canonical" href="'.$this->root().'/service?tab=meldezettel">', false);
+        $this->get('/verwaltung/service?tab=meldezettel')
+            ->assertSee('<link rel="canonical" href="'.$this->root().'/verwaltung/service?tab=meldezettel">', false);
     }
 
     public function test_english_page_uses_english_texts_prefixed_links_and_german_fallback(): void
     {
-        $english = $this->get('/en/service');
+        $english = $this->get('/en/verwaltung/service');
 
         $english->assertSee('SEPA direct debit');
         $english->assertSee('Direct debit description in English.');
-        $english->assertSee('href="'.$this->root().'/en/service?tab=meldezettel"', false);
+        $english->assertSee('href="'.$this->root().'/en/verwaltung/service?tab=meldezettel"', false);
 
-        $fallback = $this->get('/en/service?tab=meldezettel');
+        $fallback = $this->get('/en/verwaltung/service?tab=meldezettel');
 
         $fallback->assertSee('Meldezettel');
         $fallback->assertSee(self::SECOND_TEXT);
@@ -107,8 +107,8 @@ class ServicePageTest extends TestCase
 
     public function test_contact_form_is_only_rendered_for_services_that_need_it(): void
     {
-        $this->get('/service?tab=schaden')->assertSeeLivewire(ContactForm::class);
-        $this->get('/service?tab=meldezettel')->assertDontSeeLivewire(ContactForm::class);
+        $this->get('/verwaltung/service?tab=schaden')->assertSeeLivewire(ContactForm::class);
+        $this->get('/verwaltung/service?tab=meldezettel')->assertDontSeeLivewire(ContactForm::class);
     }
 
     public function test_switching_the_tab_renders_the_other_service_on_the_server(): void
@@ -118,18 +118,18 @@ class ServicePageTest extends TestCase
             ->set('tab', 'meldezettel')
             ->assertSee(self::SECOND_TEXT)
             ->assertDontSee(self::FIRST_TEXT)
-            ->assertSee('href="'.$this->root().'/service?tab=sepa-mandat"', false);
+            ->assertSee('href="'.$this->root().'/verwaltung/service?tab=sepa-mandat"', false);
     }
 
     public function test_filter_receives_plain_service_names_it_can_search(): void
     {
-        $german = $this->get('/service');
+        $german = $this->get('/verwaltung/service');
 
         $german->assertSee($this->filterItemName('SEPA-Mandat'), false);
         $german->assertDontSee($this->filterItemName('{'), false);
 
         $this->get('/kontakt')->assertSee($this->filterItemName('Meldezettel'), false);
-        $this->get('/en/service')->assertSee($this->filterItemName('SEPA direct debit'), false);
+        $this->get('/en/verwaltung/service')->assertSee($this->filterItemName('SEPA direct debit'), false);
     }
 
     private function filterItemName(string $name): string
@@ -143,7 +143,7 @@ class ServicePageTest extends TestCase
     {
         $response = $this->get('/kontakt');
 
-        $response->assertSee('href="'.$this->root().'/service?tab=meldezettel"', false);
+        $response->assertSee('href="'.$this->root().'/verwaltung/service?tab=meldezettel"', false);
         $response->assertDontSee('Filtern Sie aus 3 Services');
         $response->assertDontSee(self::FIRST_TEXT);
         $response->assertDontSee(self::SECOND_TEXT);

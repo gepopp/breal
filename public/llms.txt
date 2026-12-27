@@ -7,19 +7,19 @@ Die Website ist auf Deutsch (Österreich). Eine englische Fassung ist unter http
 
 ## Gesellschaften
 
-- [be real Verwaltung](https://www.bereal-immobilien.at/): Hausverwaltung für Miethäuser und Wohnungseigentum, betrieben von der be real Immobilienmanagement GmbH (FN 152672 v, UID ATU49490402, Geschäftsführung Lukas Eybel), im Firmenbuch seit 1996.
+- [be real Verwaltung](https://www.bereal-immobilien.at/verwaltung): Hausverwaltung für Miethäuser und Wohnungseigentum, betrieben von der be real Immobilienmanagement GmbH (FN 152672 v, UID ATU49490402, Geschäftsführung Lukas Eybel), im Firmenbuch seit 1996.
 - [be real Makler](https://www.bereal-immobilien.at/makler): Vermittlung von Kauf und Miete in Wien, betrieben von der be real Immobilienmakler GmbH (FN 556967 w, UID ATU76971617, Geschäftsführung Lukas Eybel und Tanja Bachschwöller-Eybel). Eigene Adresse: https://www.bereal-makler.at
 - [be real Technik](https://www.bereal-immobilien.at/technik): Baumanagement und technische Gebäudeverwaltung, betrieben von der be real Baumanagement GmbH (FN 660246 a, UID ATU82490109, Geschäftsführung Thomas Keinrath). Eigene Adresse: https://www.bereal-technik.at
 
 ## Leistungen
 
-- [Leistungen im Überblick](https://www.bereal-immobilien.at/leistungen): Alle Leistungen der Hausverwaltung
-- [Allgemeine Beratung](https://www.bereal-immobilien.at/leistung/allgemeine-beratung)
-- [Wohnungseigentum](https://www.bereal-immobilien.at/leistung/wohnungseigentum)
-- [Hauseigentum und Zinshaus](https://www.bereal-immobilien.at/leistung/hauseigentum-zinshaus)
-- [Verwaltung einzelner Wohnungen oder Wohnungseigentumspakete](https://www.bereal-immobilien.at/leistung/verwaltung-einzelner-wohnungen-oder-wohnungseigentumspakete)
-- [Gewerbeimmobilienverwaltung](https://www.bereal-immobilien.at/leistung/gewerbeimmobilienverwaltung)
-- [Bauverwaltung](https://www.bereal-immobilien.at/leistung/bauverwaltung)
+- [Leistungen im Überblick](https://www.bereal-immobilien.at/verwaltung/leistungen): Alle Leistungen der Hausverwaltung
+- [Allgemeine Beratung](https://www.bereal-immobilien.at/verwaltung/leistung/allgemeine-beratung)
+- [Wohnungseigentum](https://www.bereal-immobilien.at/verwaltung/leistung/wohnungseigentum)
+- [Hauseigentum und Zinshaus](https://www.bereal-immobilien.at/verwaltung/leistung/hauseigentum-zinshaus)
+- [Verwaltung einzelner Wohnungen oder Wohnungseigentumspakete](https://www.bereal-immobilien.at/verwaltung/leistung/verwaltung-einzelner-wohnungen-oder-wohnungseigentumspakete)
+- [Gewerbeimmobilienverwaltung](https://www.bereal-immobilien.at/verwaltung/leistung/gewerbeimmobilienverwaltung)
+- [Bauverwaltung](https://www.bereal-immobilien.at/verwaltung/leistung/bauverwaltung)
 - [Leistungen von be real Technik](https://www.bereal-immobilien.at/technik/leistungen): Baumanagement und technische Gebäudeverwaltung
 - [Bauwerksbuch](https://www.bereal-immobilien.at/technik/leistung/bauwerksbuch)
 - [ÖNORM B 1300 / B 1301](https://www.bereal-immobilien.at/technik/leistung/onorm-b-1300-b-1301)
@@ -31,7 +31,7 @@ Die Website ist auf Deutsch (Österreich). Eine englische Fassung ist unter http
 
 ## Service und Information
 
-- [Service für Eigentümerinnen, Eigentümer und Mieterinnen, Mieter](https://www.bereal-immobilien.at/service): Unterlagen und Tipps
+- [Service für Eigentümerinnen, Eigentümer und Mieterinnen, Mieter](https://www.bereal-immobilien.at/verwaltung/service): Unterlagen und Tipps
 - [Unternehmensservice](https://www.bereal-immobilien.at/unternehmensservice)
 - [Häufige Fragen (FAQ)](https://www.bereal-immobilien.at/faq)
 - [Team](https://www.bereal-immobilien.at/team)

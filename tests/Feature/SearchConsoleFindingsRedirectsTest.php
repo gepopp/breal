@@ -26,14 +26,14 @@ class SearchConsoleFindingsRedirectsTest extends TestCase
     public static function oldAddresses(): array
     {
         return [
-            'damage report' => ['/schadensmeldung', '/service?tab=schadensformular'],
-            'damage report with trailing slash' => ['/schadensmeldung/', '/service?tab=schadensformular'],
-            'damage report in english' => ['/en/schadensmeldung', '/en/service?tab=schadensformular'],
-            'placeholder service' => ['/leistung/alias-qui-vel-ea-repellendus', '/leistung/bauverwaltung'],
-            'placeholder service under makler' => ['/makler/leistung/alias-qui-vel-ea-repellendus', '/leistung/bauverwaltung'],
-            'placeholder service under technik' => ['/technik/leistung/alias-qui-vel-ea-repellendus', '/leistung/bauverwaltung'],
-            'app' => ['/app', '/service'],
-            'app in english' => ['/en/app', '/en/service'],
+            'damage report' => ['/schadensmeldung', '/verwaltung/service?tab=schadensformular'],
+            'damage report with trailing slash' => ['/schadensmeldung/', '/verwaltung/service?tab=schadensformular'],
+            'damage report in english' => ['/en/schadensmeldung', '/en/verwaltung/service?tab=schadensformular'],
+            'placeholder service' => ['/leistung/alias-qui-vel-ea-repellendus', '/verwaltung/leistung/bauverwaltung'],
+            'placeholder service under makler' => ['/makler/leistung/alias-qui-vel-ea-repellendus', '/verwaltung/leistung/bauverwaltung'],
+            'placeholder service under technik' => ['/technik/leistung/alias-qui-vel-ea-repellendus', '/verwaltung/leistung/bauverwaltung'],
+            'app' => ['/app', '/verwaltung/service'],
+            'app in english' => ['/en/app', '/en/verwaltung/service'],
             'ownership listings of the old website' => ['/eigentum', '/makler/immobiliensuche'],
         ];
     }

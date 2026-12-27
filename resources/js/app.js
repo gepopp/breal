@@ -171,7 +171,7 @@ document.addEventListener('click', (event) => {
     }
 
     const tab = new URLSearchParams(window.location.search).get('tab');
-    const onServicePage = window.location.pathname.replace(/^\/en(?=\/|$)/, '') === '/service';
+    const onServicePage = window.location.pathname.replace(/^\/en(?=\/|$)/, '') === '/verwaltung/service';
     const target = new URL(link.href);
 
     if (onServicePage && tab && /^[a-z0-9-]+$/.test(tab)) {

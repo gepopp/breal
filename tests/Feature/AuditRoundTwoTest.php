@@ -142,11 +142,11 @@ class AuditRoundTwoTest extends TestCase
             ]));
         }
 
-        $tab = $this->get('/service?tab=meldezettel')->getContent();
+        $tab = $this->get('/verwaltung/service?tab=meldezettel')->getContent();
         $this->assertStringContainsString('<title>Meldezettel – be real Verwaltung</title>', $tab);
         $this->assertStringContainsString('content="Anmeldung innerhalb von 3 Tagen."', $tab);
 
-        $default = $this->get('/service')->getContent();
+        $default = $this->get('/verwaltung/service')->getContent();
         $this->assertStringNotContainsString('<title>SEPA-Mandat', $default);
     }
 }

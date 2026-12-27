@@ -91,10 +91,10 @@ class IndexNowTest extends TestCase
         $sent = $this->runJob();
 
         $this->assertContains(route('hausverwaltung.leistung', $competence), $sent);
-        $this->assertContains('https://www.bereal-immobilien.at/en/leistung/'.$competence->slug, $sent);
+        $this->assertContains('https://www.bereal-immobilien.at/en/verwaltung/leistung/'.$competence->slug, $sent);
         $this->assertContains(route('hausverwaltung.home'), $sent);
         $this->assertContains(route('hausverwaltung.leistungen'), $sent);
-        $this->assertContains('https://www.bereal-immobilien.at/en/leistungen', $sent);
+        $this->assertContains('https://www.bereal-immobilien.at/en/verwaltung/leistungen', $sent);
     }
 
     public function test_the_request_carries_host_key_and_key_location(): void

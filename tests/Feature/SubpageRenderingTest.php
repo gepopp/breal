@@ -20,7 +20,7 @@ class SubpageRenderingTest extends TestCase
             'Kontakt' => ['/kontakt'],
             'FAQ' => ['/faq'],
             'Karriere' => ['/karriere'],
-            'Leistungen' => ['/leistungen'],
+            'Leistungen' => ['/verwaltung/leistungen'],
             'Technik Kontakt' => ['/technik/kontakt'],
         ];
     }

@@ -55,7 +55,7 @@ class LocaleUrls
      */
     private function selectedServiceQuery(string $path): string
     {
-        if ($path !== '/service') {
+        if ($path !== '/verwaltung/service') {
             return '';
         }
 

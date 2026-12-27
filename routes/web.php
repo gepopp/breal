@@ -47,12 +47,12 @@ Route::fallback(function (Request $request) {
 
 Route::group(['as' => 'hausverwaltung.', 'localized' => true], function () {
     Route::get('/verwaltung', FacilityManagment::class)->name('home');
-    Route::get('/leistungen', Leistungen::class)->name('leistungen');
-    Route::get('/service', Service::class)->name('service');
+    // The old addresses without /verwaltung redirect here (config/redirects.php, "moved").
+    Route::get('/verwaltung/leistungen', Leistungen::class)->name('leistungen');
+    Route::get('/verwaltung/service', Service::class)->name('service');
+    Route::get('/verwaltung/leistung/{competence}', Compentence::class)->middleware(RedirectCompetenceToItsSection::class)->name('leistung');
     Route::get('/kontakt', Contact::class)->name('kontakt');
     Route::get('/faq', FAQ::class)->name('faq');
-    Route::get('/leistung/{competence}', Compentence::class)->middleware(RedirectCompetenceToItsSection::class)->name('leistung');
-
 });
 
 Route::group(['prefix' => 'makler', 'as' => 'makler.', 'localized' => true], function () {
@@ -79,6 +79,9 @@ Route::group(['localized' => true], function () {
     // One page each for the whole group; the old addresses under /makler and /technik redirect here (config/redirects.php).
     Route::get('/karriere', Vacancies::class)->name('karriere');
     Route::get('/team', Team::class)->name('team');
+
+    // Old address of the services: always answered with a redirect to the section of the service (404/410 if there is none).
+    Route::get('/leistung/{competence}', Compentence::class)->middleware(RedirectCompetenceToItsSection::class)->name('leistung.old');
 
     Route::get('/faq/{slug}', FAQSingle::class)->name('faq.single');
     Route::get('/stellenanzeige/{JobVacancy}', JobVacancy::class)->name('stellenanzeige');

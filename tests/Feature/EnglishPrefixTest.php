@@ -101,7 +101,7 @@ class EnglishPrefixTest extends TestCase
 
         $this->assertSame($this->root().'/en/makler', route('makler.home'));
         $this->assertSame($this->root().'/en', route('gruppe'));
-        $this->assertSame($this->root().'/en/leistung/x', route('hausverwaltung.leistung', 'x'));
+        $this->assertSame($this->root().'/en/verwaltung/leistung/x', route('hausverwaltung.leistung', 'x'));
         $this->assertStringNotContainsString('/en/', route('solve', ['request' => 1, 'token' => 'abc']));
         $this->assertStringNotContainsString('/en/', route('confirm', ['id' => 1, 'token' => 'abc']));
     }

@@ -94,9 +94,9 @@ class LlmsTxtTest extends TestCase
 
         foreach (['bauwerksbuch', 'onorm-b-1300-b-1301', 'objektbegehungen', 'energieausweis', 'fordermanagement', 'sanierungskonzepte'] as $slug) {
             $this->assertStringContainsString("/technik/leistung/{$slug})", $text);
-            $this->assertStringNotContainsString("bereal-immobilien.at/leistung/{$slug})", $text);
+            $this->assertStringNotContainsString("bereal-immobilien.at/verwaltung/leistung/{$slug})", $text);
         }
 
-        $this->assertStringContainsString('/leistung/bauverwaltung)', $text);
+        $this->assertStringContainsString('/verwaltung/leistung/bauverwaltung)', $text);
     }
 }

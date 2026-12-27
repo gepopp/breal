@@ -28,9 +28,9 @@ class BingFindingsRedirectsTest extends TestCase
         return [
             'start page' => ['/index.php', '/'],
             'start page with query' => ['/index.php?x=1', '/?x=1'],
-            'service' => ['/index.php/service', '/service'],
+            'service' => ['/index.php/verwaltung/service', '/verwaltung/service'],
             'nested' => ['/index.php/technik/leistungen', '/technik/leistungen'],
-            'with query' => ['/index.php/service?tab=meldezettel', '/service?tab=meldezettel'],
+            'with query' => ['/index.php/verwaltung/service?tab=meldezettel', '/verwaltung/service?tab=meldezettel'],
             'english' => ['/index.php/en/kontakt', '/en/kontakt'],
         ];
     }
@@ -43,12 +43,12 @@ class BingFindingsRedirectsTest extends TestCase
 
     public function test_index_php_in_the_middle_of_a_path_is_left_alone(): void
     {
-        $this->get('/service?next=/index.php/service')->assertOk();
+        $this->get('/verwaltung/service?next=/index.php/verwaltung/service')->assertOk();
     }
 
     public function test_index_php_is_not_redirected_for_other_methods(): void
     {
-        $this->post('/index.php/service')->assertStatus(405);
+        $this->post('/index.php/verwaltung/service')->assertStatus(405);
     }
 
     /**

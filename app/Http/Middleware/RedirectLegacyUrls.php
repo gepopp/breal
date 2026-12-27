@@ -29,6 +29,10 @@ class RedirectLegacyUrls
 
         $target = $redirects[$path.($query !== '' ? '?'.$query : '')] ?? $redirects[$path] ?? $redirects[Str::lower($path)] ?? null;
 
+        if ($target === null && ($moved = config('redirects.moved')[Str::lower($path)] ?? null) !== null) {
+            $target = $moved.($query !== '' ? '?'.$query : '');
+        }
+
         if ($target === null) {
             return $next($request);
         }

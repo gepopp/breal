@@ -51,7 +51,7 @@ class MoreServicesTest extends TestCase
 
         $this->assertSame(['technik-1', 'technik-3'], $this->neighboursOf('technik-2'));
         $this->assertSame([], $this->neighboursOf('hausverwaltung-1'));
-        $this->get('/leistung/hausverwaltung-1')->assertOk()->assertDontSee('Weitere Leistungen');
+        $this->get('/verwaltung/leistung/hausverwaltung-1')->assertOk()->assertDontSee('Weitere Leistungen');
     }
 
     public function test_the_page_links_to_the_three_leistungen_in_the_page_language(): void

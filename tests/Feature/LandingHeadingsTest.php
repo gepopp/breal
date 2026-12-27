@@ -23,8 +23,8 @@ class LandingHeadingsTest extends TestCase
 
     public function test_service_page_has_a_descriptive_heading_in_both_languages(): void
     {
-        $this->assertSame(['Service und Formulare für Eigentümer:innen und Bewohner:innen'], $this->h1s('/service'));
-        $this->assertSame(['Service and forms for owners and residents'], $this->h1s('/en/service'));
+        $this->assertSame(['Service und Formulare für Eigentümer:innen und Bewohner:innen'], $this->h1s('/verwaltung/service'));
+        $this->assertSame(['Service and forms for owners and residents'], $this->h1s('/en/verwaltung/service'));
     }
 
     public function test_the_heading_migration_keeps_headings_edited_in_the_admin(): void
@@ -34,7 +34,7 @@ class LandingHeadingsTest extends TestCase
 
         (require database_path('migrations/2026_11_01_170000_give_service_page_a_descriptive_heading.php'))->up();
 
-        $this->assertSame(['Eigene Überschrift'], $this->h1s('/service'));
+        $this->assertSame(['Eigene Überschrift'], $this->h1s('/verwaltung/service'));
     }
 
     public function test_the_tagged_line_is_the_h1_on_the_three_landing_pages_and_the_sentence_is_only_a_paragraph(): void

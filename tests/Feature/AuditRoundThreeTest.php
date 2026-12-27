@@ -52,11 +52,11 @@ class AuditRoundThreeTest extends TestCase
     {
         $this->serviceWithGermanDocument();
 
-        $this->get('/en/service?tab=meldezettel')
+        $this->get('/en/verwaltung/service?tab=meldezettel')
             ->assertSee('https://files.example.test/meldezettel.pdf', false)
             ->assertSee('Meldezettel Formular (German)');
 
-        $this->get('/service?tab=meldezettel')
+        $this->get('/verwaltung/service?tab=meldezettel')
             ->assertSee('Meldezettel Formular', false)
             ->assertDontSee('Meldezettel Formular (Deutsch)');
     }
@@ -71,7 +71,7 @@ class AuditRoundThreeTest extends TestCase
         ];
         $service->saveQuietly();
 
-        $this->get('/en/service?tab=meldezettel')
+        $this->get('/en/verwaltung/service?tab=meldezettel')
             ->assertSee('https://files.example.test/en.pdf', false)
             ->assertDontSee('https://files.example.test/de.pdf', false);
     }
@@ -80,17 +80,17 @@ class AuditRoundThreeTest extends TestCase
     {
         $this->serviceWithGermanDocument();
 
-        $this->get('/service?tab=meldezettel')
-            ->assertSee('href="'.url('/en/service').'?tab=meldezettel" class="font-bold uppercase" data-locale-switch>ENGLISH</a>', false)
-            ->assertSee('<link rel="alternate" hreflang="en" href="'.url('/en/service').'?tab=meldezettel">', false);
+        $this->get('/verwaltung/service?tab=meldezettel')
+            ->assertSee('href="'.url('/en/verwaltung/service').'?tab=meldezettel" class="font-bold uppercase" data-locale-switch>ENGLISH</a>', false)
+            ->assertSee('<link rel="alternate" hreflang="en" href="'.url('/en/verwaltung/service').'?tab=meldezettel">', false);
 
-        $this->get('/en/service?tab=meldezettel')
-            ->assertSee('href="'.url('/service').'?tab=meldezettel" class="font-bold uppercase" data-locale-switch>DEUTSCH</a>', false);
+        $this->get('/en/verwaltung/service?tab=meldezettel')
+            ->assertSee('href="'.url('/verwaltung/service').'?tab=meldezettel" class="font-bold uppercase" data-locale-switch>DEUTSCH</a>', false);
     }
 
     public function test_language_switch_ignores_odd_tab_values_and_other_pages(): void
     {
-        $this->get('/service?tab='.urlencode('<script>'))->assertDontSee('?tab=<script>', false);
+        $this->get('/verwaltung/service?tab='.urlencode('<script>'))->assertDontSee('?tab=<script>', false);
 
         $this->get('/kontakt?tab=meldezettel')->assertSee('href="'.url('/en/kontakt').'" class="font-bold uppercase" data-locale-switch>ENGLISH</a>', false);
     }

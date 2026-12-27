@@ -14,6 +14,13 @@
 
 return [
 
+    // Pages that only got a new address. The query is kept, because it selects the service (?tab=...) and carries
+    // campaign parameters. The service pages (/leistung/...) are redirected by their route, see routes/web.php.
+    'moved' => [
+        '/leistungen' => '/verwaltung/leistungen',
+        '/service' => '/verwaltung/service',
+    ],
+
     'permanent' => [
 
         // The page of the group became the start page.
@@ -36,7 +43,7 @@ return [
         '/technik/team' => '/team',
 
         // Old Bontus Eybel website (bontus-eybel.at): the resident service page, indexed by Google, is now the service page.
-        '/bewohnerservice' => '/service',
+        '/bewohnerservice' => '/verwaltung/service',
 
         // Addresses of the website before the relaunch that Bing still lists (Webmaster Tools, 2026-11-12).
         '/immobilien' => '/makler/immobiliensuche',
@@ -48,16 +55,16 @@ return [
         '/eigentum' => '/makler/immobiliensuche',
 
         // Never a page, but Google still shows it (372 impressions, Search Console 2026-12-04); decided by Markus.
-        '/app' => '/service',
+        '/app' => '/verwaltung/service',
 
         // Damage report of the old website; the form is a service now (Google Search Console, 2026-11-15).
-        '/schadensmeldung' => '/service?tab=schadensformular',
+        '/schadensmeldung' => '/verwaltung/service?tab=schadensformular',
 
         // Placeholder slugs from the seed data; renamed by a migration. Google still knows the address under every section.
-        '/leistung/alias-qui-vel-ea-repellendus' => '/leistung/bauverwaltung',
-        '/makler/leistung/alias-qui-vel-ea-repellendus' => '/leistung/bauverwaltung',
-        '/technik/leistung/alias-qui-vel-ea-repellendus' => '/leistung/bauverwaltung',
-        '/service?tab=aliquam-repudiandae-expedita-rerum' => '/service?tab=sepa-mandat',
+        '/leistung/alias-qui-vel-ea-repellendus' => '/verwaltung/leistung/bauverwaltung',
+        '/makler/leistung/alias-qui-vel-ea-repellendus' => '/verwaltung/leistung/bauverwaltung',
+        '/technik/leistung/alias-qui-vel-ea-repellendus' => '/verwaltung/leistung/bauverwaltung',
+        '/service?tab=aliquam-repudiandae-expedita-rerum' => '/verwaltung/service?tab=sepa-mandat',
 
     ],
 

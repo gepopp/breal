@@ -10,7 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * A competence (Leistung) belongs to one section. Its address in the other
- * two sections is redirected permanently, so every Leistung exists only once.
+ * two sections and its old address without a section are redirected permanently, so every Leistung exists only once.
  */
 class RedirectCompetenceToItsSection
 {
@@ -39,6 +39,6 @@ class RedirectCompetenceToItsSection
             return $next($request);
         }
 
-        return redirect()->route($expectedRoute, $competence, 301);
+        return redirect()->route($expectedRoute, ['competence' => $competence, ...$request->query()], 301);
     }
 }

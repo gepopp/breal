@@ -66,7 +66,7 @@ class SitemapBuilder
             $this->addTranslated($sitemap, route($this->competenceRoute($competence), $competence), $competence->updated_at);
         }
 
-        // The first service is the default tab, its canonical address is /service which is already listed.
+        // The first service is the default tab, its canonical address is /verwaltung/service which is already listed.
         foreach (Service::all()->skip(1) as $service) {
             $this->addGerman($sitemap, $service->link, $service->updated_at);
         }

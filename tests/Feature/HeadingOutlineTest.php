@@ -67,10 +67,10 @@ class HeadingOutlineTest extends TestCase
     {
         CompetenceFactory::new()->create(['company' => CompaniesEnum::Hausverwaltung, 'name' => 'Hausverwaltung Test', 'slug' => 'hausverwaltung-test']);
 
-        $levels = array_column($this->headings('/leistungen'), 'level', 'text');
+        $levels = array_column($this->headings('/verwaltung/leistungen'), 'level', 'text');
 
         $this->assertSame(2, $levels['Hausverwaltung Test'] ?? null);
-        $this->assertNoSkippedLevels('/leistungen');
+        $this->assertNoSkippedLevels('/verwaltung/leistungen');
     }
 
     public function test_start_page_sections_are_h2_and_their_cards_h3(): void
@@ -86,7 +86,7 @@ class HeadingOutlineTest extends TestCase
 
     public function test_other_pages_do_not_skip_heading_levels(): void
     {
-        foreach (['/verwaltung', '/service', '/kontakt', '/faq', '/impressum', '/makler', '/technik', '/technik/leistungen', '/en', '/unternehmensservice', '/makler/kontakt', '/datenschutz', '/barrierefreiheit'] as $uri) {
+        foreach (['/verwaltung', '/verwaltung/service', '/kontakt', '/faq', '/impressum', '/makler', '/technik', '/technik/leistungen', '/en', '/unternehmensservice', '/makler/kontakt', '/datenschutz', '/barrierefreiheit'] as $uri) {
             $this->assertNoSkippedLevels($uri);
         }
     }
@@ -102,13 +102,13 @@ class HeadingOutlineTest extends TestCase
 
     public function test_selected_service_gets_a_hidden_h2(): void
     {
-        $this->get('/service')->assertOk();
+        $this->get('/verwaltung/service')->assertOk();
 
         Service::withoutEvents(fn () => Service::create([
             'slug' => 'sepa-mandat', 'order' => 1, 'company' => 'Hausverwaltung',
             'name' => ['de' => 'SEPA-Mandat', 'en' => ''], 'description' => ['de' => '<p>Text</p>', 'en' => ''], 'links' => [], 'list' => [],
         ]));
 
-        $this->get('/service')->assertSee('<h2 class="sr-only">SEPA-Mandat</h2>', false);
+        $this->get('/verwaltung/service')->assertSee('<h2 class="sr-only">SEPA-Mandat</h2>', false);
     }
 }

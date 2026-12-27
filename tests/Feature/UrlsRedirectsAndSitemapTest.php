@@ -11,6 +11,7 @@ use Database\Factories\JobVacancyFactory;
 use Database\Factories\QuestionFactory;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use PHPUnit\Framework\Attributes\DataProvider;
 use SimpleXMLElement;
@@ -54,12 +55,12 @@ class UrlsRedirectsAndSitemapTest extends TestCase
     public function test_removed_placeholder_services_and_missing_properties_answer_410_but_other_unknown_pages_404(): void
     {
         foreach (GonePages::COMPETENCE_SLUGS as $slug) {
-            $this->get('/leistung/'.$slug)->assertStatus(410);
+            $this->get('/verwaltung/leistung/'.$slug)->assertStatus(410);
         }
 
         $this->get('/makler/immobilie/diese-immobilie-gibt-es-nicht-mehr')->assertStatus(410)->assertSee(self::NOT_FOUND_TITLE, false);
         $this->get('/en/makler/immobilie/diese-immobilie-gibt-es-nicht-mehr')->assertStatus(410);
-        $this->get('/leistung/diese-leistung-gab-es-nie')->assertNotFound();
+        $this->get('/verwaltung/leistung/diese-leistung-gab-es-nie')->assertNotFound();
         $this->get('/faq/diese-frage-gab-es-nie')->assertNotFound();
     }
 
@@ -115,7 +116,7 @@ class UrlsRedirectsAndSitemapTest extends TestCase
     public static function missingContent(): array
     {
         return [
-            'competence' => ['/leistung/gibt-es-nicht'],
+            'competence' => ['/verwaltung/leistung/gibt-es-nicht'],
             'makler competence' => ['/makler/leistung/gibt-es-nicht'],
             'faq' => ['/faq/gibt-es-nicht'],
         ];
@@ -162,15 +163,75 @@ class UrlsRedirectsAndSitemapTest extends TestCase
     {
         $this->get('/ueber-uns')->assertStatus(301)->assertRedirect($this->root().'/');
         $this->get('/en/ueber-uns')->assertStatus(301)->assertRedirect($this->root().'/en');
-        $this->get('/leistung/alias-qui-vel-ea-repellendus')->assertStatus(301)->assertRedirect($this->root().'/leistung/bauverwaltung');
-        $this->get('/service?tab=aliquam-repudiandae-expedita-rerum')->assertStatus(301)->assertRedirect($this->root().'/service?tab=sepa-mandat');
+        $this->get('/leistung/alias-qui-vel-ea-repellendus')->assertStatus(301)->assertRedirect($this->root().'/verwaltung/leistung/bauverwaltung');
+        $this->get('/service?tab=aliquam-repudiandae-expedita-rerum')->assertStatus(301)->assertRedirect($this->root().'/verwaltung/service?tab=sepa-mandat');
     }
 
     public function test_unlisted_addresses_and_other_methods_are_not_redirected(): void
     {
-        $this->get('/service?tab=sepa-mandat')->assertOk();
+        $this->get('/verwaltung/service?tab=sepa-mandat')->assertOk();
         $this->get('/ueber-uns-xyz')->assertNotFound();
         $this->post('/ueber-uns')->assertStatus(405);
+    }
+
+    /**
+     * @return array<string, array{0: string, 1: string}>
+     */
+    public static function addressesBeforeTheMoveBelowVerwaltung(): array
+    {
+        return [
+            'services' => ['/leistungen', '/verwaltung/leistungen'],
+            'services with trailing slash' => ['/leistungen/', '/verwaltung/leistungen'],
+            'services in english' => ['/en/leistungen', '/en/verwaltung/leistungen'],
+            'services in other letter case' => ['/Leistungen', '/verwaltung/leistungen'],
+            'service page' => ['/service', '/verwaltung/service'],
+            'service page in english' => ['/en/service', '/en/verwaltung/service'],
+            'selected form' => ['/service?tab=meldezettel', '/verwaltung/service?tab=meldezettel'],
+            'selected form in english' => ['/en/service?tab=meldezettel', '/en/verwaltung/service?tab=meldezettel'],
+            'campaign' => ['/leistungen?gclid=a%20b&x=1', '/verwaltung/leistungen?gclid=a%20b&x=1'],
+        ];
+    }
+
+    #[DataProvider('addressesBeforeTheMoveBelowVerwaltung')]
+    public function test_pages_moved_below_verwaltung_redirect_permanently_in_one_step(string $from, string $to): void
+    {
+        $this->get($from)->assertStatus(301)->assertRedirect($this->root().$to);
+        $this->get($to)->assertOk();
+    }
+
+    public function test_old_service_addresses_go_straight_to_the_section_of_the_service(): void
+    {
+        CompetenceFactory::new()->create(['company' => CompaniesEnum::Hausverwaltung, 'name' => 'Beratung Test', 'slug' => 'beratung-test']);
+        CompetenceFactory::new()->create(['company' => CompaniesEnum::Technik, 'name' => 'Bauwerksbuch Test', 'slug' => 'bauwerksbuch-test']);
+
+        $this->get('/leistung/beratung-test')->assertStatus(301)->assertRedirect($this->root().'/verwaltung/leistung/beratung-test');
+        $this->get('/leistung/beratung-test?gclid=abc')->assertStatus(301)->assertRedirect($this->root().'/verwaltung/leistung/beratung-test?gclid=abc');
+        $this->get('/en/leistung/beratung-test')->assertStatus(301)->assertRedirect($this->root().'/en/verwaltung/leistung/beratung-test');
+        $this->get('/leistung/bauwerksbuch-test')->assertStatus(301)->assertRedirect($this->root().'/technik/leistung/bauwerksbuch-test');
+
+        $this->get('/leistung/'.GonePages::COMPETENCE_SLUGS[0])->assertStatus(410);
+        $this->get('/leistung/diese-leistung-gab-es-nie')->assertNotFound();
+    }
+
+    public function test_migration_points_stored_links_to_the_new_addresses(): void
+    {
+        $id = DB::table('questions')->insertGetId([
+            'company' => 'Hausverwaltung',
+            'question' => json_encode(['de' => 'Frage', 'en' => 'Question']),
+            'answer' => json_encode([
+                'de' => '<a href="https://bereal-immobilien.at/service?tab=aliquam-repudiandae-expedita-rerum">hier</a> <a href="https://example.test/service">fremd</a> <a href="/technik/leistungen">Technik</a>',
+                'en' => '<a href="/en/service?tab=sepa-mandat">here</a> <a href="/en/leistungen">services</a>',
+            ]),
+        ]);
+
+        $migration = require database_path('migrations/2026_12_27_190000_point_stored_links_to_the_verwaltung_addresses.php');
+        $migration->up();
+        $migration->up();
+
+        $this->assertSame([
+            'de' => '<a href="/verwaltung/service?tab=sepa-mandat">hier</a> <a href="https://example.test/service">fremd</a> <a href="/technik/leistungen">Technik</a>',
+            'en' => '<a href="/en/verwaltung/service?tab=sepa-mandat">here</a> <a href="/en/verwaltung/leistungen">services</a>',
+        ], json_decode(DB::table('questions')->where('id', $id)->value('answer'), true));
     }
 
     public function test_a_competence_exists_only_in_its_own_section(): void
@@ -179,12 +240,12 @@ class UrlsRedirectsAndSitemapTest extends TestCase
         CompetenceFactory::new()->create(['company' => CompaniesEnum::Hausverwaltung, 'name' => 'Beratung Test', 'slug' => 'beratung-test']);
 
         $this->get('/technik/leistung/bauwerksbuch-test')->assertOk();
-        $this->get('/leistung/bauwerksbuch-test')->assertStatus(301)->assertRedirect($this->root().'/technik/leistung/bauwerksbuch-test');
+        $this->get('/verwaltung/leistung/bauwerksbuch-test')->assertStatus(301)->assertRedirect($this->root().'/technik/leistung/bauwerksbuch-test');
         $this->get('/makler/leistung/bauwerksbuch-test')->assertStatus(301)->assertRedirect($this->root().'/technik/leistung/bauwerksbuch-test');
-        $this->get('/en/leistung/bauwerksbuch-test')->assertStatus(301)->assertRedirect($this->root().'/en/technik/leistung/bauwerksbuch-test');
+        $this->get('/en/verwaltung/leistung/bauwerksbuch-test')->assertStatus(301)->assertRedirect($this->root().'/en/technik/leistung/bauwerksbuch-test');
 
-        $this->get('/leistung/beratung-test')->assertOk();
-        $this->get('/technik/leistung/beratung-test')->assertStatus(301)->assertRedirect($this->root().'/leistung/beratung-test');
+        $this->get('/verwaltung/leistung/beratung-test')->assertOk();
+        $this->get('/technik/leistung/beratung-test')->assertStatus(301)->assertRedirect($this->root().'/verwaltung/leistung/beratung-test');
     }
 
     public function test_migration_renames_the_placeholder_competence_slug(): void
@@ -195,8 +256,8 @@ class UrlsRedirectsAndSitemapTest extends TestCase
         $migration->up();
         $migration->up();
 
-        $this->get('/leistung/bauverwaltung')->assertOk();
-        $this->get('/leistung/alias-qui-vel-ea-repellendus')->assertRedirect($this->root().'/leistung/bauverwaltung');
+        $this->get('/verwaltung/leistung/bauverwaltung')->assertOk();
+        $this->get('/leistung/alias-qui-vel-ea-repellendus')->assertRedirect($this->root().'/verwaltung/leistung/bauverwaltung');
     }
 
     public function test_migration_leaves_the_slug_alone_when_the_new_one_is_taken(): void
@@ -256,10 +317,10 @@ class UrlsRedirectsAndSitemapTest extends TestCase
         sort($competencePages);
 
         $this->assertSame([
-            $this->root().'/en/leistung/beratung-sitemap',
             $this->root().'/en/technik/leistung/bauwerksbuch-sitemap',
-            $this->root().'/leistung/beratung-sitemap',
+            $this->root().'/en/verwaltung/leistung/beratung-sitemap',
             $this->root().'/technik/leistung/bauwerksbuch-sitemap',
+            $this->root().'/verwaltung/leistung/beratung-sitemap',
         ], $competencePages);
     }
 
@@ -269,8 +330,8 @@ class UrlsRedirectsAndSitemapTest extends TestCase
 
         $locations = array_map('strval', $this->sitemap($this->get('/sitemap.xml')->getContent())->xpath('//s:url/s:loc'));
 
-        $this->assertContains($this->root().'/service?tab=sitemap-service', $locations);
-        $this->assertNotContains($this->root().'/service?tab=default-sitemap-service', $locations);
+        $this->assertContains($this->root().'/verwaltung/service?tab=sitemap-service', $locations);
+        $this->assertNotContains($this->root().'/verwaltung/service?tab=default-sitemap-service', $locations);
         $this->assertContains($this->root().'/faq/'.QuestionFactoryHelper::slug(), $locations);
         $this->assertContains($this->root().'/stellenanzeige/aktive-stelle-sitemap', $locations);
         $this->assertNotContains($this->root().'/stellenanzeige/abgelaufene-stelle-sitemap', $locations);
@@ -315,9 +376,9 @@ class UrlsRedirectsAndSitemapTest extends TestCase
 
     public function test_old_resident_service_page_of_the_bontus_eybel_site_redirects_to_the_service_page(): void
     {
-        $this->get('/bewohnerservice')->assertStatus(301)->assertRedirect($this->root().'/service');
-        $this->get('/bewohnerservice/')->assertStatus(301)->assertRedirect($this->root().'/service');
-        $this->get('/en/bewohnerservice')->assertStatus(301)->assertRedirect($this->root().'/en/service');
+        $this->get('/bewohnerservice')->assertStatus(301)->assertRedirect($this->root().'/verwaltung/service');
+        $this->get('/bewohnerservice/')->assertStatus(301)->assertRedirect($this->root().'/verwaltung/service');
+        $this->get('/en/bewohnerservice')->assertStatus(301)->assertRedirect($this->root().'/en/verwaltung/service');
         $this->get('/bewohnerservice-xyz')->assertNotFound();
     }
 

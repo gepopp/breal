@@ -84,7 +84,7 @@ class TextDraftsTest extends TestCase
             '/verwaltung' => 'Hausverwaltung in Wien',
             '/makler' => 'Immobilienmakler in Wien',
             '/technik' => 'Baumanagement und Sanierung in Wien',
-            '/leistung/hauseigentum-zinshaus' => 'Zinshausverwaltung in Wien',
+            '/verwaltung/leistung/hauseigentum-zinshaus' => 'Zinshausverwaltung in Wien',
             '/en/verwaltung' => 'Property management in Vienna',
             '/en/makler' => 'Real estate agent in Vienna',
             '/en/technik' => 'Construction management and renovation in Vienna',
@@ -110,13 +110,13 @@ class TextDraftsTest extends TestCase
         $this->enable();
         $this->zinshaus();
 
-        $this->get('/leistung/hauseigentum-zinshaus')
+        $this->get('/verwaltung/leistung/hauseigentum-zinshaus')
             ->assertSee(self::SWITCH, false)
             ->assertSee('Das nehmen wir Ihnen ab')
             ->assertSee('<li>Kautionen</li>', false)
             ->assertDontSee('Bisheriger Absatz');
 
-        $this->get('/leistung/hauseigentum-zinshaus?texte=bisher')->assertSee('Bisheriger Absatz')->assertSee('Bisherige Beschreibung');
+        $this->get('/verwaltung/leistung/hauseigentum-zinshaus?texte=bisher')->assertSee('Bisheriger Absatz')->assertSee('Bisherige Beschreibung');
     }
 
     public function test_only_pages_with_proposed_texts_have_the_switch(): void
@@ -127,7 +127,7 @@ class TextDraftsTest extends TestCase
             $this->assertSame(1, substr_count($this->get($path)->getContent(), self::SWITCH), $path);
         }
 
-        foreach (['/kontakt', '/team', '/leistungen', '/faq'] as $path) {
+        foreach (['/kontakt', '/team', '/verwaltung/leistungen', '/faq'] as $path) {
             $this->get($path)->assertOk()->assertDontSee(self::SWITCH, false);
         }
 
