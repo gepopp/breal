@@ -16,8 +16,11 @@ return [
 
     'permanent' => [
 
-        // The company story ("Why be real?", "Our Story") is on the start page.
-        '/ueber-uns' => '/',
+        // The page of the group became the start page.
+        '/gruppe' => '/',
+
+        // The company story ("Why be real?", "Our Story") is on the page of the Verwaltung, the start page until 2026-12.
+        '/ueber-uns' => '/verwaltung',
 
         // The section start pages lost their "/start" suffix.
         '/makler/start' => '/makler',
@@ -40,7 +43,7 @@ return [
         '/immobilien/start' => '/makler',
         '/miete' => '/makler/immobiliensuche',
         '/verwalterservice' => '/unternehmensservice',
-        '/ueber_uns' => '/',
+        '/ueber_uns' => '/verwaltung',
         '/ueber_uns/team' => '/team',
         '/eigentum' => '/makler/immobiliensuche',
 

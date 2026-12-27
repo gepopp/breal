@@ -10,7 +10,7 @@ use Livewire\Livewire;
 use Tests\TestCase;
 
 /**
- * What the homepage loads before the visitor scrolls (Lighthouse, 2026-12-04).
+ * What the page of the Verwaltung loads before the visitor scrolls (Lighthouse, 2026-12-04).
  */
 class HomepageLoadingTest extends TestCase
 {
@@ -18,7 +18,7 @@ class HomepageLoadingTest extends TestCase
 
     public function test_the_contact_form_is_only_loaded_when_it_scrolls_into_view(): void
     {
-        $html = $this->get('/')->assertOk()->getContent();
+        $html = $this->get('/verwaltung')->assertOk()->getContent();
 
         $this->assertStringNotContainsString('x-init="$wire.__lazyLoad', $html);
         $this->assertStringContainsString('x-intersect="$wire.__lazyLoad', $html);

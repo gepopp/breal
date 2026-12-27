@@ -5,24 +5,27 @@ namespace Tests\Feature;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
+/**
+ * The start page is the page of the group; the page of the Verwaltung, the start page until 2026-12, is /verwaltung.
+ */
 class GroupPageTest extends TestCase
 {
     use RefreshDatabase;
 
     public function test_group_page_links_to_the_three_company_pages(): void
     {
-        $response = $this->get('/gruppe')->assertOk();
+        $response = $this->get('/')->assertOk();
 
-        $response->assertSee('href="'.route('hausverwaltung.home').'"', false);
-        $response->assertSee('href="'.route('makler.home').'"', false);
-        $response->assertSee('href="'.route('technik.home').'"', false);
+        $response->assertSee('href="'.url('/verwaltung').'"', false);
+        $response->assertSee('href="'.url('/makler').'"', false);
+        $response->assertSee('href="'.url('/technik').'"', false);
 
         $response->assertSeeInOrder(['be real Verwaltung', 'be real Makler', 'be real Technik']);
     }
 
     public function test_group_page_names_each_company_by_its_registered_name(): void
     {
-        $response = $this->get('/gruppe')->assertOk();
+        $response = $this->get('/')->assertOk();
 
         foreach ([
             'be real Immobilienmanagement GmbH', 'FN 152672 v',
@@ -35,30 +38,58 @@ class GroupPageTest extends TestCase
 
     public function test_group_page_has_one_heading_and_its_own_title(): void
     {
-        $content = $this->get('/gruppe')->assertOk()->getContent();
+        $content = $this->get('/')->assertOk()->getContent();
 
         $this->assertSame(1, preg_match_all('/<h1\b/', $content));
-        $this->assertStringContainsString('<title>be real Immobilien – Verwaltung, Makler und Technik</title>', $content);
-        $this->assertStringContainsString('rel="canonical" href="'.route('gruppe').'"', $content);
+        $this->assertStringContainsString('<title>be real Immobilien – Hausverwaltung, Makler und Technik in Wien</title>', $content);
+        $this->assertStringContainsString('rel="canonical" href="'.url('/').'"', $content);
     }
 
-    public function test_group_page_is_a_draft_that_search_engines_do_not_index(): void
+    public function test_both_pages_can_be_indexed_and_are_in_the_sitemap(): void
     {
-        $this->get('/gruppe')->assertOk()->assertSee('<meta name="robots" content="noindex">', false);
+        foreach (['/', '/verwaltung', '/en', '/en/verwaltung'] as $path) {
+            $this->get($path)->assertOk()->assertDontSee('<meta name="robots" content="noindex">', false);
+        }
 
-        $this->get('/sitemap.xml')->assertOk()->assertDontSee('/gruppe');
+        $sitemap = $this->get('/sitemap.xml')->assertOk();
+
+        foreach (['/', '/verwaltung', '/en', '/en/verwaltung'] as $path) {
+            $sitemap->assertSee('<loc>'.url($path).'</loc>', false);
+        }
+
+        $sitemap->assertDontSee('/gruppe');
     }
 
     public function test_group_page_exists_in_english(): void
     {
-        $this->get('/en/gruppe')
+        $this->get('/en')
             ->assertOk()
             ->assertSee('Three companies, one group')
+            ->assertSee('href="'.url('/en/verwaltung').'"', false)
             ->assertSee('href="'.url('/en/makler').'"', false);
     }
 
-    public function test_start_page_is_still_the_property_management_page(): void
+    public function test_the_former_start_page_is_the_page_of_the_verwaltung(): void
     {
-        $this->get('/')->assertOk()->assertDontSee('Drei Gesellschaften, eine Gruppe');
+        $content = $this->get('/verwaltung')->assertOk()->assertDontSee('Drei Gesellschaften, eine Gruppe')->getContent();
+
+        $this->assertStringContainsString('<title>be real Verwaltung – Ihre Hausverwaltung in Wien</title>', $content);
+        $this->assertStringContainsString('rel="canonical" href="'.url('/verwaltung').'"', $content);
+        $this->assertStringContainsString('href="'.route('hausverwaltung.leistungen').'"', $content);
+    }
+
+    public function test_old_addresses_redirect_permanently(): void
+    {
+        $this->get('/gruppe')->assertStatus(301)->assertRedirect(url('/').'/');
+        $this->get('/en/gruppe')->assertStatus(301)->assertRedirect(url('/en'));
+        $this->get('/ueber-uns')->assertStatus(301)->assertRedirect(url('/verwaltung'));
+    }
+
+    public function test_the_logos_of_the_group_lead_to_the_start_page(): void
+    {
+        $home = preg_quote(route('gruppe'), '#');
+
+        $this->assertMatchesRegularExpression('#<a href="'.$home.'">\s*<img src="[^"]*bereal\.svg"#', $this->get('/')->getContent());
+        $this->assertMatchesRegularExpression('#<a href="'.$home.'">\s*<img src="[^"]*be_Logo_RGB_white_400\.svg"#', $this->get('/makler')->getContent());
     }
 }

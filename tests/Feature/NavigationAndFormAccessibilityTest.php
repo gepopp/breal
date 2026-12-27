@@ -39,7 +39,7 @@ class NavigationAndFormAccessibilityTest extends TestCase
 
     public function test_every_company_menu_keeps_its_links_on_both_menus(): void
     {
-        foreach (['/', '/makler', '/technik', '/impressum'] as $uri) {
+        foreach (['/', '/verwaltung', '/makler', '/technik', '/impressum'] as $uri) {
             $html = $this->get($uri)->assertOk()->getContent();
 
             foreach (['team', 'karriere'] as $route) {

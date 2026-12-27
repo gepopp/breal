@@ -13,7 +13,7 @@ class DeferEditorStylesTest extends TestCase
     public function test_the_editor_stylesheet_is_no_longer_on_a_real_page(): void
     {
         // The contact form uses a plain textarea now, so Flux adds no editor assets to the page at all.
-        $html = $this->get('/')->assertOk()->getContent();
+        $html = $this->get('/verwaltung')->assertOk()->getContent();
 
         $this->assertStringNotContainsString('/flux/editor.css', $html);
     }

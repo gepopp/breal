@@ -39,7 +39,7 @@ class LandingHeadingsTest extends TestCase
 
     public function test_the_tagged_line_is_the_h1_on_the_three_landing_pages_and_the_sentence_is_only_a_paragraph(): void
     {
-        foreach (['/' => 'be welcome', '/makler' => 'be realtor', '/technik' => 'be engineering'] as $path => $tag) {
+        foreach (['/verwaltung' => 'be welcome', '/makler' => 'be realtor', '/technik' => 'be engineering'] as $path => $tag) {
             $h1s = $this->h1s($path);
 
             $this->assertCount(1, $h1s, $path);

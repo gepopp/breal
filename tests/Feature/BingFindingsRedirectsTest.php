@@ -61,7 +61,7 @@ class BingFindingsRedirectsTest extends TestCase
             'immobilien start' => ['/immobilien/start', '/makler'],
             'miete' => ['/miete', '/makler/immobiliensuche'],
             'verwalterservice' => ['/verwalterservice', '/unternehmensservice'],
-            'ueber_uns' => ['/ueber_uns', '/'],
+            'ueber_uns' => ['/ueber_uns', '/verwaltung'],
             'ueber_uns team' => ['/ueber_uns/team', '/team'],
             'english prefix is kept' => ['/en/verwalterservice', '/en/unternehmensservice'],
         ];

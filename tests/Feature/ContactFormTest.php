@@ -135,9 +135,9 @@ bitte um Infos.</p><p>&lt;script&gt;alert(1)&lt;/script&gt;</p>',
         );
     }
 
-    public function test_the_homepage_does_not_load_the_rich_text_editor(): void
+    public function test_the_verwaltung_page_does_not_load_the_rich_text_editor(): void
     {
-        $html = $this->get('/')->assertOk()->getContent();
+        $html = $this->get('/verwaltung')->assertOk()->getContent();
 
         $this->assertStringNotContainsString('/flux/editor.min.js', $html);
         $this->assertStringNotContainsString('/flux/editor.css', $html);

@@ -15,8 +15,7 @@ use Livewire\Component;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 /**
- * Page of the group be real Immobilien that leads to its three companies.
- * Not yet the start page and not yet indexed: it lives at /gruppe as a draft.
+ * Start page of the group be real Immobilien that leads to its three companies.
  */
 class Gruppe extends Component
 {
@@ -28,7 +27,6 @@ class Gruppe extends Component
             ->layoutData([
                 'canonical' => route('gruppe'),
                 'description' => PageMeta::description('gruppe'),
-                'noindex' => true,
                 'schema' => [StructuredData::organizations()],
             ]);
     }

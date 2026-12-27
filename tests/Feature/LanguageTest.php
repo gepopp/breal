@@ -17,6 +17,7 @@ class LanguageTest extends TestCase
     {
         return [
             'start' => ['/'],
+            'verwaltung' => ['/verwaltung'],
             'makler' => ['/makler'],
             'technik' => ['/technik'],
             'kontakt' => ['/kontakt'],
@@ -32,8 +33,8 @@ class LanguageTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('<html lang="de-AT">', false);
-        $response->assertSee(__('meta.start.title'));
-        $response->assertDontSee('meta.start.title');
+        $response->assertSee(__('meta.gruppe.title'));
+        $response->assertDontSee('meta.gruppe.title');
     }
 
     public function test_english_accept_language_header_does_not_switch_the_language(): void
@@ -42,7 +43,7 @@ class LanguageTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('<html lang="de-AT">', false);
-        $response->assertSee(__('meta.start.title'));
+        $response->assertSee(__('meta.gruppe.title'));
     }
 
     public function test_default_locale_is_german(): void

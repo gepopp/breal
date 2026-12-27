@@ -24,7 +24,7 @@ class PageMetaTest extends TestCase
     private static function staticPaths(): array
     {
         return [
-            '/', '/leistungen', '/service', '/karriere', '/kontakt', '/team', '/faq', '/unternehmensservice',
+            '/', '/verwaltung', '/leistungen', '/service', '/karriere', '/kontakt', '/team', '/faq', '/unternehmensservice',
             '/makler', '/makler/immobiliensuche', '/makler/kontakt', '/makler/faq',
             '/technik', '/technik/kontakt', '/technik/faq', '/technik/leistungen',
             '/impressum', '/barrierefreiheit', '/datenschutz',

@@ -37,7 +37,7 @@ class StructuredDataTest extends TestCase
 
     public function test_section_home_pages_carry_the_organization_graph(): void
     {
-        foreach (['/', '/makler', '/technik'] as $path) {
+        foreach (['/', '/verwaltung', '/makler', '/technik'] as $path) {
             $nodes = $this->nodesOf($path);
 
             $this->assertCount(1, $nodes, $path);
@@ -73,7 +73,7 @@ class StructuredDataTest extends TestCase
         $this->assertSame(['@id' => 'https://www.bereal-immobilien.at/#group'], $makler['parentOrganization']);
 
         $this->assertSame('be real Baumanagement GmbH', $graph['https://www.bereal-technik.at/#organization']['legalName']);
-        $this->assertSame('office@bereal-immobilien.at', $graph['https://www.bereal-immobilien.at/#organization']['email']);
+        $this->assertSame('office@bereal-immobilien.at', $graph['https://www.bereal-immobilien.at/verwaltung/#organization']['email']);
     }
 
     public function test_group_omits_same_as_without_profile_urls(): void

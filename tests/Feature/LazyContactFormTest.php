@@ -52,7 +52,7 @@ class LazyContactFormTest extends TestCase
     public static function pages(): array
     {
         return [
-            'Hausverwaltung' => ['/', 'Hausverwaltung'],
+            'Hausverwaltung' => ['/verwaltung', 'Hausverwaltung'],
             'Makler' => ['/makler', 'Makler'],
             'Technik' => ['/technik', 'Technik'],
         ];
@@ -69,8 +69,8 @@ class LazyContactFormTest extends TestCase
 
     public function test_the_lazily_loaded_form_speaks_the_language_of_the_page(): void
     {
-        $german = $this->loadLazyContactForm('/')['html'];
-        $english = $this->loadLazyContactForm('/en')['html'];
+        $german = $this->loadLazyContactForm('/verwaltung')['html'];
+        $english = $this->loadLazyContactForm('/en/verwaltung')['html'];
 
         $this->assertStringContainsString(__('contact.form.firstname', [], 'de'), $german);
         $this->assertStringContainsString(__('contact.form.firstname', [], 'en'), $english);

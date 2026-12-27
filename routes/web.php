@@ -46,7 +46,7 @@ Route::fallback(function (Request $request) {
 });
 
 Route::group(['as' => 'hausverwaltung.', 'localized' => true], function () {
-    Route::get('/', FacilityManagment::class)->name('home');
+    Route::get('/verwaltung', FacilityManagment::class)->name('home');
     Route::get('/leistungen', Leistungen::class)->name('leistungen');
     Route::get('/service', Service::class)->name('service');
     Route::get('/kontakt', Contact::class)->name('kontakt');
@@ -84,8 +84,8 @@ Route::group(['localized' => true], function () {
     Route::get('/stellenanzeige/{JobVacancy}', JobVacancy::class)->name('stellenanzeige');
     Route::get('/objekt/{number}', LegacyObjectController::class)->whereNumber('number')->name('objekt');
 
-    // Page of the group with its three companies; a draft, not yet the start page.
-    Route::get('gruppe', Gruppe::class)->name('gruppe');
+    // The start page: the group with its three companies.
+    Route::get('/', Gruppe::class)->name('gruppe');
 
     Route::get('impressum', Imprint::class)->name('impressum');
     Route::get('barrierefreiheit', AccessabilityDeclaration::class)->name('barrierefreiheit');

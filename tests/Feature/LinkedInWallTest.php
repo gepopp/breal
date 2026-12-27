@@ -20,7 +20,7 @@ class LinkedInWallTest extends TestCase
 
         Livewire::test(LinkeInWall::class)->assertSet('user', null);
 
-        $this->get('/')->assertOk();
+        $this->get('/verwaltung')->assertOk();
     }
 
     public function test_a_user_with_an_expired_token_is_not_used(): void

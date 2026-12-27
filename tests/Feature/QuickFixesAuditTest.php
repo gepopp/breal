@@ -54,7 +54,7 @@ class QuickFixesAuditTest extends TestCase
     public function test_logo_on_shared_pages_links_to_the_group_start_not_to_makler(): void
     {
         $html = $this->get('/impressum')->assertOk()->getContent();
-        $this->assertMatchesRegularExpression('#<a href="'.preg_quote(route('hausverwaltung.home'), '#').'">\s*<img src="[^"]*bereal\.svg" alt="be real"#', $html);
+        $this->assertMatchesRegularExpression('#<a href="'.preg_quote(route('gruppe'), '#').'">\s*<img src="[^"]*bereal\.svg" alt="be real"#', $html);
     }
 
     public function test_damage_form_link_migration_makes_the_stored_links_relative(): void

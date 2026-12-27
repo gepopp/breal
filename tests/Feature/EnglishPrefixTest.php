@@ -15,8 +15,8 @@ class EnglishPrefixTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('<html lang="en">', false);
-        $response->assertSee($this->englishTranslation('meta.start.title'));
-        $response->assertDontSee('meta.start.title');
+        $response->assertSee($this->englishTranslation('meta.gruppe.title'));
+        $response->assertDontSee('meta.gruppe.title');
     }
 
     public function test_trailing_slash_after_the_prefix_serves_the_same_page(): void
@@ -100,7 +100,7 @@ class EnglishPrefixTest extends TestCase
         $this->get('/en/kontakt');
 
         $this->assertSame($this->root().'/en/makler', route('makler.home'));
-        $this->assertSame($this->root().'/en', route('hausverwaltung.home'));
+        $this->assertSame($this->root().'/en', route('gruppe'));
         $this->assertSame($this->root().'/en/leistung/x', route('hausverwaltung.leistung', 'x'));
         $this->assertStringNotContainsString('/en/', route('solve', ['request' => 1, 'token' => 'abc']));
         $this->assertStringNotContainsString('/en/', route('confirm', ['id' => 1, 'token' => 'abc']));

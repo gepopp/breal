@@ -22,10 +22,10 @@ class ServiceForm
                 Section::make('Inhalte')
                     ->schema([
                         TextInput::make('name.de')
-                            ->label('Bezeichnung auf der Startseite (Deutsch)')
+                            ->label('Bezeichnung auf der Seite „Verwaltung“ (Deutsch)')
                             ->required(),
                         TextInput::make('name.en')
-                            ->label('Bezeichnung auf der Startseite (Englisch)'),
+                            ->label('Bezeichnung auf der Seite „Verwaltung“ (Englisch)'),
                         RichEditor::make('description.de')
                             ->label('Beschreibung (Deutsch)'),
                         RichEditor::make('description.en')

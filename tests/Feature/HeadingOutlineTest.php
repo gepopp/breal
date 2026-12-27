@@ -73,20 +73,20 @@ class HeadingOutlineTest extends TestCase
         $this->assertNoSkippedLevels('/leistungen');
     }
 
-    public function test_homepage_sections_are_h2_and_their_cards_h3(): void
+    public function test_verwaltung_page_sections_are_h2_and_their_cards_h3(): void
     {
         TimelineFactory::new()->create(['title' => 'Gründung der Verwaltung']);
 
-        $levels = array_column($this->headings('/'), 'level', 'text');
+        $levels = array_column($this->headings('/verwaltung'), 'level', 'text');
 
         $this->assertSame(3, $levels['Gründung der Verwaltung'] ?? null);
         $this->assertContains(2, $levels, 'sections need an H2');
-        $this->assertNoSkippedLevels('/');
+        $this->assertNoSkippedLevels('/verwaltung');
     }
 
     public function test_other_pages_do_not_skip_heading_levels(): void
     {
-        foreach (['/service', '/kontakt', '/faq', '/impressum', '/makler', '/technik', '/technik/leistungen', '/en', '/unternehmensservice', '/makler/kontakt', '/datenschutz', '/barrierefreiheit'] as $uri) {
+        foreach (['/', '/service', '/kontakt', '/faq', '/impressum', '/makler', '/technik', '/technik/leistungen', '/en', '/unternehmensservice', '/makler/kontakt', '/datenschutz', '/barrierefreiheit'] as $uri) {
             $this->assertNoSkippedLevels($uri);
         }
     }

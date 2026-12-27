@@ -26,7 +26,7 @@ new class extends Component
 <footer class="bg-logo pt-24 flex flex-col items-center justify-center text-white px-4">
     <div class="lg:max-w-4xl xl:max-w-6xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16 w-full">
         <div>
-            <a href="{{ route('hausverwaltung.home') }}">
+            <a href="{{ route('gruppe') }}">
                 <img src="{{ asset('be_Logo_RGB_white_400.svg') }}" alt="be real" class="h-16"/>
             </a>
             <div class="mt-12">
@@ -40,7 +40,7 @@ new class extends Component
         <div class="flex md:justify-center">
             <nav aria-label="{{ __('navigation.footer') }}" class="font-semibold text-white flex flex-col space-y-6">
                 <a href="{{ route('hausverwaltung.home') }}" wire:navigate class="lowercase cursor-pointer font-extrabold overflow-hidden text-2xl hover:tracking-wider transition-all duration-300">
-                    {{ __('navigation.real_estate_short') }}
+                    {{ __('navigation.property_management_short') }}
                 </a>
 
                 <a href="{{ route('makler.home') }}" wire:navigate class="lowercase cursor-pointer font-extrabold overflow-hidden text-2xl hover:tracking-wider transition-all duration-300">

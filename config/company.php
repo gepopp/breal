@@ -93,7 +93,7 @@ return [
             'name' => 'be real Verwaltung',
             'legal_name' => 'be real Immobilienmanagement GmbH',
             'email' => 'office@bereal-immobilien.at',
-            'website' => 'https://www.bereal-immobilien.at',
+            'website' => 'https://www.bereal-immobilien.at/verwaltung',
             'logo' => 'logos/bereal_immobilien.svg',
             'image' => 'og-image.png',
             'founded' => 2006,

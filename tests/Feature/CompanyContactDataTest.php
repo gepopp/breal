@@ -204,7 +204,7 @@ class CompanyContactDataTest extends TestCase
 
     public function test_no_page_links_with_a_wrong_mail_or_tel_scheme(): void
     {
-        $paths = ['/', '/leistungen', '/service', '/karriere', '/kontakt', '/team', '/faq', '/unternehmensservice',
+        $paths = ['/', '/verwaltung', '/leistungen', '/service', '/karriere', '/kontakt', '/team', '/faq', '/unternehmensservice',
             '/makler', '/makler/kontakt', '/technik', '/technik/kontakt',
             '/impressum', '/barrierefreiheit', '/datenschutz', '/en', '/en/makler/kontakt', '/en/technik/kontakt'];
 

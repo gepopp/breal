@@ -10,7 +10,7 @@
 
                 {{-- The tagged heading lays out its line as a flex row: centred here like the rest of the hero. --}}
                 <div class="[&_h1]:justify-center">
-                    <x-headings :tag-is-heading="true" :ondark="true" class="!font-light !text-lg md:!text-2xl text-logo-50">
+                    <x-headings :tag-is-heading="true" :ondark="true" :animate="false" class="!font-light !text-lg md:!text-2xl text-logo-50">
                         <x-slot name="tag">real</x-slot>
                         {{ __('gruppe.hero.lead') }}
                     </x-headings>
