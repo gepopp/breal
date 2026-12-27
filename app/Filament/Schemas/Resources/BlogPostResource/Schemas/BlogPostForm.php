@@ -28,7 +28,7 @@ class BlogPostForm
                             ->required(),
                         RichEditor::make('body.de')
                             ->label('Text Deutsch')
-                            ->helperText('Solange "Lorem ipsum" in einem der beiden Texte steht, ist der Beitrag für Suchmaschinen gesperrt.')
+                            ->helperText('Solange in einem der beiden Texte "Lorem ipsum" oder eine gelb markierte Stelle steht, ist der Beitrag für Suchmaschinen gesperrt.')
                             ->required(),
                         RichEditor::make('body.en')
                             ->label('Text Englisch')

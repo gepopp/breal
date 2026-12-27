@@ -7,6 +7,7 @@ use App\Services\BlogLinks;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
 use Spatie\Translatable\HasTranslations;
@@ -17,7 +18,10 @@ class BlogPost extends Model
     use HasTranslations;
     use SoftDeletes;
 
-    private const PLACEHOLDER = 'Lorem ipsum';
+    /**
+     * A placeholder text, or a point marked for checking ("<mark>[Prüfen: …]</mark>").
+     */
+    private const UNFINISHED = ['Lorem ipsum', '<mark'];
 
     public array $translatable = ['title', 'body'];
 
@@ -39,19 +43,23 @@ class BlogPost extends Model
     }
 
     /**
-     * Published entries that already have a real text, the only ones search engines get to see.
+     * Published entries with a finished text, the only ones search engines get to see.
      *
      * @param  Builder<BlogPost>  $query
      */
     public function scopeIndexable(Builder $query): void
     {
-        $query->published()->where('body', 'not like', '%'.self::PLACEHOLDER.'%');
+        $query->published();
+
+        foreach (self::UNFINISHED as $text) {
+            $query->where('body', 'not like', '%'.$text.'%');
+        }
     }
 
-    public function isPlaceholder(): bool
+    public function isUnfinished(): bool
     {
         return collect($this->getTranslations('body'))
-            ->contains(fn (?string $body): bool => str_contains((string) $body, self::PLACEHOLDER));
+            ->contains(fn (?string $body): bool => Str::contains((string) $body, self::UNFINISHED));
     }
 
     /**

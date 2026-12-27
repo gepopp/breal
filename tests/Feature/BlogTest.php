@@ -44,8 +44,8 @@ class BlogTest extends TestCase
     public function test_every_entry_opens_in_both_languages_and_has_two_to_three_related_links(): void
     {
         foreach (BlogPost::all() as $post) {
-            $this->get('/blog/'.$post->slug)->assertOk()->assertSee($post->title)->assertSee('Lorem ipsum');
-            $this->get('/en/blog/'.$post->slug)->assertOk()->assertSee($post->getTranslation('title', 'en'));
+            $this->get('/blog/'.$post->slug)->assertOk()->assertSee($post->title)->assertSee('Quellen')->assertDontSee('Lorem ipsum');
+            $this->get('/en/blog/'.$post->slug)->assertOk()->assertSee($post->getTranslation('title', 'en'))->assertSee('Sources')->assertDontSee('Lorem ipsum');
             app()->setLocale('de');
 
             $links = $post->relatedLinks();
@@ -78,12 +78,17 @@ class BlogTest extends TestCase
         $this->get('/blog')->assertDontSee($draft->title)->assertDontSee($scheduled->title);
     }
 
-    public function test_placeholder_entries_are_kept_from_search_engines(): void
+    public function test_unfinished_entries_are_kept_from_search_engines(): void
     {
         $noindex = '<meta name="robots" content="noindex">';
+        BlogPost::query()->forceDelete();
+
+        $placeholder = BlogPostFactory::new()->create(['body' => ['de' => '<p>Lorem ipsum dolor.</p>', 'en' => '<p>Done.</p>']]);
+        $marked = BlogPostFactory::new()->create(['body' => ['de' => '<p>Fertig.</p>', 'en' => '<p><mark>[To check: a fact.]</mark></p>']]);
 
         $this->get('/blog')->assertSee($noindex, false);
-        $this->get('/blog/raus-aus-gas')->assertSee($noindex, false);
+        $this->get('/blog/'.$placeholder->slug)->assertSee($noindex, false);
+        $this->get('/blog/'.$marked->slug)->assertSee($noindex, false);
         $this->assertStringNotContainsString('/blog', $this->get('/sitemap.xml')->getContent());
 
         $post = BlogPostFactory::new()->create();
@@ -94,7 +99,35 @@ class BlogTest extends TestCase
         $sitemap = $this->get('/sitemap.xml')->getContent();
         $this->assertStringContainsString('/blog/'.$post->slug.'<', $sitemap);
         $this->assertStringContainsString('/blog<', $sitemap);
-        $this->assertStringNotContainsString('raus-aus-gas', $sitemap);
+        $this->assertStringNotContainsString($placeholder->slug, $sitemap);
+        $this->assertStringNotContainsString($marked->slug, $sitemap);
+    }
+
+    public function test_the_texts_link_only_to_existing_entries_and_carry_a_date(): void
+    {
+        foreach (BlogPost::all() as $post) {
+            foreach (['de' => ['/blog/', 'Stand: '], 'en' => ['/en/blog/', 'As of ']] as $locale => [$prefix, $date]) {
+                $body = $post->getTranslation('body', $locale);
+                $this->assertStringContainsString($date, $body, $post->slug);
+
+                preg_match_all('~href="'.$prefix.'([^"]+)"~', $body, $links);
+                foreach ($links[1] as $slug) {
+                    $this->assertTrue(BlogPost::query()->where('slug', $slug)->exists(), "{$post->slug} ({$locale}): {$slug}");
+                }
+            }
+        }
+    }
+
+    public function test_a_text_edited_in_the_admin_panel_is_not_replaced(): void
+    {
+        $post = BlogPost::query()->where('slug', 'raus-aus-gas')->firstOrFail();
+        $post->setTranslations('body', ['de' => '<p>Eigener Text.</p>', 'en' => '<p>Lorem ipsum</p>'])->save();
+
+        (require database_path('migrations/2026_12_27_210000_fill_blog_posts_with_texts.php'))->up();
+
+        $post->refresh();
+        $this->assertSame('<p>Eigener Text.</p>', $post->getTranslation('body', 'de'));
+        $this->assertStringNotContainsString('Lorem ipsum', $post->getTranslation('body', 'en'));
     }
 
     public function test_the_blog_is_linked_in_the_footer_only(): void

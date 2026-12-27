@@ -60,7 +60,7 @@ class SitemapBuilder
     {
         $sitemap = Sitemap::create();
 
-        // Entries with a placeholder text stay out, and so does the overview until the first one has a real text.
+        // Entries with an unfinished text stay out, and so does the overview until the first one is finished.
         $blogPosts = BlogPost::query()->indexable()->get();
 
         foreach (self::STATIC_PAGES as $route => $sources) {

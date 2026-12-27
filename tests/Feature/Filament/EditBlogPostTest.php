@@ -37,7 +37,26 @@ class EditBlogPostTest extends TestCase
         $post->refresh();
         $this->assertSame('Neuer Titel', $post->getTranslation('title', 'de'));
         $this->assertSame(['technik', 'verwaltung'], $post->tags);
-        $this->assertFalse($post->isPlaceholder());
+        $this->assertFalse($post->isUnfinished());
         $this->assertCount(2, $post->relatedLinks());
+    }
+
+    public function test_a_marked_point_and_a_numbered_list_survive_saving(): void
+    {
+        Filament::setCurrentPanel('admin');
+        $this->actingAs(User::factory()->create(['admin' => true]));
+        $post = BlogPost::query()->where('slug', 'raus-aus-gas')->firstOrFail();
+        $post->setTranslation('body', 'de', '<h2>Titel</h2><ol><li>Eins</li></ol><p><mark>[Prüfen: ein Punkt.]</mark></p>')->save();
+
+        Livewire::test(EditBlogPost::class, ['record' => $post->getRouteKey()])
+            ->fillForm(['related' => ['page:makler.home', 'blog:zinshaus-geerbt']])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $post->refresh();
+        $this->assertStringContainsString('<ol', $post->getTranslation('body', 'de'));
+        $this->assertStringContainsString('[Prüfen: ein Punkt.]</mark>', $post->getTranslation('body', 'de'));
+        $this->assertStringContainsString('<mark', $post->getTranslation('body', 'en'));
+        $this->assertTrue($post->isUnfinished());
     }
 }

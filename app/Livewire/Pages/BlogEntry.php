@@ -24,7 +24,7 @@ class BlogEntry extends Component
             ->layoutData([
                 'canonical' => route('blog.entry', $this->post),
                 'description' => PageMeta::excerpt($this->post->body),
-                'noindex' => $this->post->isPlaceholder(),
+                'noindex' => $this->post->isUnfinished(),
             ]);
     }
 }

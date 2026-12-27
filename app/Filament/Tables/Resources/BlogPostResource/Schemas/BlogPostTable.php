@@ -27,7 +27,7 @@ class BlogPostTable
                     ->formatStateUsing(fn (string $state): string => BlogTagEnum::tryFrom($state)?->getLabel() ?? $state),
                 IconColumn::make('text_ready')
                     ->label('Text fertig')
-                    ->state(fn (BlogPost $record): bool => ! $record->isPlaceholder())
+                    ->state(fn (BlogPost $record): bool => ! $record->isUnfinished())
                     ->boolean(),
                 TextColumn::make('published_at')
                     ->label('Veröffentlicht ab')

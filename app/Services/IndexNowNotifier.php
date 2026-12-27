@@ -63,8 +63,8 @@ class IndexNowNotifier
      */
     public function modelChanged(Model $model): void
     {
-        // A blog entry with a placeholder text is not for search engines yet.
-        if (! $this->enabled() || ($model instanceof BlogPost && $model->isPlaceholder())) {
+        // A blog entry with an unfinished text is not for search engines yet.
+        if (! $this->enabled() || ($model instanceof BlogPost && $model->isUnfinished())) {
             return;
         }
 
