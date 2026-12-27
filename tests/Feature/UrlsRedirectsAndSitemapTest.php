@@ -86,7 +86,7 @@ class UrlsRedirectsAndSitemapTest extends TestCase
     {
         $events = app(Schedule::class)->events();
 
-        $this->assertCount(1, $events);
+        $this->assertCount(2, $events);
         $this->assertSame('0 * * * *', $events[0]->expression);
     }
 

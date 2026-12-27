@@ -38,6 +38,26 @@ class SecurityHeadersTest extends TestCase
         $this->assertStringContainsString("object-src 'none'", $policy);
     }
 
+    public function test_the_policy_covers_the_reported_google_ads_and_admin_upload_requests(): void
+    {
+        $policy = $this->get('/team')->headers->get('Content-Security-Policy-Report-Only');
+
+        $directives = collect(explode('; ', $policy))
+            ->mapWithKeys(function (string $directive): array {
+                $sources = explode(' ', $directive);
+
+                return [array_shift($sources) => $sources];
+            });
+
+        foreach (['https://ad.doubleclick.net', 'https://www.google.at', 'https://www.google.de', 'https://www.google.ch', 'https://fsn1.your-objectstorage.com'] as $host) {
+            $this->assertContains($host, $directives['connect-src']);
+        }
+
+        $this->assertContains('https://googleads.g.doubleclick.net', $directives['script-src']);
+        $this->assertContains('blob:', $directives['worker-src']);
+        $this->assertNotContains('blob:', $directives['script-src']);
+    }
+
     public function test_content_security_policy_can_be_enforced_or_switched_off(): void
     {
         config(['security.csp.mode' => 'enforce']);

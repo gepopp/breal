@@ -66,11 +66,12 @@ class ConsoleSettingsTest extends TestCase
         $this->assertSame('768M', config('queue.worker_memory_limit'));
     }
 
-    public function test_only_the_hourly_import_is_scheduled(): void
+    public function test_only_the_hourly_import_and_the_weekly_csp_summary_are_scheduled(): void
     {
         $events = app(Schedule::class)->events();
 
-        $this->assertCount(1, $events);
+        $this->assertCount(2, $events);
         $this->assertSame('0 * * * *', $events[0]->expression);
+        $this->assertStringContainsString('csp:summary', $events[1]->command);
     }
 }

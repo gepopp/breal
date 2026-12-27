@@ -12,3 +12,6 @@ Artisan::command('inspire', function () {
 Schedule::call(function () {
     Importer::import();
 })->hourly();
+
+// Weekly mail about the violations of the Content Security Policy in the seven days before
+Schedule::command('csp:summary')->weeklyOn(1, '8:00')->environments(['production']);
