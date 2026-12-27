@@ -27,7 +27,7 @@
         <div class="flex items-center">
             @if( ! Route::is('hausverwaltung.*') )
                 <a href="{{ route('hausverwaltung.home') }}" class="px-4 block">
-                    <img src="{{ asset('logos/bereal_immobilien_white.svg') }}" alt="be real Immobilien" class="h-5"/>
+                    <x-verwaltung-logo :white="true" class="block h-5"/>
                 </a>
                 <div class="w-2 h-2 bg-white rounded last:hidden"></div>
             @endif

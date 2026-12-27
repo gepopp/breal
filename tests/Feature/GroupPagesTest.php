@@ -69,4 +69,23 @@ class GroupPagesTest extends TestCase
 
         $this->assertStringContainsString('bg-logo-900', $mobile);
     }
+
+    public function test_the_verwaltung_pages_carry_their_own_logo(): void
+    {
+        $this->get('/verwaltung')
+            ->assertOk()
+            ->assertSee('logos/bereal_verwaltung.svg', false)
+            ->assertSee('logos/bereal_verwaltung_white.svg', false)
+            ->assertDontSee('alt="be real Immobilien" class="h-6', false);
+
+        foreach (['/', '/makler', '/technik'] as $path) {
+            $this->get($path)
+                ->assertSee('logos/bereal_verwaltung_white.svg', false)
+                ->assertSee('logos/bereal_verwaltung_vertical.svg', false);
+        }
+
+        foreach (['', '_white', '_vertical', '_vertical_white'] as $variant) {
+            $this->assertFileExists(public_path("logos/bereal_verwaltung{$variant}.svg"));
+        }
+    }
 }

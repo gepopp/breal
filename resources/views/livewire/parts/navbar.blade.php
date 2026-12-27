@@ -14,9 +14,8 @@
             <div class="flex items-center">
                 @if( Route::is('hausverwaltung.*') )
                     <a href="{{ route('hausverwaltung.home') }}">
-                        <img src="{{ asset('logos/bereal_immobilien.svg') }}" alt="be real Immobilien" class="h-6 sm:h-8 md:h-10 dark:hidden"/>
-                        <img src="{{ asset('logos/bereal_immobilien_white.svg') }}" alt="be real Immobilien"
-                             class="h-6 sm:h-8 md:h-10 hidden dark:block"/>
+                        <x-verwaltung-logo class="block h-6 sm:h-8 md:h-10 dark:hidden"/>
+                        <x-verwaltung-logo :white="true" class="h-6 sm:h-8 md:h-10 hidden dark:block"/>
                     </a>
 
                 @elseif( Route::is('makler.*') )
@@ -125,8 +124,8 @@
                 @if( ! Route::is('hausverwaltung.*') )
                     <a href="{{ route('hausverwaltung.home') }}" class="aspect-square flex items-center justify-center"
                     >
-                        <img src="{{ asset('logos/bereal_immobilien_vertical.svg') }}" alt="be real Immobilien" class="h-10 dark:hidden"/>
-                        <img src="{{ asset('logos/bereal_immobilien_vertical_white.svg') }}" alt="be real Immobilien"
+                        <img src="{{ asset('logos/bereal_verwaltung_vertical.svg') }}" alt="be real Verwaltung" class="h-10 dark:hidden"/>
+                        <img src="{{ asset('logos/bereal_verwaltung_vertical_white.svg') }}" alt="be real Verwaltung"
                              class="h-10 dark:block hidden"/>
                     </a>
                 @endif
