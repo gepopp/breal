@@ -121,6 +121,28 @@ class GroupPageTest extends TestCase
         $this->get('/ueber-uns')->assertStatus(301)->assertRedirect(url('/').'/');
     }
 
+    public function test_the_company_logos_lead_to_the_start_page_and_to_the_company(): void
+    {
+        $pages = [
+            '/verwaltung' => ['hausverwaltung.home', 'be real Verwaltung'],
+            '/kontakt' => ['hausverwaltung.home', 'be real Verwaltung'],
+            '/makler' => ['makler.home', 'be real Makler'],
+            '/technik' => ['technik.home', 'be real Technik'],
+        ];
+
+        foreach ($pages as $path => [$route, $name]) {
+            $this->get($path)->assertOk()->assertSeeInOrder([
+                '<a href="'.route('gruppe').'" aria-label="be real – zur Startseite"',
+                '<a href="'.route($route).'" aria-label="'.$name.'"',
+            ], false);
+        }
+
+        $this->get('/en/makler')->assertSeeInOrder([
+            '<a href="'.url('/en').'" aria-label="be real – home page"',
+            '<a href="'.url('/en/makler').'" aria-label="be real Makler"',
+        ], false);
+    }
+
     public function test_the_logos_of_the_group_lead_to_the_start_page(): void
     {
         $home = preg_quote(route('gruppe'), '#');

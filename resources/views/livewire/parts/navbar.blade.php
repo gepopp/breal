@@ -13,24 +13,22 @@
 ])>
             <div class="flex items-center">
                 @if( Route::is('hausverwaltung.*') )
-                    <a href="{{ route('hausverwaltung.home') }}">
-                        <x-verwaltung-logo class="block h-6 sm:h-8 md:h-10 dark:hidden"/>
-                        <x-verwaltung-logo :white="true" class="h-6 sm:h-8 md:h-10 hidden dark:block"/>
-                    </a>
+                    <x-split-logo :href="route('hausverwaltung.home')" split="38.6%" name="be real Verwaltung">
+                        <x-verwaltung-logo alt="" class="block h-6 sm:h-8 md:h-10 dark:hidden"/>
+                        <x-verwaltung-logo alt="" :white="true" class="h-6 sm:h-8 md:h-10 hidden dark:block"/>
+                    </x-split-logo>
 
                 @elseif( Route::is('makler.*') )
-                    <a href="{{ route('makler.home') }}">
-                        <img src="{{ asset('logos/bereal_makler.svg') }}" alt="be real Makler" class="h-6 sm:h-8 md:h-10 dark:hidden"/>
-                        <img src="{{ asset('logos/bereal_makler_white.svg') }}" alt="be real Makler"
-                             class="h-6 sm:h-8 md:h-10 hidden dark:block"/>
-                    </a>
+                    <x-split-logo :href="route('makler.home')" split="49.1%" name="be real Makler">
+                        <img src="{{ asset('logos/bereal_makler.svg') }}" alt="" class="h-6 sm:h-8 md:h-10 dark:hidden"/>
+                        <img src="{{ asset('logos/bereal_makler_white.svg') }}" alt="" class="h-6 sm:h-8 md:h-10 hidden dark:block"/>
+                    </x-split-logo>
 
                 @elseif( Route::is('technik.*') )
-                    <a href="{{ route('technik.home') }}">
-                        <img src="{{ asset('logos/bereal_technik.svg') }}" alt="be real Technik" class="h-6 sm:h-8 md:h-10 dark:hidden"/>
-                        <img src="{{ asset('logos/bereal_technik_white.svg') }}" alt="be real Technik"
-                             class="h-6 sm:h-8 md:h-10 hidden dark:block"/>
-                    </a>
+                    <x-split-logo :href="route('technik.home')" split="48%" name="be real Technik">
+                        <img src="{{ asset('logos/bereal_technik.svg') }}" alt="" class="h-6 sm:h-8 md:h-10 dark:hidden"/>
+                        <img src="{{ asset('logos/bereal_technik_white.svg') }}" alt="" class="h-6 sm:h-8 md:h-10 hidden dark:block"/>
+                    </x-split-logo>
 
                 @else
                     <a href="{{ route('gruppe') }}">
