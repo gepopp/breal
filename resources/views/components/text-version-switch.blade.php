@@ -4,7 +4,7 @@
 @if(TextDrafts::onCurrentPage())
     <div class="fixed inset-x-0 bottom-4 z-50 flex justify-center pointer-events-none">
         <div role="group" aria-label="{{ __('drafts.switch.label') }}" data-text-version-switch
-             class="pointer-events-auto flex items-center rounded-full border border-white/40 bg-logo-950 p-1 text-sm font-bold shadow-lg">
+             class="pointer-events-auto flex items-center rounded-full border border-white/40 bg-logo-900 p-1 text-sm font-bold shadow-lg">
             @foreach([TextDrafts::CURRENT, TextDrafts::PROPOSED] as $version)
                 @php($selected = TextDrafts::active() === ($version === TextDrafts::PROPOSED))
                 <a href="{{ app(\App\Services\LocaleUrls::class)->current() }}?{{ TextDrafts::PARAMETER }}={{ $version }}"
