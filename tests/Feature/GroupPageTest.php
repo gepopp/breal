@@ -125,7 +125,7 @@ class GroupPageTest extends TestCase
     {
         $home = preg_quote(route('gruppe'), '#');
 
-        $this->assertMatchesRegularExpression('#<a href="'.$home.'">\s*<img src="[^"]*bereal\.svg"#', $this->get('/')->getContent());
+        $this->assertMatchesRegularExpression('#<a href="'.$home.'">\s*<img src="[^"]*bereal_immobilien\.svg"#', $this->get('/')->getContent());
         $this->assertMatchesRegularExpression('#<a href="'.$home.'">\s*<img src="[^"]*be_Logo_RGB_white_400\.svg"#', $this->get('/makler')->getContent());
     }
 }

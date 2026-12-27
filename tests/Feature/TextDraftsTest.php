@@ -80,7 +80,7 @@ class TextDraftsTest extends TestCase
         $this->zinshaus();
 
         $expected = [
-            '/' => 'be real',
+            '/' => 'Hausverwaltung, Makler und Technik in Wien – unter einem Dach',
             '/verwaltung' => 'Hausverwaltung in Wien',
             '/makler' => 'Immobilienmakler in Wien',
             '/technik' => 'Baumanagement und Sanierung in Wien',

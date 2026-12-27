@@ -2,6 +2,8 @@
 {{-- Review with the client: switches between the current and the proposed texts of a page (config/drafts.php).
      Stays at the bottom of the screen; the reloaded page scrolls back to the section that was being read. --}}
 @if(TextDrafts::onCurrentPage())
+    {{-- Room below the footer, so that the switch does not cover its links at the end of the page. --}}
+    <div class="bg-logo" style="height: 4.5rem"></div>
     <div class="fixed inset-x-0 bottom-4 z-50 flex justify-center pointer-events-none">
         <div role="group" aria-label="{{ __('drafts.switch.label') }}" data-text-version-switch
              class="pointer-events-auto flex items-center rounded-full border border-white/40 bg-logo-900 p-1 text-sm font-bold shadow-lg">

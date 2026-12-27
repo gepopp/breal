@@ -144,6 +144,8 @@
     "footer.hours_fri": "Fri",
     "footer.privacy": "Privacy Policy",
     "footer.accessibility": "Accessibility",
+    "footer.dark_mode": "Dark mode",
+    "footer.light_mode": "Light mode",
     "footer.imprint": "Imprint",
     "Frontend Language": "Frontend Language",
     "contact.form.firstname": "First Name",

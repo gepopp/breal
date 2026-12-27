@@ -245,6 +245,8 @@
     "footer.hours_fri": "Fr",
     "footer.privacy": "Datenschutz",
     "footer.accessibility": "Barrierefreiheit",
+    "footer.dark_mode": "Dunkle Ansicht",
+    "footer.light_mode": "Helle Ansicht",
     "footer.imprint": "Impressum",
     "Frontend Language": "Frontend Sprache",
     "contact.form.firstname": "Vorname",

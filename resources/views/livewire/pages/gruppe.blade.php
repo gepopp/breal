@@ -6,15 +6,11 @@
     <div class="bg-logo-500 text-white">
         <x-section class="!py-20 md:!py-32">
             <div class="flex flex-col items-center text-center max-w-3xl mx-auto">
-                <img src="{{ asset('logos/bereal_immobilien_white.svg') }}" alt="" class="h-12 md:h-16 mb-10" width="320" height="64">
+                <img src="{{ asset('logos/bereal_immobilien_white.svg') }}" alt="be real Immobilien" class="w-full max-w-md h-auto mb-10" width="353" height="34">
 
-                {{-- The tagged heading lays out its line as a flex row: centred here like the rest of the hero. --}}
-                <div class="[&_h1]:justify-center">
-                    <x-headings :tag-is-heading="true" :ondark="true" :animate="false" class="!font-light !text-lg md:!text-2xl text-logo-50">
-                        <x-slot name="tag">real</x-slot>
-                        {{ \App\Services\TextDrafts::text('gruppe.lead') ?? __('gruppe.hero.lead') }}
-                    </x-headings>
-                </div>
+                <h1 class="font-light text-xl md:text-2xl text-logo-50">
+                    {{ \App\Services\TextDrafts::text('gruppe.lead') ?? __('gruppe.hero.lead') }}
+                </h1>
 
                 <p class="mt-6 text-base xl:text-lg font-light text-logo-50 max-w-2xl">
                     {{ __('gruppe.hero.text') }}

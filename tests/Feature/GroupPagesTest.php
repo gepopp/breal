@@ -49,7 +49,7 @@ class GroupPagesTest extends TestCase
     {
         $html = $this->get($path)->assertOk()->getContent();
 
-        $this->assertMatchesRegularExpression('#<img src="[^"]*logos/bereal\.svg" alt="be real"#', $html);
+        $this->assertMatchesRegularExpression('#<img src="[^"]*logos/bereal_immobilien\.svg" alt="be real Immobilien"#', $html);
         $this->assertStringContainsString('rel="canonical" href="'.url($path).'"', $html);
 
         [$desktop, $mobile] = explode('id="mobile-menu"', $html, 2);

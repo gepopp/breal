@@ -90,9 +90,9 @@ new class extends Component
     </div>
 
     <div class="border-t border-white py-4 w-full mt-16 flex justify-center">
-        <div class="lg:max-w-4xl xl:max-w-6xl w-full flex flex-col md:flex-row md:items-center justify-between text-sm">
+        <div class="lg:max-w-4xl xl:max-w-6xl w-full flex flex-col lg:flex-row md:items-center justify-between text-sm">
             <p class="!text-sm !mb-0">&copy; {{ \App\Services\CompanyInfo::copyrightYears($company) }} {{ $section['legal_name'] }}</p>
-            <div class="flex flex-col md:flex-row md:divide-x divide-white justify-between shrink-0 order-first md:order-last mb-4 md:mb-0">
+            <div class="flex flex-col md:flex-row md:divide-x divide-white justify-between shrink-0 order-first lg:order-last mb-4 md:mb-0">
                 <a @class(['md:px-4 py-1.5 whitespace-nowrap']) href="{{ route('datenschutz') }}" wire:navigate @class([ 'font-bold' => request()->is('datenschutz') ])>{{ __('footer.privacy') }}</a>
                 <a @class(['md:px-4 py-1.5 whitespace-nowrap']) href="{{ route('barrierefreiheit') }}">{{ __('footer.accessibility') }}</a>
                 <form method="post" action="{{ route('cookieconsent.reset') }}" data-cookie-action="reset" class="cookiereset md:px-4">
@@ -102,6 +102,12 @@ new class extends Component
                 <a @class(['md:px-4 py-1.5 whitespace-nowrap']) href="{{ route('impressum') }}"
                    @class([ 'md:pl-4', 'font-bold' => request()->is('impressum') ])
                    wire:navigate>{{ __('footer.imprint') }}</a>
+                {{-- Flux starts with the setting of the device and remembers the choice in the browser. The label names the mode the
+                     button switches to; CSS picks it, so nothing flickers while the page loads. --}}
+                <button type="button" x-data x-on:click="$flux.dark = ! $flux.dark" data-appearance-toggle class="cursor-pointer text-left hover:underline py-1.5 md:pl-4 whitespace-nowrap">
+                    <span class="flex items-center gap-2 dark:hidden"><flux:icon.moon variant="micro"/>{{ __('footer.dark_mode') }}</span>
+                    <span class="hidden dark:block"><span class="flex items-center gap-2"><flux:icon.sun variant="micro"/>{{ __('footer.light_mode') }}</span></span>
+                </button>
             </div>
         </div>
     </div>

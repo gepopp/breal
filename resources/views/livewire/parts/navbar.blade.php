@@ -34,8 +34,8 @@
 
                 @else
                     <a href="{{ route('gruppe') }}">
-                        <img src="{{ asset('logos/bereal.svg') }}" alt="be real" class="h-6 sm:h-8 md:h-10 dark:hidden"/>
-                        <img src="{{ asset('logos/bereal_white.svg') }}" alt="be real"
+                        <img src="{{ asset('logos/bereal_immobilien.svg') }}" alt="be real Immobilien" class="h-6 sm:h-8 md:h-10 dark:hidden"/>
+                        <img src="{{ asset('logos/bereal_immobilien_white.svg') }}" alt="be real Immobilien"
                              class="h-6 sm:h-8 md:h-10 hidden dark:block"/>
                     </a>
                 @endif

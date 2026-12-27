@@ -40,6 +40,6 @@ class SubpageRenderingTest extends TestCase
             $this->assertMatchesRegularExpression('~<a class="[^"]*py-1\.5[^"]*" href="[^"]*'.$link.'~', $footer, $link);
         }
         $this->assertMatchesRegularExpression('~<button type="submit" class="[^"]*py-1\.5~', $footer);
-        $this->assertSame(4, substr_count($footer, 'whitespace-nowrap'), 'A footer link breaks into two lines at medium widths');
+        $this->assertSame(5, substr_count($footer, 'whitespace-nowrap'), 'A footer link breaks into two lines at medium widths');
     }
 }

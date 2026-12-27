@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use Illuminate\Support\Facades\DB;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class AccessibilityRoundFourTest extends TestCase
@@ -52,6 +52,18 @@ class AccessibilityRoundFourTest extends TestCase
         $this->get('/en/team')
             ->assertSee('<nav aria-label="Main navigation"', false)
             ->assertSee('<nav aria-label="Footer navigation"', false);
+    }
+
+    public function test_the_footer_has_a_button_for_the_dark_and_light_view(): void
+    {
+        foreach (['/', '/verwaltung', '/makler', '/technik', '/impressum'] as $path) {
+            $this->get($path)
+                ->assertOk()
+                ->assertSee('data-appearance-toggle', false)
+                ->assertSeeInOrder(['Impressum', 'Dunkle Ansicht', 'Helle Ansicht']);
+        }
+
+        $this->get('/en/team')->assertSeeInOrder(['data-appearance-toggle', 'Dark mode', 'Light mode'], false);
     }
 
     public function test_pagination_labels_are_plain_text_and_disabled_arrows_carry_no_label(): void
