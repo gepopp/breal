@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Jobs\SubmitToIndexNow;
+use App\Models\BlogPost;
 use App\Models\Competence;
 use App\Models\Contactperson;
 use App\Models\Department;
@@ -32,6 +33,7 @@ class IndexNowNotifier
      * @var list<class-string<Model>>
      */
     public const MODELS = [
+        BlogPost::class,
         Competence::class,
         Contactperson::class,
         Department::class,
@@ -61,7 +63,8 @@ class IndexNowNotifier
      */
     public function modelChanged(Model $model): void
     {
-        if (! $this->enabled()) {
+        // A blog entry with a placeholder text is not for search engines yet.
+        if (! $this->enabled() || ($model instanceof BlogPost && $model->isPlaceholder())) {
             return;
         }
 
@@ -151,6 +154,7 @@ class IndexNowNotifier
                 $model instanceof Competence => SitemapBuilder::withEnglishUrl(route(SitemapBuilder::competenceRoute($model), $model)),
                 $model instanceof Service => [$model->link],
                 $model instanceof Question => [route('faq.single', $model->slug)],
+                $model instanceof BlogPost => SitemapBuilder::withEnglishUrl(route('blog.entry', $model)),
                 $model instanceof JobVacancy => [route('stellenanzeige', $model)],
                 $model instanceof Realty => [route('makler.immobilie', $model)],
                 default => [],

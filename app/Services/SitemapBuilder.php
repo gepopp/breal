@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Enums\CompaniesEnum;
+use App\Models\BlogPost;
 use App\Models\Competence;
 use App\Models\Contactperson;
 use App\Models\Department;
@@ -40,6 +41,7 @@ class SitemapBuilder
         'hausverwaltung.kontakt' => ['groups' => ['translatable_contact', 'pages'], 'models' => [Department::class, Contactperson::class]],
         'team' => ['groups' => ['translatable_team'], 'models' => [Department::class, Contactperson::class]],
         'hausverwaltung.faq' => ['groups' => ['translatable_faq'], 'models' => [Question::class]],
+        'blog' => ['groups' => [], 'models' => [BlogPost::class]],
         'verwalterservice' => ['groups' => ['translatable_verwalterservicelandingpage'], 'models' => [ServiceCard::class]],
         'makler.home' => ['groups' => ['translatable_makler'], 'models' => [Realty::class]],
         'makler.immobiliensuche' => ['groups' => ['translatable_search'], 'models' => [Realty::class]],
@@ -58,7 +60,14 @@ class SitemapBuilder
     {
         $sitemap = Sitemap::create();
 
+        // Entries with a placeholder text stay out, and so does the overview until the first one has a real text.
+        $blogPosts = BlogPost::query()->indexable()->get();
+
         foreach (self::STATIC_PAGES as $route => $sources) {
+            if ($route === 'blog' && $blogPosts->isEmpty()) {
+                continue;
+            }
+
             $this->addTranslated($sitemap, route($route), $this->lastModified($sources['groups'], $sources['models']));
         }
 
@@ -73,6 +82,10 @@ class SitemapBuilder
 
         foreach (Question::all() as $question) {
             $this->addGerman($sitemap, route('faq.single', $question->slug), $question->updated_at);
+        }
+
+        foreach ($blogPosts as $post) {
+            $this->addTranslated($sitemap, route('blog.entry', $post), $post->updated_at);
         }
 
         foreach (JobVacancy::query()->where('from', '<=', now())->where('to', '>=', now())->get() as $vacancy) {

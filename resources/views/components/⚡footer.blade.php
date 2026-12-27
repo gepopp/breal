@@ -55,6 +55,10 @@ new class extends Component
                     {{ __('Corporate Service') }}
                 </a>
 
+                <a href="{{ route('blog') }}" wire:navigate class="lowercase cursor-pointer font-extrabold overflow-hidden text-2xl hover:tracking-wider transition-all duration-300">
+                    Blog
+                </a>
+
             </nav>
         </div>
 

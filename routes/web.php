@@ -15,6 +15,8 @@ use App\Livewire\Landing\RealEstate;
 use App\Livewire\Landing\Technik;
 use App\Livewire\Makler\Immobiliensuche;
 use App\Livewire\Pages\AccessabilityDeclaration;
+use App\Livewire\Pages\Blog;
+use App\Livewire\Pages\BlogEntry;
 use App\Livewire\Pages\Compentence;
 use App\Livewire\Pages\Contact;
 use App\Livewire\Pages\FAQ;
@@ -84,6 +86,8 @@ Route::group(['localized' => true], function () {
     Route::get('/leistung/{competence}', Compentence::class)->middleware(RedirectCompetenceToItsSection::class)->name('leistung.old');
 
     Route::get('/faq/{slug}', FAQSingle::class)->name('faq.single');
+    Route::get('/blog', Blog::class)->name('blog');
+    Route::get('/blog/{slug}', BlogEntry::class)->name('blog.entry');
     Route::get('/stellenanzeige/{JobVacancy}', JobVacancy::class)->name('stellenanzeige');
     Route::get('/objekt/{number}', LegacyObjectController::class)->whereNumber('number')->name('objekt');
 
