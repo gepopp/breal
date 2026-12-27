@@ -6,6 +6,7 @@ use App\Enums\CompaniesEnum;
 use App\Models\Question;
 use App\Services\PageMeta;
 use App\Services\StructuredData;
+use App\Services\TextDrafts;
 use App\Settings\FaqSettings;
 use App\Traits\SplitsHtmlText;
 use Livewire\Component;
@@ -29,12 +30,17 @@ class FAQ extends Component
         $this->locale = blank(app()->getLocale()) ? 'de' : app()->getLocale();
 
         $this->faqs = Question::all()
-            ->map(fn (Question $question): array => [
-                'question' => $this->translated($question, 'question'),
-                'answer' => $this->translated($question, 'answer'),
-                'link' => $question->link,
-                'stand' => $question->stand?->format('d.m.Y'),
-            ])
+            ->map(function (Question $question): array {
+                $draft = TextDrafts::faq($question->slug);
+
+                return [
+                    'question' => $this->translated($question, 'question'),
+                    'answer' => $draft ? '<p>'.e($draft['excerpt']).'</p>' : $this->translated($question, 'answer'),
+                    'link' => $question->link,
+                    'stand' => $draft ? null : $question->stand?->format('d.m.Y'),
+                    'shortened' => $draft !== null,
+                ];
+            })
             ->all();
 
     }

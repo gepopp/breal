@@ -123,11 +123,11 @@ class TextDraftsTest extends TestCase
     {
         $this->enable();
 
-        foreach (['/', '/verwaltung', '/makler', '/technik'] as $path) {
+        foreach (['/', '/verwaltung', '/makler', '/technik', '/faq', '/makler/faq'] as $path) {
             $this->assertSame(1, substr_count($this->get($path)->getContent(), self::SWITCH), $path);
         }
 
-        foreach (['/kontakt', '/team', '/verwaltung/leistungen', '/faq'] as $path) {
+        foreach (['/kontakt', '/team', '/verwaltung/leistungen'] as $path) {
             $this->get($path)->assertOk()->assertDontSee(self::SWITCH, false);
         }
 

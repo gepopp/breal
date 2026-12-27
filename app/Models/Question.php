@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Services\HtmlTrailingSpace;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\MediaLibrary\HasMedia;
@@ -35,6 +36,26 @@ class Question extends Model implements HasMedia
     protected function link(): Attribute
     {
         return Attribute::make(get: fn () => route('faq.single', $this->slug));
+    }
+
+    /**
+     * The questions linked below this one: those chosen in config/faq.php, otherwise its neighbours in the overview.
+     *
+     * @return Collection<int, Question>
+     */
+    public function related(int $limit = 3): Collection
+    {
+        $others = static::query()->whereKeyNot($this->getKey())->whereNotNull('slug')->get();
+        $slugs = config('faq.related.'.$this->slug, []);
+
+        $chosen = $others->whereIn('slug', $slugs)
+            ->sortBy(fn (Question $question): int => (int) array_search($question->slug, $slugs, true));
+
+        if ($chosen->isEmpty()) {
+            $chosen = $others->sortBy(fn (Question $question): int => abs($question->order - $this->order));
+        }
+
+        return $chosen->take($limit)->values();
     }
 
     protected static function booted(): void

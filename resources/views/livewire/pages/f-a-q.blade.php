@@ -58,6 +58,12 @@
                     @if($faq['stand'])
                         <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">{{ __('faq.as_of', ['date' => $faq['stand']]) }}</p>
                     @endif
+                    @if($faq['shortened'])
+                        {{-- Only the short answer: the article itself is a page of its own. --}}
+                        <div class="prose mt-4">
+                            <a href="{{ $faq['link'] }}">{{ __('faq.read_more') }}<span class="sr-only">: {{ $faq['question'] }}</span></a>
+                        </div>
+                    @else
                     <div class="h-px w-full bg-logo mt-8"></div>
                     <div class="prose bg-logo p-4 text-white flex flex-col items-center justify-center">
                         <h2 class="!text-lg !font-bold !text-white">{{ __('faq.questions_cta') }}</h2>
@@ -65,6 +71,7 @@
                             <x-button href="{{ $faq['link'] }}" :ondark="true">{{ __('faq.contact_us') }}</x-button>
                         </div>
                     </div>
+                    @endif
                 </div>
             </div>
         @endforeach
