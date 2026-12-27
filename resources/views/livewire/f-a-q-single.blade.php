@@ -24,8 +24,8 @@
     </div>
 
     @if($related->isNotEmpty())
-        <nav class="mb-12 prose max-w-full" aria-labelledby="faq-related">
-            <h2 id="faq-related" class="!text-xl">{{ __('faq.related') }}</h2>
+        <nav class="mb-12 prose competence-body max-w-full" aria-labelledby="faq-related">
+            <h2 id="faq-related">{{ __('faq.related') }}</h2>
             <ul>
                 @foreach($related as $question)
                     <li><a href="{{ $question->link }}">{{ strip_tags($question->question) }}</a></li>
