@@ -50,7 +50,7 @@
                         <div x-data="{ show:false }" x-on:mouseenter="show = true" x-on:mouseleave="show = false" class="relative">
                             <div class="overflow-hidden">
                                 <a href="{{ route($item['route']) }}"
-                                   class="menu-item relative uppercase cursor-pointer text-logo-600">
+                                   class="menu-item relative block uppercase cursor-pointer text-logo-600">
                                     <div @class(["menu-item-active" => Route::is($item['active'])])>
                                         <span class="menu-item-text pointer-events-none block relative">{{ $item['label'] }}</span>
                                     </div>
@@ -64,7 +64,7 @@
                         <div class="relative">
                             <div class="overflow-hidden">
                                 <a href="{{ route($item['route']) }}"
-                                   class="menu-item relative uppercase cursor-pointer text-logo-600 ">
+                                   class="menu-item relative block uppercase cursor-pointer text-logo-600 ">
                                     <div @class(["menu-item-active" => Route::is($item['active'])])>
                                         <span class="menu-item-text pointer-events-none block relative">{{ $item['label'] }}</span>
                                     </div>
