@@ -17,7 +17,7 @@ class TextDraftsTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const SWITCH = 'data-text-version-switch';
+    private const SWITCH = 'aria-label="Textfassung"';
 
     private function enable(): void
     {
@@ -119,9 +119,13 @@ class TextDraftsTest extends TestCase
         $this->get('/leistung/hauseigentum-zinshaus?texte=bisher')->assertSee('Bisheriger Absatz')->assertSee('Bisherige Beschreibung');
     }
 
-    public function test_pages_without_proposed_texts_have_no_switch(): void
+    public function test_only_pages_with_proposed_texts_have_the_switch(): void
     {
         $this->enable();
+
+        foreach (['/', '/verwaltung', '/makler', '/technik'] as $path) {
+            $this->assertSame(1, substr_count($this->get($path)->getContent(), self::SWITCH), $path);
+        }
 
         foreach (['/kontakt', '/team', '/leistungen', '/faq'] as $path) {
             $this->get($path)->assertOk()->assertDontSee(self::SWITCH, false);

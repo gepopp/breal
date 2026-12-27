@@ -60,6 +60,8 @@
     <livewire:footer/>
 </div>
 
+<x-text-version-switch/>
+
 @fluxScripts
 @include('components.dev-switsher')
 @cookieconsentview

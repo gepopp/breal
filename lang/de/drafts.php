@@ -1,7 +1,7 @@
 <?php
 
 /*
- * Proposed texts (2026-12-27), shown while the switch in the header is on "Neuer Text"; see App\Services\TextDrafts.
+ * Proposed texts (2026-12-27), shown while the switch at the bottom of the screen is on "Neuer Text"; see App\Services\TextDrafts.
  * <mark>[…]</mark> is a fact the client still has to supply or confirm.
  */
 return [

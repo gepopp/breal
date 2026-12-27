@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Lang;
 
 /**
  * The proposed texts of the pages (lang/de/drafts.php and lang/en/drafts.php), shown instead of the current ones while
- * the switch in the header is on "new". Only available where config('drafts.enabled') is set.
+ * the switch at the bottom of the screen is on "new". Only available where config('drafts.enabled') is set.
  */
 class TextDrafts
 {

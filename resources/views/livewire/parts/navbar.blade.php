@@ -154,12 +154,6 @@
             </div>
 
 
-            @if(\App\Services\TextDrafts::onCurrentPage())
-                <div class="flex justify-center bg-logo-900 p-4">
-                    <x-text-version-switch/>
-                </div>
-            @endif
-
             <div @class([ "py-2 px-4 flex justify-between",
              "bg-logo-900 dark:bg-logo-950" => !Route::is('makler.*', 'technik.*'),
              "bg-technik-900 dark:bg-technik-950" => Route::is('technik.*'),
