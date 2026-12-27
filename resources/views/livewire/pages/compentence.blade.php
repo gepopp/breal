@@ -4,12 +4,12 @@
 
         <x-headings level="1">
             <x-slot name="tag">{{ $competence->keyword }}</x-slot>
-            {!! $competence->name !!}
+            {!! $name !!}
         </x-headings>
 
 
         <div class="w-full">
-            <p class="!font-medium">{!! $competence->description !!}</p>
+            <p class="!font-medium">{!! $description !!}</p>
         </div>
 
 
@@ -23,7 +23,7 @@
                     </svg>
                 </div>
             </div>
-            <div class="competence-body">{!! \App\Services\HtmlLists::normalize($competence->body) !!}</div>
+            <div class="competence-body">{!! \App\Services\HtmlLists::normalize($body) !!}</div>
         </div>
 
         @if($neighbours->isNotEmpty())

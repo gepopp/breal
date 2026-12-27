@@ -31,9 +31,9 @@ class SitemapBuilder
      * @var array<string, array{groups: list<string>, models: list<class-string>}>
      */
     private const STATIC_PAGES = [
-        // Its texts are in the language files; the pictures come from the settings of the three landing pages.
-        'gruppe' => ['groups' => ['translatable_hausverwaltung_landingpage', 'translatable_makler', 'translatable_technik'], 'models' => []],
-        'hausverwaltung.home' => ['groups' => ['translatable_hausverwaltung_landingpage'], 'models' => [Competence::class, Reference::class, Timeline::class, Service::class]],
+        // Pictures from the settings of the three landing pages; values and history from those of the Hausverwaltung.
+        'gruppe' => ['groups' => ['translatable_hausverwaltung_landingpage', 'translatable_makler', 'translatable_technik'], 'models' => [Timeline::class]],
+        'hausverwaltung.home' => ['groups' => ['translatable_hausverwaltung_landingpage'], 'models' => [Competence::class, Reference::class, Service::class]],
         'hausverwaltung.leistungen' => ['groups' => ['translatable_leistungen'], 'models' => [Competence::class]],
         'hausverwaltung.service' => ['groups' => ['pages'], 'models' => [Service::class]],
         'karriere' => ['groups' => ['translatable_vacancies'], 'models' => [JobVacancy::class]],

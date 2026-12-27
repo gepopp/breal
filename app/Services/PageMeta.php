@@ -181,6 +181,10 @@ class PageMeta
     {
         $sectionKey = 'meta.'.strtolower(CompaniesEnum::getByRoute()).'.'.$page.'.'.$field;
 
+        if ($draft = TextDrafts::text($sectionKey)) {
+            return $draft;
+        }
+
         return Lang::has($sectionKey) ? __($sectionKey) : __('meta.'.$page.'.'.$field);
     }
 }

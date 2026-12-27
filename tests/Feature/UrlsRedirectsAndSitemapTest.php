@@ -160,8 +160,8 @@ class UrlsRedirectsAndSitemapTest extends TestCase
 
     public function test_old_addresses_are_redirected_permanently(): void
     {
-        $this->get('/ueber-uns')->assertStatus(301)->assertRedirect($this->root().'/verwaltung');
-        $this->get('/en/ueber-uns')->assertStatus(301)->assertRedirect($this->root().'/en/verwaltung');
+        $this->get('/ueber-uns')->assertStatus(301)->assertRedirect($this->root().'/');
+        $this->get('/en/ueber-uns')->assertStatus(301)->assertRedirect($this->root().'/en');
         $this->get('/leistung/alias-qui-vel-ea-repellendus')->assertStatus(301)->assertRedirect($this->root().'/leistung/bauverwaltung');
         $this->get('/service?tab=aliquam-repudiandae-expedita-rerum')->assertStatus(301)->assertRedirect($this->root().'/service?tab=sepa-mandat');
     }

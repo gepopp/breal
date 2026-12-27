@@ -77,7 +77,7 @@ class ChronologyCopyTest extends TestCase
     {
         $this->entry(2025, ['de' => 'Übernahme'], ['de' => 'Text']);
 
-        $german = $this->get('/verwaltung')->assertOk()->getContent();
+        $german = $this->get('/')->assertOk()->getContent();
 
         $this->assertStringContainsString('x-on:click="toggleAutoplay()"', $german);
         $this->assertStringContainsString('aria-label="'.__('carousel.previous').'"', $german);

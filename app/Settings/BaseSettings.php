@@ -3,6 +3,7 @@
 namespace App\Settings;
 
 use App\Services\HtmlLinks;
+use App\Services\TextDrafts;
 use Spatie\LaravelSettings\Settings;
 
 abstract class BaseSettings extends Settings
@@ -14,6 +15,9 @@ abstract class BaseSettings extends Settings
      * with the same name suffixed with the current app locale.
      *
      * Example: If 'hero_header' is not found, it will try 'hero_header_de' (if locale is 'de').
+     *
+     * While the visitor looks at the proposed texts, one of those wins. The admin panel asks for the suffixed
+     * names and therefore always gets the stored text.
      */
     public function __get($name): mixed
     {
@@ -23,7 +27,7 @@ abstract class BaseSettings extends Settings
 
         if (property_exists($this, $localizedName)) {
             // Call parent's __get to load values and return the localized property
-            return $this->normalized(parent::__get($localizedName));
+            return TextDrafts::text('settings.'.static::group().'.'.$name) ?? $this->normalized(parent::__get($localizedName));
         }
 
         if (! property_exists($this, $name)) {

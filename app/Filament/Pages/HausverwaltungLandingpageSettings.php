@@ -2,14 +2,13 @@
 
 namespace App\Filament\Pages;
 
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\RichEditor;
-use Filament\Forms\Components\ToggleButtons;
 use App\Forms\Components\SettingsUpload;
 use App\Settings\HausverwaltungLandingpageSettings as Settings;
 use BackedEnum;
-use Filament\Forms;
+use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\ToggleButtons;
 use Filament\Pages\SettingsPage;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
@@ -19,11 +18,11 @@ use UnitEnum;
 
 class HausverwaltungLandingpageSettings extends SettingsPage
 {
-    protected static string | BackedEnum | null $navigationIcon = Heroicon::Home;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::Home;
 
     protected static string $settings = Settings::class;
 
-    protected static string | UnitEnum | null $navigationGroup = 'Landingpages';
+    protected static string|UnitEnum|null $navigationGroup = 'Landingpages';
 
     protected static ?string $navigationLabel = 'Hausverwaltung';
 
@@ -140,6 +139,7 @@ class HausverwaltungLandingpageSettings extends SettingsPage
                 ]),
 
             Section::make('About Bereich')
+                ->description('Wird auf der Startseite der Gruppe angezeigt, nicht auf der Seite „Verwaltung“.')
                 ->schema([
                     Grid::make(2)->schema([
                         TextInput::make('about_header_de')
@@ -183,6 +183,7 @@ class HausverwaltungLandingpageSettings extends SettingsPage
                 ]),
 
             Section::make('Timeline Bereich')
+                ->description('Wird auf der Startseite der Gruppe angezeigt, nicht auf der Seite „Verwaltung“.')
                 ->schema([
                     Grid::make(2)->schema([
                         TextInput::make('timeline_header_de')

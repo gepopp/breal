@@ -3,6 +3,7 @@
 use App\Http\Middleware\ApplyLocalePrefix;
 use App\Http\Middleware\RedirectIndexPhp;
 use App\Http\Middleware\RedirectLegacyUrls;
+use App\Http\Middleware\RememberTextVersion;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocale;
 use App\Services\GonePages;
@@ -38,6 +39,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->web(append: [
             SetLocale::class,
+            RememberTextVersion::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

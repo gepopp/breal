@@ -22,6 +22,8 @@
 
 
             <a href="{{ route(Route::is('makler.*') ? 'makler.kontakt' : (Route::is('technik.*') ? 'technik.kontakt' : 'hausverwaltung.kontakt')) }}" class="font-bold uppercase" target="_blank">{{ __('navigation.contact') }}</a>
+
+            <x-text-version-switch/>
         </div>
 
         <div class="flex items-center">

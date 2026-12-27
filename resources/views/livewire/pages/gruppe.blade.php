@@ -12,7 +12,7 @@
                 <div class="[&_h1]:justify-center">
                     <x-headings :tag-is-heading="true" :ondark="true" :animate="false" class="!font-light !text-lg md:!text-2xl text-logo-50">
                         <x-slot name="tag">real</x-slot>
-                        {{ __('gruppe.hero.lead') }}
+                        {{ \App\Services\TextDrafts::text('gruppe.lead') ?? __('gruppe.hero.lead') }}
                     </x-headings>
                 </div>
 
@@ -127,6 +127,13 @@
             </dl>
         </div>
     </x-section>
+
+    {{-- ============================================ --}}
+    {{-- WHO WE ARE: values and history, edited in the settings of the Hausverwaltung --}}
+    {{-- ============================================ --}}
+    <livewire:parts.about/>
+
+    <livewire:parts.timeline/>
 
     {{-- ============================================ --}}
     {{-- THE COMPANIES BY THEIR REGISTERED NAMES --}}

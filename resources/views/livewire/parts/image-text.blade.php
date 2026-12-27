@@ -8,6 +8,12 @@
         ])>
             <div @class(['flex justify-center items-center md:min-h-[70vh]'])>
                 <div @class(['md:max-w-sm lg:max-w-lg px-4 lg:my-24'])>
+                    @if(\App\Services\TextDrafts::active())
+                        <x-headings level="2">
+                            <x-slot name="tag">{{ __('drafts.verwaltung.work.tag') }}</x-slot>
+                            {{ __('drafts.verwaltung.work.heading') }}
+                        </x-headings>
+                    @endif
                     <div data-aos="fade" class="prose">
                         {!! $settings->text !!}
                     </div>

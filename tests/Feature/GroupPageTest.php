@@ -2,6 +2,13 @@
 
 namespace Tests\Feature;
 
+use App\Livewire\Parts\About;
+use App\Livewire\Parts\Competences;
+use App\Livewire\Parts\LandingHero;
+use App\Livewire\Parts\References;
+use App\Livewire\Parts\ServiceV2;
+use App\Livewire\Parts\Timeline;
+use App\Livewire\Parts\TwoColumnText;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -78,11 +85,40 @@ class GroupPageTest extends TestCase
         $this->assertStringContainsString('href="'.route('hausverwaltung.leistungen').'"', $content);
     }
 
+    public function test_values_and_history_are_on_the_start_page_only(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSeeLivewire(About::class)
+            ->assertSeeLivewire(Timeline::class)
+            ->assertSeeInOrder(['Drei Gesellschaften, eine Gruppe', 'Warum be real?', 'Unsere Geschichte', 'FN 152672 v']);
+
+        $this->get('/verwaltung')
+            ->assertOk()
+            ->assertDontSeeLivewire(About::class)
+            ->assertDontSeeLivewire(Timeline::class)
+            ->assertDontSee('Unsere Geschichte');
+
+        $this->get('/en')->assertOk()->assertSeeInOrder(['Why be real?', 'Our Story']);
+    }
+
+    public function test_the_verwaltung_page_shows_its_services_right_after_the_welcome(): void
+    {
+        $this->get('/verwaltung')
+            ->assertOk()
+            ->assertSeeLivewire(LandingHero::class)
+            ->assertSeeLivewire(Competences::class)
+            ->assertSeeLivewire(TwoColumnText::class)
+            ->assertSeeLivewire(ServiceV2::class)
+            ->assertSeeLivewire(References::class)
+            ->assertSeeInOrder(['Willkommen bei be real Immobilien', 'Unsere Leistungen', 'Unser Ziel ist es, den Wert', 'Unser Versprechen', 'Innovation']);
+    }
+
     public function test_old_addresses_redirect_permanently(): void
     {
         $this->get('/gruppe')->assertStatus(301)->assertRedirect(url('/').'/');
         $this->get('/en/gruppe')->assertStatus(301)->assertRedirect(url('/en'));
-        $this->get('/ueber-uns')->assertStatus(301)->assertRedirect(url('/verwaltung'));
+        $this->get('/ueber-uns')->assertStatus(301)->assertRedirect(url('/').'/');
     }
 
     public function test_the_logos_of_the_group_lead_to_the_start_page(): void

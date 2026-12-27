@@ -4,13 +4,13 @@ namespace App\Livewire\Parts;
 
 use App\Enums\CompaniesEnum;
 use App\Services\CompanyInfo;
+use App\Services\TextDrafts;
 use App\Settings\HausverwaltungLandingpageSettings;
 use Livewire\Component;
 
 class Contact extends Component
 {
-
-    public function render( HausverwaltungLandingpageSettings $settings )
+    public function render(HausverwaltungLandingpageSettings $settings)
     {
         return view('livewire.parts.contact', ['settings' => $settings, 'introtext' => $this->introtext($settings)]);
     }
@@ -24,7 +24,7 @@ class Contact extends Component
         $company = CompaniesEnum::getByRoute();
 
         if ($company === CompaniesEnum::Hausverwaltung->name) {
-            return $settings->contact_introtext;
+            return TextDrafts::text('verwaltung.contact') ?? $settings->contact_introtext;
         }
 
         return str_replace('be real Immobilienmanagement', CompanyInfo::section($company)['name'], $settings->contact_introtext);

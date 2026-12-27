@@ -14,13 +14,14 @@
         </div>
     </div>
     <x-section class="bg-makler-500 dark:bg-makler-950 !text-white pt-36">
-        <x-headings :tag-is-heading="true" ondark="true">
+        <x-headings :tag-is-heading="! \App\Services\TextDrafts::active()" :level="\App\Services\TextDrafts::active() ? 1 : null" ondark="true">
             <x-slot name="tag">realtor</x-slot>
             {{ $settings->intro_subtitle }}
         </x-headings>
         <div data-aos="fade" data-aos-delay="200">
             @if(!is_array($preparedText))
-                {!! html_entity_decode( $preparedText ) !!}
+                {{-- Same space as below the two columns: the portrait of the next section reaches up into this one. --}}
+                <div class="mb-24">{!! html_entity_decode( $preparedText ) !!}</div>
             @else
                 <div class="grid grid-cols-1 md:grid-cols-2 md:gap-12 w-full mb-24">
                     <div>{!! $preparedText['firstHalf'] !!}</div>
